@@ -3,7 +3,6 @@ from __future__ import annotations
 import csv
 import json
 import math
-import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -30,9 +29,7 @@ MLP_STRATEGY_ROOT = (
     / "raw_results"
 )
 ANALYSIS_ROOT = DATA_ROOT / "derived"
-LATEX_ROOT = PACKAGE_ROOT / "paper"
-FIG_DIR = LATEX_ROOT / "figures"
-BACKUP_FIG_DIR = PACKAGE_ROOT / "figures_generated"
+FIG_DIR = PACKAGE_ROOT / "figures_generated"
 REPORT_PATH = PACKAGE_ROOT / "reports" / "paper_figures_generation_report.md"
 
 
@@ -120,7 +117,6 @@ class FigureResult:
 
 def ensure_dirs() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    BACKUP_FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def maybe_float(value: str | float | int | None) -> float:
@@ -170,10 +166,6 @@ def savefig(fig: plt.Figure, filename: str) -> str:
     png = out.with_suffix(".png")
     fig.savefig(png, dpi=300, bbox_inches="tight")
     plt.close(fig)
-    backup_pdf = BACKUP_FIG_DIR / filename
-    backup_png = BACKUP_FIG_DIR / png.name
-    shutil.copy2(out, backup_pdf)
-    shutil.copy2(png, backup_png)
     return str(out)
 
 
@@ -1488,10 +1480,9 @@ def generate_all() -> list[FigureResult]:
 
 def write_report(results: list[FigureResult]) -> None:
     lines = [
-        "# Paper Figure Generation Report",
+        "# Study Figure Generation Report",
         "",
         f"- Output directory: `{FIG_DIR}`",
-        f"- Backup directory: `{BACKUP_FIG_DIR}`",
         f"- Representative case for residual/profile figures: `Ef={REP_EF:.6f}`, `bias_index={REP_BIAS_INDEX}`, `bias={REP_BIAS_VOLTAGE:.2f}`",
         "",
         "| Figure | Source | Note |",
@@ -1510,7 +1501,7 @@ def main() -> None:
     print("")
     print(f"Generated {len(results)} figures.")
     print(f"Report: {REPORT_PATH}")
-    print(f"LaTeX figure directory: {FIG_DIR}")
+    print(f"Figure directory: {FIG_DIR}")
 
 
 if __name__ == "__main__":

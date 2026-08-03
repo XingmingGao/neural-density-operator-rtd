@@ -1,6 +1,6 @@
 # Neural Electron-Density Operators for RTD Self-Consistent Solvers
 
-This repository accompanies the manuscript **"Acceleration of Poisson--Schrodinger Self-Consistent Solvers Based on Neural Electron-Density Operators."** It contains the source code, processed tables, model-selection summaries, paper figures, and manuscript files used to evaluate learned electron-density operators inside a one-dimensional resonant-tunneling-diode self-consistent solver.
+This repository accompanies the study **"Acceleration of Poisson--Schrodinger Self-Consistent Solvers Based on Neural Electron-Density Operators."** It contains the source code, processed tables, model-selection summaries, generated figures, and reproduction instructions used to evaluate learned electron-density operators inside a one-dimensional resonant-tunneling-diode self-consistent solver. The manuscript itself is not distributed through this repository.
 
 ## Main findings represented by this release
 
@@ -11,7 +11,6 @@ This repository accompanies the manuscript **"Acceleration of Poisson--Schroding
 
 ## Repository layout
 
-- `paper/`: final LaTeX source, compiled PDF, and referenced figures.
 - `figures_generated/`: backup copies of the generated PDF and PNG figures.
 - `programs/`: statistics, figure-generation, theory-diagnostic, manifest, and verification scripts.
 - `data/derived/`: machine-readable aggregate and case-level tables used by the manuscript.
@@ -20,22 +19,21 @@ This repository accompanies the manuscript **"Acceleration of Poisson--Schroding
 - `experiments/`: source code, settings, tables, reports, and figures for the uniform-tolerance MLP evaluation.
 - `environment/`: Python and software environment records.
 - `reports/`: reproducibility, theory, citation, and visual-quality checks.
-- `zenodo/`: metadata and instructions for the complete data archive.
+- `data_archive/`: download information, inventory, and checksums for the complete data archive.
 
 ## Data availability
 
-The GitHub repository intentionally excludes large MAT records and model checkpoints. The complete reproducibility archive contains those files with SHA-256 manifests and is prepared separately for Zenodo. After downloading the archive, extract it so that its `data/`, `experiments/`, and `manifest/` directories overlay the repository root.
+The GitHub repository intentionally excludes large MAT records and model checkpoints. The complete reproducibility archive is shared through [Quark Drive](https://pan.quark.cn/s/e0a2cc65ad44) as `neural-density-operator-rtd-data-v1.0.0.zip` (543,829,263 bytes). Its SHA-256 digest is `B32387E1B4C19E8FA78AEDD5A65EEC919F1DAC04290A401E4DFB290CA2C380A9`. After downloading the archive, extract it so that its `data/`, `experiments/`, and `manifest/` directories overlay the repository root.
 
 No model retraining is required to regenerate the reported statistics and figures. The archived records are read directly.
 
-## Reproduce the paper outputs
+## Reproduce the reported outputs
 
 Requirements:
 
 - Python 3.11
 - packages in `environment/requirements.txt`
 - MATLAB R2023a for rerunning MATLAB strategy code
-- XeLaTeX for compiling the manuscript
 
 After extracting the complete data archive over the repository root, run:
 
@@ -43,21 +41,13 @@ After extracting the complete data archive over the repository root, run:
 powershell -ExecutionPolicy Bypass -File programs/run_all.ps1
 ```
 
-To compile only the manuscript:
-
-```powershell
-Set-Location paper
-xelatex -interaction=nonstopmode manuscript.tex
-xelatex -interaction=nonstopmode manuscript.tex
-```
-
 ## Scope of the release
 
-The scripts reproduce statistics, diagnostics, figures, and the manuscript from archived outputs. They do not retrain neural operators or rerun the complete strategy benchmark by default. Training and strategy entry points are retained for methodological transparency.
+The scripts reproduce statistics, diagnostics, and figures from archived outputs. They do not retrain neural operators or rerun the complete strategy benchmark by default. Training and strategy entry points are retained for methodological transparency.
 
 ## Citation
 
-Please use the metadata in `CITATION.cff`. A versioned Zenodo DOI will be added when the complete archive is deposited.
+Please use the metadata in `CITATION.cff` and include the versioned archive filename and checksum when referring to the complete data release.
 
 ## Licenses
 

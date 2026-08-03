@@ -14,6 +14,8 @@ SHA_PATH = MANIFEST_DIR / "sha256.txt"
 EXCLUDED_RELATIVE_PATHS = {
     "manifest/file_inventory.csv",
     "manifest/sha256.txt",
+    "reports/release_verification.json",
+    "reports/release_verification.md",
     "reports/summit_verification.json",
     "reports/summit_verification.md",
 }
