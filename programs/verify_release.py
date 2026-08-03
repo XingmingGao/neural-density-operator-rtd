@@ -16,8 +16,8 @@ MANIFEST = ROOT / "manifest" / "file_inventory.csv"
 EXPECTED_MLP_SHA = (
     "583303558699AA7A3C3FBABC2427771BB77026C98E830A331358E1ABCB38FD01"
 )
-ARCHIVE_SHA = "B32387E1B4C19E8FA78AEDD5A65EEC919F1DAC04290A401E4DFB290CA2C380A9"
-ARCHIVE_URL = "https://pan.quark.cn/s/e0a2cc65ad44"
+ARCHIVE_SHA = "E1F0C0E30C707D3F7639DBB27F9D05C368232E95FE827264E51D631B3BEB5726"
+ARCHIVE_URL = "https://pan.quark.cn/s/ef67cef6dd32"
 MLP_RUN = ROOT / "experiments" / "mlp_pure_operator_uniform_1e6_20260803"
 EXCLUDED_MANIFEST_PATHS = {
     "manifest/file_inventory.csv",
@@ -27,7 +27,7 @@ EXCLUDED_MANIFEST_PATHS = {
     "reports/summit_verification.json",
     "reports/summit_verification.md",
 }
-EXCLUDED_MANIFEST_SUFFIXES = {".aux", ".log", ".out"}
+EXCLUDED_MANIFEST_SUFFIXES = {".aux", ".log", ".out", ".pyc"}
 
 
 def sha256(path: Path) -> str:
@@ -63,6 +63,7 @@ def verify_manifest(failures: list[str]) -> int:
         for path in ROOT.rglob("*")
         if path.is_file()
         and ".git" not in path.relative_to(ROOT).parts
+        and "__pycache__" not in path.relative_to(ROOT).parts
         and path.relative_to(ROOT).as_posix() not in EXCLUDED_MANIFEST_PATHS
         and path.suffix.lower() not in EXCLUDED_MANIFEST_SUFFIXES
     }

@@ -24,9 +24,7 @@ This repository accompanies the study **"Closed-Loop Evaluation and Hybrid Accel
 
 ## Data availability
 
-The GitHub repository intentionally excludes large MAT records and model checkpoints. The currently public reproducibility archive is shared through [Quark Drive](https://pan.quark.cn/s/e0a2cc65ad44) as `neural-density-operator-rtd-data-v1.0.0.zip` (543,829,263 bytes). Its SHA-256 digest is `B32387E1B4C19E8FA78AEDD5A65EEC919F1DAC04290A401E4DFB290CA2C380A9`. It contains the original six-strategy records.
-
-The updated `neural-density-operator-rtd-data-v1.1.0.zip` archive adds the fixed-warm-start controls, rejected periodic smoke tests, three-pass R2025b timing records, and the synchronized revision package. Its size is 638,976,396 bytes and its SHA-256 digest is `E1F0C0E30C707D3F7639DBB27F9D05C368232E95FE827264E51D631B3BEB5726`. The archive has passed a full ZIP CRC test. Its new Quark link will be posted here after manual upload.
+The GitHub repository intentionally excludes large MAT records and model checkpoints. The complete reproducibility archive is shared through [Quark Drive](https://pan.quark.cn/s/ef67cef6dd32) as `neural-density-operator-rtd-data-v1.1.0.zip` (638,976,396 bytes). Its SHA-256 digest is `E1F0C0E30C707D3F7639DBB27F9D05C368232E95FE827264E51D631B3BEB5726`. It includes the original six-strategy records, fixed-warm-start controls, rejected periodic smoke tests, three-pass R2025b timing records, and the synchronized revision package. The archive has passed a full ZIP CRC test.
 
 After downloading a complete archive, extract it so that its `data/`, `experiments/`, and `manifest/` directories overlay the repository root.
 

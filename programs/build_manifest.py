@@ -19,7 +19,7 @@ EXCLUDED_RELATIVE_PATHS = {
     "reports/summit_verification.json",
     "reports/summit_verification.md",
 }
-EXCLUDED_SUFFIXES = {".aux", ".log", ".out"}
+EXCLUDED_SUFFIXES = {".aux", ".log", ".out", ".pyc"}
 
 
 def sha256(path: Path) -> str:
@@ -36,6 +36,7 @@ def included(path: Path) -> bool:
         relative not in EXCLUDED_RELATIVE_PATHS
         and path.suffix.lower() not in EXCLUDED_SUFFIXES
         and ".git" not in path.relative_to(ROOT).parts
+        and "__pycache__" not in path.relative_to(ROOT).parts
     )
 
 
