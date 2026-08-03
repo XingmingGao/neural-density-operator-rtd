@@ -386,12 +386,23 @@ def main():
             "max_iterations": max(r["iterations"] for r in group),
             "mean_traditional_calls": mean(r["traditional_calls"] for r in group),
             "mean_nn_calls": mean(r["nn_calls"] for r in group),
+            "paired_mean_iterations": mean(r["iterations"] for r in paired),
+            "paired_mean_traditional_calls": mean(
+                r["traditional_calls"] for r in paired
+            ),
+            "paired_mean_nn_calls": mean(r["nn_calls"] for r in paired),
             "mean_final_residual": mean(r["final_residual"] for r in group),
             "all_case_mean_gummel_time_sec": mean(r["gummel_time_sec"] for r in group),
             "all_case_mean_total_time_sec": mean(r["total_time_sec"] for r in group),
             "paired_time_cases": len(valid_paired_with_ref_time),
+            "paired_mean_ref_gummel_time_sec": mean(
+                r["ref_gummel_time_sec"] for r in valid_paired_with_ref_time
+            ),
             "mean_gummel_time_sec": mean(
                 r["gummel_time_sec"] for r in valid_paired_with_ref_time
+            ),
+            "paired_mean_ref_total_time_sec": mean(
+                r["ref_total_time_sec"] for r in valid_paired_with_ref_total_time
             ),
             "mean_total_time_sec": mean(
                 r["total_time_sec"] for r in valid_paired_with_ref_total_time
@@ -460,6 +471,60 @@ def main():
 
     summary_fields = list(summary[0].keys())
     write_csv(OUT / "strategy_summary.csv", summary, summary_fields)
+
+    attempt_costs = []
+    for dirname, label in STRATEGY_LABELS.items():
+        group = [r for r in rows if r["strategy_dir"] == dirname]
+        status_groups = defaultdict(list)
+        for r in group:
+            if (
+                dirname == "MLP_pure_operator"
+                and np.isclose(r["ef"], 0.123456)
+            ):
+                if r["bias_index"] == 1:
+                    status = "initial_nonfinite_failure"
+                else:
+                    status = "not_independently_evaluated_after_continuation_failure"
+            elif r["paired_strict_converged"]:
+                status = "paired_valid"
+            elif r["strict_converged"]:
+                status = "reference_unavailable"
+            else:
+                status = "failed_attempt"
+            status_groups[status].append(r)
+
+        for status, status_rows in sorted(status_groups.items()):
+            attempt_costs.append({
+                "strategy_dir": dirname,
+                "strategy": label,
+                "status": status,
+                "cases": len(status_rows),
+                "mean_iterations": mean(r["iterations"] for r in status_rows),
+                "total_iterations": sum(r["iterations"] for r in status_rows),
+                "mean_traditional_calls": mean(
+                    r["traditional_calls"] for r in status_rows
+                ),
+                "total_traditional_calls": sum(
+                    r["traditional_calls"] for r in status_rows
+                ),
+                "mean_nn_calls": mean(r["nn_calls"] for r in status_rows),
+                "total_nn_calls": sum(r["nn_calls"] for r in status_rows),
+                "mean_gummel_time_sec": mean(
+                    r["gummel_time_sec"] for r in status_rows
+                ),
+                "total_gummel_time_sec": sum(
+                    r["gummel_time_sec"] for r in status_rows
+                ),
+                "mean_total_time_sec": mean(
+                    r["total_time_sec"] for r in status_rows
+                ),
+                "total_time_sec": sum(r["total_time_sec"] for r in status_rows),
+            })
+    write_csv(
+        OUT / "strategy_attempt_costs.csv",
+        attempt_costs,
+        list(attempt_costs[0].keys()),
+    )
 
     by_ef = []
     for (dirname, ef), group in sorted(defaultdict(list, {

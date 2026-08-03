@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -29,7 +30,9 @@ MLP_STRATEGY_ROOT = (
     / "raw_results"
 )
 ANALYSIS_ROOT = DATA_ROOT / "derived"
-FIG_DIR = PACKAGE_ROOT / "figures_generated"
+LATEX_ROOT = PACKAGE_ROOT / "paper"
+BACKUP_FIG_DIR = PACKAGE_ROOT / "figures_generated"
+FIG_DIR = LATEX_ROOT / "figures" if LATEX_ROOT.is_dir() else BACKUP_FIG_DIR
 REPORT_PATH = PACKAGE_ROOT / "reports" / "paper_figures_generation_report.md"
 
 
@@ -43,6 +46,7 @@ OFFLINE_SUMMARIES = {
 SUMMARY_CSV = ANALYSIS_ROOT / "strategy_summary.csv"
 BY_EF_CSV = ANALYSIS_ROOT / "strategy_by_ef.csv"
 DETAIL_CSV = ANALYSIS_ROOT / "strategy_detail.csv"
+OFFLINE_CASE_AUDIT_CSV = ANALYSIS_ROOT / "offline_dataset_case_audit.csv"
 P1_DETAIL_CSV = DATA_ROOT / "p1_same_state_probe" / "tables" / "p1_probe_detail.csv"
 
 REP_EF = 0.067097
@@ -117,6 +121,7 @@ class FigureResult:
 
 def ensure_dirs() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
+    BACKUP_FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def maybe_float(value: str | float | int | None) -> float:
@@ -166,6 +171,12 @@ def savefig(fig: plt.Figure, filename: str) -> str:
     png = out.with_suffix(".png")
     fig.savefig(png, dpi=300, bbox_inches="tight")
     plt.close(fig)
+    backup_pdf = BACKUP_FIG_DIR / filename
+    backup_png = BACKUP_FIG_DIR / png.name
+    if out.resolve() != backup_pdf.resolve():
+        shutil.copy2(out, backup_pdf)
+    if png.resolve() != backup_png.resolve():
+        shutil.copy2(png, backup_png)
     return str(out)
 
 
@@ -1013,6 +1024,7 @@ def fig4_offline_operator_metrics() -> FigureResult:
 def fig5_offline_vs_closed_loop() -> FigureResult:
     metrics = load_offline_metrics()
     summary_rows = read_csv_rows(SUMMARY_CSV)
+    detail_rows = read_csv_rows(DETAIL_CSV)
     models = ["MLP", "U-Net", "DeepONet", "FNO"]
     pure_map = {"MLP": "MLP_pure_operator", "FNO": "FNO_pure_operator"}
 
@@ -1024,7 +1036,7 @@ def fig5_offline_vs_closed_loop() -> FigureResult:
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(models, rotation=25, ha="right")
     axes[0].set_ylabel("test density RelL2")
-    axes[0].set_title("Single-step density error", pad=10)
+    axes[0].set_title("Offline single-step error", pad=10)
     finite_offline = [v for v in offline if finite(v) and v > 0]
     if finite_offline:
         axes[0].set_ylim(min(finite_offline) / 1.6, max(finite_offline) * 3.0)
@@ -1032,25 +1044,49 @@ def fig5_offline_vs_closed_loop() -> FigureResult:
 
     closed_models = ["MLP", "FNO"]
     rates = []
+    rate_counts = []
     for model in closed_models:
         row = get_strategy_summary(summary_rows, pure_map[model])
-        rates.append(maybe_float(row.get("strict_converged_rate_pct")) if row else math.nan)
+        converged = maybe_float(row.get("strict_converged_within_2001_cases")) if row else math.nan
+        cases = maybe_float(row.get("cases")) if row else math.nan
+        rate_counts.append((int(converged), int(cases)))
+        rates.append(100.0 * converged / cases if cases > 0 else math.nan)
     x2 = np.arange(len(closed_models))
     axes[1].bar(x2, rates, color=[COLORS[m] for m in closed_models], edgecolor="white")
     axes[1].set_ylim(0, 120)
     axes[1].set_xticks(x2)
     axes[1].set_xticklabels([f"{m} pure" for m in closed_models], rotation=15, ha="right")
-    axes[1].set_ylabel("numerically converged and finite (%)")
-    axes[1].set_title("Numerical convergence", pad=10)
-    for xval, yval in zip(x2, rates):
-        axes[1].text(xval, yval + 3, f"{yval:.1f}%", ha="center", va="bottom", fontsize=8, clip_on=False)
-
-    endpoint_u_errors = []
-    for model in closed_models:
-        row = get_strategy_summary(summary_rows, pure_map[model])
-        endpoint_u_errors.append(
-            maybe_float(row.get("mean_u_rel_l2")) if row else math.nan
+    axes[1].set_ylabel("converged within 2001 updates (%)")
+    axes[1].set_title("Closed-loop convergence\n(common update budget)", pad=10)
+    for xval, yval, (count, total) in zip(x2, rates, rate_counts):
+        axes[1].text(
+            xval,
+            yval + 3,
+            f"{count}/{total}",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+            clip_on=False,
         )
+
+    paired_rows: dict[str, dict[tuple[float, int], dict[str, str]]] = {}
+    for model in closed_models:
+        strategy = pure_map[model]
+        paired_rows[model] = {
+            (maybe_float(row["ef"]), int(row["bias_index"])): row
+            for row in detail_rows
+            if row["strategy_dir"] == strategy
+            and maybe_bool(row["paired_strict_converged"])
+        }
+    common_keys = set(paired_rows["MLP"]) & set(paired_rows["FNO"])
+    if len(common_keys) != 107:
+        raise RuntimeError(
+            f"Expected 107 common MLP/FNO endpoint conditions, found {len(common_keys)}"
+        )
+    endpoint_u_errors = [
+        float(np.mean([maybe_float(paired_rows[model][key]["u_rel_l2"]) for key in common_keys]))
+        for model in closed_models
+    ]
     axes[2].bar(
         x2,
         safe_log_values(endpoint_u_errors),
@@ -1062,8 +1098,8 @@ def fig5_offline_vs_closed_loop() -> FigureResult:
     axes[2].set_xticklabels(
         [f"{m} pure" for m in closed_models], rotation=15, ha="right"
     )
-    axes[2].set_ylabel("mean endpoint $U$ RelL2")
-    axes[2].set_title("Physical endpoint error", pad=10)
+    axes[2].set_ylabel("mean endpoint $U$ RelL2 vs reference")
+    axes[2].set_title("Endpoint disagreement\n(common 107 conditions)", pad=10)
     finite_endpoint = [
         value for value in endpoint_u_errors if finite(value) and value > 0
     ]
@@ -1082,7 +1118,11 @@ def fig5_offline_vs_closed_loop() -> FigureResult:
     )
 
     path = savefig(fig, "fig5_offline_vs_closed_loop.pdf")
-    return FigureResult(Path(path).name, "overall_best_summary.json + strategy_summary.csv", "Generated offline-vs-closed-loop comparison.")
+    return FigureResult(
+        Path(path).name,
+        "overall_best_summary.json + strategy_summary/detail.csv",
+        "Generated offline-vs-closed-loop comparison with a common update budget and common endpoint set.",
+    )
 
 
 def fig6_pure_operator_by_ef() -> FigureResult:
@@ -1122,10 +1162,23 @@ def fig6_pure_operator_by_ef() -> FigureResult:
             ax.set_xticklabels([f"{ef:.3f}" for ef in efs], rotation=25, ha="right")
             ax.set_xlabel("$E_f$")
     axes[0].set_ylim(0, 38)
+    axes[0].annotate(
+        "1 failed; 35 not\nindependently evaluated",
+        xy=(x[-1] - width / 2, 0.4),
+        xytext=(x[-1] - 1.0, 8.0),
+        fontsize=7,
+        ha="center",
+        va="bottom",
+        arrowprops={"arrowstyle": "->", "color": COLORS["MLP"], "lw": 0.8},
+    )
     axes[0].legend(loc="lower left", frameon=False)
     axes[1].legend(loc="best", frameon=False)
     path = savefig(fig, "fig6_pure_operator_by_ef.pdf")
-    return FigureResult(Path(path).name, "strategy_by_ef.csv", "Generated by-Ef pure-operator comparison.")
+    return FigureResult(
+        Path(path).name,
+        "strategy_by_ef.csv",
+        "Generated by-Ef pure-operator comparison with the continuation-dependent MLP records identified.",
+    )
 
 
 def fig7_fno_speedup_error_pareto() -> FigureResult:
@@ -1455,6 +1508,132 @@ def fig12_p1_density_vs_potential_transfer() -> FigureResult:
     )
 
 
+def fig13_offline_dataset_distribution() -> FigureResult:
+    rows = read_csv_rows(OFFLINE_CASE_AUDIT_CSV)
+    splits = ["train", "validation", "test"]
+    split_labels = {"train": "Train", "validation": "Validation", "test": "Test"}
+    split_colors = {"train": "#4477aa", "validation": "#228833", "test": "#cc6677"}
+    closed_loop_efs = np.array([0.023953, 0.067097, 0.098348, 0.123456])
+    closed_loop_biases = np.arange(0.0, 0.36, 0.01)
+
+    parsed = [
+        {
+            "split": row["split"],
+            "ef": maybe_float(row["ef_eV"]),
+            "bias": maybe_float(row["bias_voltage_V"]),
+            "kept": maybe_float(row["kept_iterations"]),
+        }
+        for row in rows
+    ]
+    fig, axes = plt.subplots(2, 2, figsize=(10.5, 7.2), constrained_layout=True)
+
+    ax = axes[0, 0]
+    for split in splits:
+        selected = [row for row in parsed if row["split"] == split]
+        ax.scatter(
+            [row["bias"] for row in selected],
+            [row["ef"] for row in selected],
+            s=15,
+            alpha=0.55,
+            color=split_colors[split],
+            label=split_labels[split],
+            edgecolors="none",
+        )
+    grid_bias, grid_ef = np.meshgrid(closed_loop_biases, closed_loop_efs)
+    ax.scatter(
+        grid_bias.ravel(),
+        grid_ef.ravel(),
+        s=14,
+        marker="x",
+        linewidths=0.75,
+        color="#202020",
+        label="Closed-loop grid",
+        zorder=5,
+    )
+    ax.set_xlabel("Bias (V)")
+    ax.set_ylabel("$E_f$ (eV)")
+    ax.set_title("Condition coverage")
+    ax.legend(
+        frameon=False,
+        fontsize=7,
+        ncol=2,
+        loc="upper right",
+        bbox_to_anchor=(0.99, 0.89),
+    )
+
+    all_efs = sorted({row["ef"] for row in parsed})
+    ef_width = 0.0036
+    ax = axes[0, 1]
+    bottom = np.zeros(len(all_efs))
+    for split in splits:
+        counts = np.array(
+            [sum(row["split"] == split and np.isclose(row["ef"], ef) for row in parsed) for ef in all_efs]
+        )
+        ax.bar(
+            all_efs,
+            counts,
+            width=ef_width,
+            bottom=bottom,
+            color=split_colors[split],
+            label=split_labels[split],
+            edgecolor="white",
+            linewidth=0.25,
+        )
+        bottom += counts
+    for ef in closed_loop_efs:
+        ax.axvline(ef, color="#202020", linestyle="--", linewidth=0.65, alpha=0.75)
+    ax.set_xlabel("$E_f$ (eV)")
+    ax.set_ylabel("Cases")
+    ax.set_title("Case count by $E_f$")
+    ax.legend(frameon=False, fontsize=7, ncol=3, loc="upper right")
+
+    all_biases = sorted({row["bias"] for row in parsed})
+    ax = axes[1, 0]
+    bottom = np.zeros(len(all_biases))
+    for split in splits:
+        counts = np.array(
+            [sum(row["split"] == split and np.isclose(row["bias"], bias) for row in parsed) for bias in all_biases]
+        )
+        ax.bar(
+            all_biases,
+            counts,
+            width=0.008,
+            bottom=bottom,
+            color=split_colors[split],
+            label=split_labels[split],
+            edgecolor="white",
+            linewidth=0.25,
+        )
+        bottom += counts
+    ax.set_xlabel("Bias (V)")
+    ax.set_ylabel("Cases")
+    ax.set_title("Case count by bias")
+
+    ax = axes[1, 1]
+    bins = np.arange(0.5, max(row["kept"] for row in parsed) + 1.5, 4)
+    for split in splits:
+        values = [row["kept"] for row in parsed if row["split"] == split]
+        ax.hist(
+            values,
+            bins=bins,
+            color=split_colors[split],
+            label=split_labels[split],
+            alpha=0.58,
+        )
+    ax.set_yscale("log")
+    ax.set_xlabel("Kept states per trajectory")
+    ax.set_ylabel("Cases")
+    ax.set_title("Trajectory-length distribution")
+    ax.legend(frameon=False, fontsize=7)
+
+    path = savefig(fig, "fig13_offline_dataset_distribution.pdf")
+    return FigureResult(
+        Path(path).name,
+        "offline_dataset_case_audit.csv",
+        "Generated case-level parameter coverage, split counts, and trajectory-length distribution.",
+    )
+
+
 def generate_all() -> list[FigureResult]:
     ensure_dirs()
     setup_style()
@@ -1470,6 +1649,7 @@ def generate_all() -> list[FigureResult]:
         fig10_profile_comparison_case,
         fig11_error_heatmap,
         fig12_p1_density_vs_potential_transfer,
+        fig13_offline_dataset_distribution,
     ]
     results = []
     for generator in generators:
@@ -1480,9 +1660,10 @@ def generate_all() -> list[FigureResult]:
 
 def write_report(results: list[FigureResult]) -> None:
     lines = [
-        "# Study Figure Generation Report",
+        "# Paper Figure Generation Report",
         "",
         f"- Output directory: `{FIG_DIR}`",
+        f"- Backup directory: `{BACKUP_FIG_DIR}`",
         f"- Representative case for residual/profile figures: `Ef={REP_EF:.6f}`, `bias_index={REP_BIAS_INDEX}`, `bias={REP_BIAS_VOLTAGE:.2f}`",
         "",
         "| Figure | Source | Note |",
@@ -1501,7 +1682,7 @@ def main() -> None:
     print("")
     print(f"Generated {len(results)} figures.")
     print(f"Report: {REPORT_PATH}")
-    print(f"Figure directory: {FIG_DIR}")
+    print(f"LaTeX figure directory: {FIG_DIR}")
 
 
 if __name__ == "__main__":

@@ -109,6 +109,21 @@ def main() -> None:
     require(len(by_ef) == 24, f"Expected 24 by-Ef rows, found {len(by_ef)}", failures)
     require(len(detail) == 864, f"Expected 864 detail rows, found {len(detail)}", failures)
 
+    baseline_summary = read_csv(DERIVED / "simple_hybrid_baseline_summary.csv")
+    baseline_detail = read_csv(DERIVED / "simple_hybrid_baseline_detail.csv")
+    repeated_by_run = read_csv(DERIVED / "repeated_timing_by_run.csv")
+    repeated_summary = read_csv(DERIVED / "repeated_timing_summary.csv")
+    require(
+        len(baseline_summary) == 2 and len(baseline_detail) == 288,
+        "Simple hybrid baseline tables are incomplete",
+        failures,
+    )
+    require(
+        len(repeated_by_run) == 21 and len(repeated_summary) == 7,
+        "Repeated timing tables are incomplete",
+        failures,
+    )
+
     mlp_rows = [row for row in detail if row["strategy_dir"] == "MLP_pure_operator"]
     require(len(mlp_rows) == 144, f"Expected 144 MLP rows, found {len(mlp_rows)}", failures)
     require(
@@ -183,6 +198,7 @@ def main() -> None:
             (10, "profile_comparison_case"),
             (11, "error_heatmap"),
             (12, "p1_density_vs_potential_transfer"),
+            (13, "offline_dataset_distribution"),
         ]
         for suffix in ("pdf", "png")
     }
@@ -208,6 +224,8 @@ def main() -> None:
         "strategy_summary_rows": len(summary),
         "strategy_by_ef_rows": len(by_ef),
         "strategy_detail_rows": len(detail),
+        "simple_baseline_detail_rows": len(baseline_detail),
+        "repeated_timing_run_rows": len(repeated_by_run),
         "uniform_1e6_mlp_cases": len(mlp_rows),
         "uniform_1e6_mlp_strict_converged": sum(as_bool(row["strict_converged"]) for row in mlp_rows),
         "uniform_1e6_mlp_within_2001": sum(
@@ -229,6 +247,7 @@ def main() -> None:
         "",
         f"- Manifest files verified: {manifest_rows}.",
         f"- Strategy tables: {len(detail)} detail, {len(by_ef)} by-Ef, {len(summary)} summary rows.",
+        f"- Simple controls: {len(baseline_detail)} detail rows; repeated timing: {len(repeated_by_run)} run summaries.",
         f"- Uniform-1e-6 MLP: {result['uniform_1e6_mlp_strict_converged']}/144 strict; {result['uniform_1e6_mlp_within_2001']}/144 within 2001 updates.",
         f"- Same-state probe rows: {len(p1_detail)}.",
         f"- Generated figure files: {len(expected_figures)}.",
