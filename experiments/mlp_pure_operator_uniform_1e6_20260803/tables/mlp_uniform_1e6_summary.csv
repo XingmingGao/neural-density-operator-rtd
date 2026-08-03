@@ -1,0 +1,2 @@
+﻿ef,cases,strict_converged_cases,finite_final_cases,nonfinite_trajectory_cases,checkpoint_match_cases,uniform_1e6_tolerance_cases,converged_within_2001_cases,median_iterations,max_iterations,median_final_residual,median_gummel_time_sec,median_total_time_sec,median_endpoint_u_rel_l2,median_endpoint_n_rel_l2,median_endpoint_current_rel_error,q1_endpoint_u_rel_l2,q3_endpoint_u_rel_l2
+,144,108,108,36,144,144,100,78.0,8817,9.911637194208266e-07,0.045207250000000004,0.3418957,0.009446615894502259,0.0026678655029923025,0.009477640722320255,0.003211772359479016,0.10154097906473998

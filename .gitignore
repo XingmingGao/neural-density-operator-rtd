@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store
+Thumbs.db
+
+# Complete records and checkpoints are distributed through the data archive.
+data/raw/**/*.mat
+experiments/**/raw_results/
+experiments/**/checkpoints/
+*.pt
+*.pth
+*.ckpt

@@ -1,0 +1,51 @@
+{
+  "run_index": 8,
+  "name": "G_w96_m32_b4_lr1e-5_lg0p01",
+  "selection_metric": "val_total",
+  "selection_value": 0.00010439858133774275,
+  "config": {
+    "name": "G_w96_m32_b4_lr1e-5_lg0p01",
+    "width": 96,
+    "modes": 32,
+    "blocks": 4,
+    "lr": 1e-05,
+    "lambda_grad": 0.01,
+    "dropout": 0.0,
+    "seed": 50,
+    "batch_size": 128,
+    "epochs": 1500,
+    "weight_decay": 1e-06,
+    "grad_clip": 1.0,
+    "selection_metric": "val_total"
+  },
+  "parameters": 1227457,
+  "best_epoch": 1424,
+  "train": {
+    "total": 7.926196322690278e-07,
+    "mse_n": 7.91131212736218e-07,
+    "grad_n": 1.488421310114063e-07,
+    "rel_n_norm": 0.0008792583947069943,
+    "rel_n_phys": 0.0006231982179451733,
+    "charge_error": 0.00036049040829918037
+  },
+  "val": {
+    "total": 0.00010439858133774275,
+    "mse_n": 0.00010412735641314914,
+    "grad_n": 2.712269938172085e-05,
+    "rel_n_norm": 0.0010783274425193667,
+    "rel_n_phys": 0.0007550168413824091,
+    "charge_error": 0.0003557597568336253
+  },
+  "test": {
+    "total": 8.28815673765562e-07,
+    "mse_n": 8.270566073566871e-07,
+    "grad_n": 1.759073464146401e-07,
+    "rel_n_norm": 0.0008652738761156797,
+    "rel_n_phys": 0.0006065208632635939,
+    "charge_error": 0.00037432666559813213
+  },
+  "state_path": "E:\\REX\\Research Issue\\ai4sch\\operater_learning\\NEW\\FNO_mainline\\stage2_several_Ef_FNO\\fno_n_operator_hparam_sweep_Nd\\008_G_w96_m32_b4_lr1e-5_lg0p01\\best_n_operator_fno1d.pt",
+  "full_path": "E:\\REX\\Research Issue\\ai4sch\\operater_learning\\NEW\\FNO_mainline\\stage2_several_Ef_FNO\\fno_n_operator_hparam_sweep_Nd\\008_G_w96_m32_b4_lr1e-5_lg0p01\\best_n_operator_full.pt",
+  "history_path": "E:\\REX\\Research Issue\\ai4sch\\operater_learning\\NEW\\FNO_mainline\\stage2_several_Ef_FNO\\fno_n_operator_hparam_sweep_Nd\\008_G_w96_m32_b4_lr1e-5_lg0p01\\history.json",
+  "summary_path": "E:\\REX\\Research Issue\\ai4sch\\operater_learning\\NEW\\FNO_mainline\\stage2_several_Ef_FNO\\fno_n_operator_hparam_sweep_Nd\\008_G_w96_m32_b4_lr1e-5_lg0p01\\summary.json"
+}

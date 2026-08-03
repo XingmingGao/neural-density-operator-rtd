@@ -1,0 +1,4 @@
+﻿split,cases,samples,unique_ef_values,ef_min_eV,ef_max_eV,unique_bias_indices,bias_index_min,bias_index_max
+train,797,9565,29,0.01,0.25,41,1,41
+validation,171,1896,29,0.01,0.25,41,1,41
+test,171,2075,29,0.01,0.25,40,1,41

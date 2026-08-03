@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the accompanying manuscript and archived release."
+title: "Neural Electron-Density Operators for RTD Self-Consistent Solvers"
+type: software
+version: 1.0.0
+date-released: 2026-08-03
+authors:
+  - family-names: Gao
+    given-names: Xingming
+  - family-names: Ji
+    given-names: Xia
+  - family-names: Jiang
+    given-names: Haiyan
+  - family-names: Lu
+    given-names: Tiao
+  - family-names: Yao
+    given-names: Wenqi
+repository-code: "https://github.com/XingmingGao/neural-density-operator-rtd"
+license: MIT
+keywords:
+  - neural operator
+  - electron density
+  - Poisson--Schrodinger solver
+  - resonant tunneling diode
+  - Fourier neural operator
