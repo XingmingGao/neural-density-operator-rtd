@@ -6,9 +6,11 @@ Status: **PASS**
 
 - P1 files: 20.
 - State-model pairs: 300.
+- Selected MLP/FNO state-model pairs: 200.
 - Maximum relative residual of the exact resolvent identity: 6.303e-12.
 - Maximum stored-potential reconstruction residual: 4.426e-12.
 - Maximum observed-error / proved-bound ratio: 0.652359.
+- Maximum selected-model observed-error / proved-bound ratio: 0.521529.
 
 ## Directional secant diagnostic
 

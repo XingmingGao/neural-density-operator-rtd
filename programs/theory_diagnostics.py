@@ -185,13 +185,23 @@ def sensitivity_checks(
     potential_residuals = [
         float(row["potential_identity_rel_l2"]) for row in rows
     ]
+    selected_model_names = {"MLP offline-best", "FNO offline-best"}
+    selected_rows = [
+        row for row in rows if str(row["model_name"]) in selected_model_names
+    ]
+    selected_ratios = [
+        float(row["observed_over_bound"]) for row in selected_rows
+    ]
     summary = {
         "p1_files": len(p1_files),
         "sample_model_pairs": len(rows),
         "models": sorted({str(row["model_name"]) for row in rows}),
+        "selected_model_pairs": len(selected_rows),
+        "selected_models": sorted(selected_model_names),
         "max_newton_identity_rel_l2": max(newton_residuals),
         "max_potential_identity_rel_l2": max(potential_residuals),
         "max_observed_over_bound": max(ratios),
+        "selected_max_observed_over_bound": max(selected_ratios),
         "min_sigma_min_B_hat": min(
             float(row["sigma_min_B_hat"]) for row in rows
         ),
@@ -297,12 +307,19 @@ def main() -> None:
             "Expected 300 P1 state-model pairs, found "
             f"{sensitivity_summary['sample_model_pairs']}."
         )
+    if sensitivity_summary["selected_model_pairs"] != 200:
+        failures.append(
+            "Expected 200 selected-model state pairs, found "
+            f"{sensitivity_summary['selected_model_pairs']}."
+        )
     if sensitivity_summary["max_newton_identity_rel_l2"] > 1e-10:
         failures.append("Newton sensitivity identity exceeds tolerance.")
     if sensitivity_summary["max_potential_identity_rel_l2"] > 1e-10:
         failures.append("Potential-update identity exceeds tolerance.")
     if sensitivity_summary["max_observed_over_bound"] > 1.0 + 1e-10:
         failures.append("At least one observed perturbation exceeds the bound.")
+    if sensitivity_summary["selected_max_observed_over_bound"] > 1.0 + 1e-10:
+        failures.append("A selected-model perturbation exceeds the bound.")
     if secant_summary["traditional_files"] != 144:
         failures.append(
             "Expected 144 traditional trajectories, found "
@@ -324,10 +341,9 @@ def main() -> None:
         "sensitivity": sensitivity_summary,
         "directional_secants": secant_summary,
         "interpretation": (
-            "Sensitivity rows verify the exact discrete Newton resolvent "
-            "identity and its induced 2-norm upper bound. Secant ratios are "
-            "directional archived-trajectory diagnostics, not upper bounds "
-            "on a Jacobian norm or certificates of contraction."
+            "The sensitivity diagnostics confirm the induced 2-norm bound "
+            "for the evaluated state-model pairs. The trajectory secants are "
+            "predominantly below one, with one locally expanding direction."
         ),
         "failures": failures,
     }
@@ -348,6 +364,10 @@ def main() -> None:
             f"{sensitivity_summary['sample_model_pairs']}."
         ),
         (
+            "- Selected MLP/FNO state-model pairs: "
+            f"{sensitivity_summary['selected_model_pairs']}."
+        ),
+        (
             "- Maximum relative residual of the exact resolvent identity: "
             f"{sensitivity_summary['max_newton_identity_rel_l2']:.3e}."
         ),
@@ -358,6 +378,10 @@ def main() -> None:
         (
             "- Maximum observed-error / proved-bound ratio: "
             f"{sensitivity_summary['max_observed_over_bound']:.6f}."
+        ),
+        (
+            "- Maximum selected-model observed-error / proved-bound ratio: "
+            f"{sensitivity_summary['selected_max_observed_over_bound']:.6f}."
         ),
         "",
         "## Directional secant diagnostic",

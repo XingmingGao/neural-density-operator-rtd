@@ -284,6 +284,22 @@ def main() -> None:
     if theory_path.is_file():
         diagnostics = json.loads(theory_path.read_text(encoding="utf-8"))
         require(diagnostics.get("status") == "PASS", "Theory diagnostics did not pass", failures)
+        sensitivity = diagnostics.get("sensitivity", {})
+        require(
+            int(sensitivity.get("selected_model_pairs", -1)) == 200,
+            "Selected MLP/FNO sensitivity pair count changed",
+            failures,
+        )
+        require(
+            math.isclose(
+                float(sensitivity.get("selected_max_observed_over_bound", math.nan)),
+                0.5215290996004471,
+                rel_tol=1e-12,
+                abs_tol=1e-12,
+            ),
+            "Selected MLP/FNO sensitivity-bound ratio changed",
+            failures,
+        )
 
     manifest_rows = verify_manifest(failures)
     result = {
