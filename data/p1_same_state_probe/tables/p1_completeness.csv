@@ -1,0 +1,61 @@
+﻿ef,bias_index,model_name,states,finite_states,complete
+0.023953,1,FNO offline-best,5,5,True
+0.023953,1,MLP historical closed-loop,5,5,True
+0.023953,1,MLP offline-best,5,5,True
+0.023953,10,FNO offline-best,5,5,True
+0.023953,10,MLP historical closed-loop,5,5,True
+0.023953,10,MLP offline-best,5,5,True
+0.023953,18,FNO offline-best,5,5,True
+0.023953,18,MLP historical closed-loop,5,5,True
+0.023953,18,MLP offline-best,5,5,True
+0.023953,27,FNO offline-best,5,5,True
+0.023953,27,MLP historical closed-loop,5,5,True
+0.023953,27,MLP offline-best,5,5,True
+0.023953,36,FNO offline-best,5,5,True
+0.023953,36,MLP historical closed-loop,5,5,True
+0.023953,36,MLP offline-best,5,5,True
+0.067097,1,FNO offline-best,5,5,True
+0.067097,1,MLP historical closed-loop,5,5,True
+0.067097,1,MLP offline-best,5,5,True
+0.067097,10,FNO offline-best,5,5,True
+0.067097,10,MLP historical closed-loop,5,5,True
+0.067097,10,MLP offline-best,5,5,True
+0.067097,18,FNO offline-best,5,5,True
+0.067097,18,MLP historical closed-loop,5,5,True
+0.067097,18,MLP offline-best,5,5,True
+0.067097,27,FNO offline-best,5,5,True
+0.067097,27,MLP historical closed-loop,5,5,True
+0.067097,27,MLP offline-best,5,5,True
+0.067097,36,FNO offline-best,5,5,True
+0.067097,36,MLP historical closed-loop,5,5,True
+0.067097,36,MLP offline-best,5,5,True
+0.098348,1,FNO offline-best,5,5,True
+0.098348,1,MLP historical closed-loop,5,5,True
+0.098348,1,MLP offline-best,5,5,True
+0.098348,10,FNO offline-best,5,5,True
+0.098348,10,MLP historical closed-loop,5,5,True
+0.098348,10,MLP offline-best,5,5,True
+0.098348,18,FNO offline-best,5,5,True
+0.098348,18,MLP historical closed-loop,5,5,True
+0.098348,18,MLP offline-best,5,5,True
+0.098348,27,FNO offline-best,5,5,True
+0.098348,27,MLP historical closed-loop,5,5,True
+0.098348,27,MLP offline-best,5,5,True
+0.098348,36,FNO offline-best,5,5,True
+0.098348,36,MLP historical closed-loop,5,5,True
+0.098348,36,MLP offline-best,5,5,True
+0.123456,1,FNO offline-best,5,5,True
+0.123456,1,MLP historical closed-loop,5,5,True
+0.123456,1,MLP offline-best,5,5,True
+0.123456,10,FNO offline-best,5,5,True
+0.123456,10,MLP historical closed-loop,5,5,True
+0.123456,10,MLP offline-best,5,5,True
+0.123456,18,FNO offline-best,5,5,True
+0.123456,18,MLP historical closed-loop,5,5,True
+0.123456,18,MLP offline-best,5,5,True
+0.123456,27,FNO offline-best,5,5,True
+0.123456,27,MLP historical closed-loop,5,5,True
+0.123456,27,MLP offline-best,5,5,True
+0.123456,36,FNO offline-best,5,5,True
+0.123456,36,MLP historical closed-loop,5,5,True
+0.123456,36,MLP offline-best,5,5,True

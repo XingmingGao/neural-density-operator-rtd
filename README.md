@@ -1,6 +1,6 @@
-# Closed-Loop Evaluation of Neural Electron-Density Operators for RTD Solvers
+# Closed-Loop Evaluation of Neural Electron-Density Surrogates for RTD Solvers
 
-This repository accompanies the study **"Closed-Loop Evaluation and Hybrid Acceleration of Neural Electron-Density Operators for Poisson--Schrodinger Solvers."** It contains the source code, processed tables, model-selection summaries, generated figures, and reproduction instructions used to evaluate learned electron-density operators inside a one-dimensional resonant-tunneling-diode self-consistent solver. The manuscript itself is not distributed through this repository.
+This repository accompanies the study **"Closed-Loop Evaluation and Hybrid Acceleration of Neural Electron-Density Surrogates for Poisson--Schrodinger Solvers."** It contains the source code, processed tables, model-selection summaries, generated figures, and reproduction instructions used to evaluate learned electron-density surrogates inside a one-dimensional resonant-tunneling-diode self-consistent solver. The manuscript itself is not distributed through this repository.
 
 ## Main findings represented by this release
 
@@ -15,6 +15,7 @@ This repository accompanies the study **"Closed-Loop Evaluation and Hybrid Accel
 - `figures_generated/`: backup copies of the generated PDF and PNG figures.
 - `programs/`: statistics, dataset-audit, figure-generation, timing-audit, theory-diagnostic, manifest, and verification scripts.
 - `data/derived/`: machine-readable aggregate and case-level tables used by the manuscript.
+- `data/p1_same_state_probe/tables/`: lightweight same-state comparison tables used by the analysis.
 - `data/offline_summaries/`: selected offline sweep summaries for MLP, U-Net, DeepONet, and FNO.
 - `data/strategy_code/`: MATLAB and Python source files for the conventional, pure-operator, and hybrid strategies.
 - `experiments/`: source code, settings, tables, reports, and figures for the uniform-tolerance MLP evaluation.
@@ -24,7 +25,7 @@ This repository accompanies the study **"Closed-Loop Evaluation and Hybrid Accel
 
 ## Data availability
 
-The GitHub repository intentionally excludes large MAT records and model checkpoints. The complete reproducibility archive is shared through [Quark Drive](https://pan.quark.cn/s/ef67cef6dd32) as `neural-density-operator-rtd-data-v1.1.0.zip` (638,976,396 bytes). Its SHA-256 digest is `E1F0C0E30C707D3F7639DBB27F9D05C368232E95FE827264E51D631B3BEB5726`. It includes the original six-strategy records, fixed-warm-start controls, rejected periodic smoke tests, three-pass R2025b timing records, and the synchronized revision package. The archive has passed a full ZIP CRC test.
+The GitHub repository intentionally excludes large MAT records and model checkpoints. The complete reproducibility archive is shared through [Quark Drive](https://pan.quark.cn/s/0558428a34bf) as `neural-density-operator-rtd-data-v1.2.0.zip` (657,267,736 bytes). Its SHA-256 digest is `9BD83BD687F4EA5A1B71160BE7642A8FE910207E97E7ACDD0144E3547E05B664`. It includes the original six-strategy records, fixed-warm-start controls, rejected periodic smoke tests, three-pass R2025b timing records, and the synchronized revision package. The archive has passed a full ZIP CRC test.
 
 After downloading a complete archive, extract it so that its `data/`, `experiments/`, and `manifest/` directories overlay the repository root.
 
@@ -47,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File programs/run_all.ps1
 
 ## Scope of the release
 
-The scripts reproduce statistics, diagnostics, and figures from archived outputs. They do not retrain neural operators or rerun the complete strategy benchmark by default. Training and strategy entry points are retained for methodological transparency.
+The scripts reproduce statistics, diagnostics, and figures from archived outputs. They do not retrain the neural surrogates or rerun the complete strategy benchmark by default. Training and strategy entry points are retained for methodological transparency.
 
 ## Citation
 

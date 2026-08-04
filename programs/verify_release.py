@@ -16,8 +16,16 @@ MANIFEST = ROOT / "manifest" / "file_inventory.csv"
 EXPECTED_MLP_SHA = (
     "583303558699AA7A3C3FBABC2427771BB77026C98E830A331358E1ABCB38FD01"
 )
-ARCHIVE_SHA = "E1F0C0E30C707D3F7639DBB27F9D05C368232E95FE827264E51D631B3BEB5726"
-ARCHIVE_URL = "https://pan.quark.cn/s/ef67cef6dd32"
+ARCHIVE_NAME = "neural-density-operator-rtd-data-v1.2.0.zip"
+ARCHIVE_SIZE_BYTES = 657267736
+ARCHIVE_SHA = "9BD83BD687F4EA5A1B71160BE7642A8FE910207E97E7ACDD0144E3547E05B664"
+ARCHIVE_URL = "https://pan.quark.cn/s/0558428a34bf"
+ARCHIVE_INVENTORY = ROOT / "data_archive" / "full_archive_file_inventory_v1.2.0.csv"
+ARCHIVE_CHECKPOINT_PATH = (
+    "experiments/mlp_pure_operator_uniform_1e6_20260803/checkpoints/"
+    "mlp_offline_best/overall_best_n_operator_full.pt"
+)
+ARCHIVE_P1_DETAIL_PATH = "data/p1_same_state_probe/tables/p1_probe_detail.csv"
 MLP_RUN = ROOT / "experiments" / "mlp_pure_operator_uniform_1e6_20260803"
 EXCLUDED_MANIFEST_PATHS = {
     "manifest/file_inventory.csv",
@@ -97,11 +105,47 @@ def main() -> None:
         "README does not state the manuscript-exclusion policy",
         failures,
     )
-    require(ARCHIVE_URL in readme and ARCHIVE_SHA in readme, "README archive metadata is incomplete", failures)
+    require(
+        ARCHIVE_URL in readme
+        and ARCHIVE_SHA in readme
+        and ARCHIVE_NAME in readme
+        and f"{ARCHIVE_SIZE_BYTES:,} bytes" in readme,
+        "README archive metadata is incomplete",
+        failures,
+    )
+    archive_readme = ROOT / "data_archive" / "README.md"
+    require(archive_readme.is_file(), f"Missing archive README: {archive_readme}", failures)
+    if archive_readme.is_file():
+        archive_readme_text = archive_readme.read_text(encoding="utf-8")
+        require(
+            ARCHIVE_URL in archive_readme_text
+            and ARCHIVE_SHA in archive_readme_text
+            and ARCHIVE_NAME in archive_readme_text
+            and f"{ARCHIVE_SIZE_BYTES:,} bytes" in archive_readme_text,
+            "Archive README metadata is incomplete",
+            failures,
+        )
     archive_checksum = ROOT / "data_archive" / "archive_checksum.txt"
     require(archive_checksum.is_file(), f"Missing archive checksum: {archive_checksum}", failures)
     if archive_checksum.is_file():
-        require(ARCHIVE_SHA in archive_checksum.read_text(encoding="utf-8"), "Archive checksum changed", failures)
+        archive_checksum_text = archive_checksum.read_text(encoding="utf-8")
+        require(
+            ARCHIVE_SHA in archive_checksum_text and ARCHIVE_NAME in archive_checksum_text,
+            "Archive checksum changed",
+            failures,
+        )
+    versioned_checksum = ROOT / "data_archive" / f"{ARCHIVE_NAME}.sha256.txt"
+    require(versioned_checksum.is_file(), f"Missing versioned archive checksum: {versioned_checksum}", failures)
+    if versioned_checksum.is_file():
+        versioned_checksum_text = versioned_checksum.read_text(encoding="utf-8")
+        require(
+            ARCHIVE_SHA in versioned_checksum_text and ARCHIVE_NAME in versioned_checksum_text,
+            "Versioned archive checksum changed",
+            failures,
+        )
+    require(ARCHIVE_INVENTORY.is_file(), f"Missing archive inventory: {ARCHIVE_INVENTORY}", failures)
+    archive_inventory_rows = read_csv(ARCHIVE_INVENTORY) if ARCHIVE_INVENTORY.is_file() else []
+    archive_inventory = {row["relative_path"]: row for row in archive_inventory_rows}
 
     summary = read_csv(DERIVED / "strategy_summary.csv")
     by_ef = read_csv(DERIVED / "strategy_by_ef.csv")
@@ -178,12 +222,24 @@ def main() -> None:
     p1_path = DATA / "p1_same_state_probe" / "tables" / "p1_probe_detail.csv"
     require(p1_path.is_file(), f"Missing archive table: {p1_path}", failures)
     p1_detail = read_csv(p1_path) if p1_path.is_file() else []
+    p1_inventory_entry = archive_inventory.get(ARCHIVE_P1_DETAIL_PATH)
+    require(
+        p1_inventory_entry is not None,
+        f"Same-state table is absent from archive inventory: {ARCHIVE_P1_DETAIL_PATH}",
+        failures,
+    )
     if p1_path.is_file():
         require(
             len(p1_detail) == 300,
             f"Expected 300 same-state rows, found {len(p1_detail)}",
             failures,
         )
+        if p1_inventory_entry is not None:
+            require(
+                sha256(p1_path) == p1_inventory_entry["sha256"].upper(),
+                "Same-state table differs from the archived copy",
+                failures,
+            )
 
     expected_figures = {
         f"fig{number}_{stem}.{suffix}"
@@ -208,7 +264,18 @@ def main() -> None:
         require(path.is_file() and path.stat().st_size > 1000, f"Missing or empty figure: {path}", failures)
 
     checkpoint = MLP_RUN / "checkpoints" / "mlp_offline_best" / "overall_best_n_operator_full.pt"
-    require(checkpoint.is_file(), f"Missing archive checkpoint: {checkpoint}", failures)
+    checkpoint_entry = archive_inventory.get(ARCHIVE_CHECKPOINT_PATH)
+    require(
+        checkpoint_entry is not None,
+        f"Checkpoint is absent from archive inventory: {ARCHIVE_CHECKPOINT_PATH}",
+        failures,
+    )
+    if checkpoint_entry is not None:
+        require(
+            checkpoint_entry["sha256"].upper() == EXPECTED_MLP_SHA,
+            "Archived MLP checkpoint hash mismatch",
+            failures,
+        )
     if checkpoint.is_file():
         require(sha256(checkpoint) == EXPECTED_MLP_SHA, "MLP checkpoint hash mismatch", failures)
 
