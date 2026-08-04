@@ -14,9 +14,10 @@ HERE = Path(__file__).resolve().parent
 PACKAGE_ROOT = HERE.parent
 PROJECT_NEW = PACKAGE_ROOT.parent
 OUT = PACKAGE_ROOT / "data" / "derived"
-REFERENCE_ROOT = PACKAGE_ROOT / "data" / "raw" / "strategies" / "traditional"
+FULL_GRID_ROOT = PACKAGE_ROOT / "experiments" / "full_grid_r2025b_20260804"
+REFERENCE_ROOT = FULL_GRID_ROOT / "traditional"
 TIMING_ROOT = PACKAGE_ROOT / "experiments" / "timing_repeats_r2025b_20260804"
-SIMPLE_BASELINE_ROOT = PACKAGE_ROOT / "experiments" / "simple_hybrid_baselines_20260804"
+SIMPLE_BASELINE_ROOT = FULL_GRID_ROOT
 REJECTED_PERIODIC_ROOT = PACKAGE_ROOT / "experiments" / "rejected_periodic_smoke_20260804"
 
 BASELINES = {

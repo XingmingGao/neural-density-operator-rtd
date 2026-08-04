@@ -16,11 +16,11 @@ MANIFEST = ROOT / "manifest" / "file_inventory.csv"
 EXPECTED_MLP_SHA = (
     "583303558699AA7A3C3FBABC2427771BB77026C98E830A331358E1ABCB38FD01"
 )
-ARCHIVE_NAME = "neural-density-operator-rtd-data-v1.2.0.zip"
-ARCHIVE_SIZE_BYTES = 657267736
-ARCHIVE_SHA = "9BD83BD687F4EA5A1B71160BE7642A8FE910207E97E7ACDD0144E3547E05B664"
-ARCHIVE_URL = "https://pan.quark.cn/s/0558428a34bf"
-ARCHIVE_INVENTORY = ROOT / "data_archive" / "full_archive_file_inventory_v1.2.0.csv"
+ARCHIVE_NAME = "neural-density-operator-rtd-data-v1.3.0.zip"
+ARCHIVE_SIZE_BYTES = 759047709
+ARCHIVE_SHA = "FC99A3824273BA59A6732978F030B8D314D3CD57C616C5EDF0F40362634005FB"
+ARCHIVE_URL = "https://pan.quark.cn/s/5e85e2ff6e7a"
+ARCHIVE_INVENTORY = ROOT / "data_archive" / "full_archive_file_inventory_v1.3.0.csv"
 ARCHIVE_CHECKPOINT_PATH = (
     "experiments/mlp_pure_operator_uniform_1e6_20260803/checkpoints/"
     "mlp_offline_best/overall_best_n_operator_full.pt"

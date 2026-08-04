@@ -27,6 +27,14 @@ if (Test-Path -LiteralPath $timingRoot) {
 & $PythonExe (Join-Path $PSScriptRoot "build_reproducibility_audit.py")
 if ($LASTEXITCODE -ne 0) { throw "Reproducibility audit failed." }
 
+$fullGridRoot = Join-Path $releaseRoot "experiments\full_grid_r2025b_20260804"
+if (Test-Path -LiteralPath $fullGridRoot) {
+    & $PythonExe (Join-Path $PSScriptRoot "audit_full_grid_r2025b_rerun.py")
+    if ($LASTEXITCODE -ne 0) { throw "Full-grid R2025b rerun audit failed." }
+} else {
+    Write-Host "Full-grid MAT records are absent; retaining the distributed rerun-audit tables."
+}
+
 & $PythonExe (Join-Path $PSScriptRoot "theory_diagnostics.py")
 if ($LASTEXITCODE -ne 0) { throw "Theory diagnostics failed." }
 

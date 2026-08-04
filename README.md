@@ -8,7 +8,7 @@ This repository accompanies the study **"Closed-Loop Evaluation and Hybrid Accel
 - The selected MLP and FNO checkpoints are evaluated inside the same Poisson--Newton closed loop.
 - Numerical convergence, reference-relative endpoint agreement, self-consistent-loop speedup, and end-to-end speedup are reported separately.
 - Three fixed empirical FNO hybrid strategies combine neural predictions with conventional density evaluations.
-- Two fixed-warm-start controls and a three-pass timing audit test the strategy-specific and timing claims.
+- Two fixed-warm-start controls and a three-pass repeated timing experiment assess the strategy-specific and timing results.
 
 ## Repository layout
 
@@ -25,7 +25,7 @@ This repository accompanies the study **"Closed-Loop Evaluation and Hybrid Accel
 
 ## Data availability
 
-The GitHub repository intentionally excludes large MAT records and model checkpoints. The complete reproducibility archive is shared through [Quark Drive](https://pan.quark.cn/s/0558428a34bf) as `neural-density-operator-rtd-data-v1.2.0.zip` (657,267,736 bytes). Its SHA-256 digest is `9BD83BD687F4EA5A1B71160BE7642A8FE910207E97E7ACDD0144E3547E05B664`. It includes the original six-strategy records, fixed-warm-start controls, rejected periodic smoke tests, three-pass R2025b timing records, and the synchronized revision package. The archive has passed a full ZIP CRC test.
+The GitHub repository intentionally excludes large MAT records and model checkpoints. The complete reproducibility archive is shared through [Quark Drive](https://pan.quark.cn/s/5e85e2ff6e7a) as `neural-density-operator-rtd-data-v1.3.0.zip` (759,047,709 bytes). Its SHA-256 digest is `FC99A3824273BA59A6732978F030B8D314D3CD57C616C5EDF0F40362634005FB`. It includes the serial seven-strategy MATLAB R2025b full-grid rerun, the uniform-tolerance MLP evaluation, fixed-warm-start controls, three-pass repeated timing records, updated statistics and figures, and the synchronized bilingual revision package. The archive has passed a full ZIP CRC test.
 
 After downloading a complete archive, extract it so that its `data/`, `experiments/`, and `manifest/` directories overlay the repository root.
 
@@ -37,8 +37,7 @@ Requirements:
 
 - Python 3.11
 - packages in `environment/requirements.txt`
-- MATLAB R2023a for the archived full-grid strategy environment
-- MATLAB R2025b for reproducing the separate three-pass timing audit
+- MATLAB R2025b for reproducing the serial full-grid and repeated timing experiments
 
 After extracting the complete data archive over the repository root, run:
 

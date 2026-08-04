@@ -14,8 +14,28 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 PACKAGE_ROOT = SCRIPT_DIR.parent
 DATA_ROOT = PACKAGE_ROOT / "data"
 OUT = DATA_ROOT / "derived"
+FULL_GRID_ROOT = (
+    PACKAGE_ROOT / "experiments" / "full_grid_r2025b_20260804"
+)
 EXPECTED_MLP_CHECKPOINT_SHA256 = (
     "583303558699AA7A3C3FBABC2427771BB77026C98E830A331358E1ABCB38FD01"
+)
+
+# The MAT records store the dimensionless part of the Tsu--Esaki quadrature in
+# the solver's scaled energy unit. This common factor restores A/cm^2 using the
+# constants in the archived MATLAB implementation.
+M_EFF_SCALED = 0.067 * 9.10938
+Q_E_SCALED = 1.60218
+K_B_SCALED = 1.380650524e-4
+TEMPERATURE_K = 300.0
+HBAR_SCALED = 1.05467
+CURRENT_DENSITY_SCALE_A_PER_CM2 = (
+    1.0e10
+    * Q_E_SCALED
+    * M_EFF_SCALED
+    * K_B_SCALED
+    * TEMPERATURE_K
+    / (2.0 * math.pi**2 * HBAR_SCALED**3)
 )
 
 STRATEGY_LABELS = {
@@ -28,23 +48,16 @@ STRATEGY_LABELS = {
 }
 
 STRATEGY_SOURCES = {
-    "traditional": DATA_ROOT / "raw" / "strategies" / "traditional",
+    "traditional": FULL_GRID_ROOT / "traditional",
     "MLP_pure_operator": PACKAGE_ROOT
     / "experiments"
     / "mlp_pure_operator_uniform_1e6_20260803"
     / "raw_results",
-    "FNO_pure_operator": DATA_ROOT / "raw" / "strategies" / "FNO_pure_operator",
-    "FNO_nn_guided_damping": DATA_ROOT
-    / "raw"
-    / "strategies"
-    / "FNO_nn_guided_damping",
-    "FNO_defect_corrected_nn_burst": DATA_ROOT
-    / "raw"
-    / "strategies"
+    "FNO_pure_operator": FULL_GRID_ROOT / "FNO_pure_operator",
+    "FNO_nn_guided_damping": FULL_GRID_ROOT / "FNO_nn_guided_damping",
+    "FNO_defect_corrected_nn_burst": FULL_GRID_ROOT
     / "FNO_defect_corrected_nn_burst",
-    "FNO_continuation_short_nn_correction": DATA_ROOT
-    / "raw"
-    / "strategies"
+    "FNO_continuation_short_nn_correction": FULL_GRID_ROOT
     / "FNO_continuation_short_nn_correction",
 }
 
@@ -102,7 +115,10 @@ def parse_file(path):
     break_reason = str(scalar(mat_struct_get(sd, "break_reason", "")))
     gummel_time_sec = finite_float(mat_struct_get(sd, "gummel_time_sec", np.nan))
     total_time_sec = finite_float(data.get("total_time_sec", mat_struct_get(sd, "total_time_sec", np.nan)))
-    current_density = finite_complex(data.get("J_b", mat_struct_get(sd, "current_density", np.nan)))
+    current_integral = finite_complex(
+        data.get("J_b", mat_struct_get(sd, "current_density", np.nan))
+    )
+    current_density = CURRENT_DENSITY_SCALE_A_PER_CM2 * current_integral
     checkpoint_sha256 = str(
         scalar(data.get("checkpoint_sha256", mat_struct_get(sd, "checkpoint_sha256", "")))
     )
@@ -580,12 +596,16 @@ def main():
             key: str(value) for key, value in STRATEGY_SOURCES.items()
         },
         "mlp_checkpoint_sha256": EXPECTED_MLP_CHECKPOINT_SHA256,
+        "current_density_scale_A_per_cm2": CURRENT_DENSITY_SCALE_A_PER_CM2,
         "note": (
             "MLP_pure_operator is recomputed from the offline-best checkpoint with "
             "a uniform 1e-6 stopping tolerance for all 144 conditions. The verified "
             "result contains 108 strict finite convergences, including 100 within "
-            "2001 updates. All other strategies use the original full MAT files. "
-            "Only NT1_Ef*_outputuv*.mat files enter the statistics."
+            "2001 updates. Traditional and FNO strategies use the 144-condition "
+            "MATLAB R2025b full-grid rerun in full_grid_r2025b_20260804. "
+            "Only NT1_Ef*_outputuv*.mat files enter the statistics. The stored "
+            "Tsu--Esaki quadrature is converted to A/cm^2 with the common "
+            "dimensional factor recorded in current_density_scale_A_per_cm2."
         ),
     }
     with (OUT / "analysis_meta.json").open("w", encoding="utf-8") as f:
