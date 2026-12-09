@@ -4,6 +4,8 @@ The FNO ranks continuation and polynomial starting potentials. A conventional tr
 
 ## Inspect or redraw, without rerunning scans
 
+**Table 1 (pure-model forward scans):** [four-row factual table, per-case inputs, and source provenance](table1/README.md). Run `python table1/evaluate.py` to verify all counts and error means from the 576 released scalar records; no weights, pickles or solver run are needed.
+
 Run commands below **from this directory**. `python prepare.py --check` checks the public files against SHA256SUMS (standard library only). Under `measurements/`, each batch has its original protocol, per-attempt CSV (including failures), and the matching numerical potential arrays. The four scan batches also have paired and inclusive summaries, breakdowns by level and independent check tables. Full scans contain 144 attempts per method; repeat108 excludes the entire level containing the budget failure, not just the failed point.
 
 ```text
