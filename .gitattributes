@@ -1,5 +1,7 @@
 * text=auto
 *.m text eol=crlf
+# This captured source is byte-checked by the closed-loop diagnostic.
+experiments/full_grid_r2025b_20260804/FNO_pure_operator/gummel.m text eol=lf
 *.ps1 text eol=crlf
 *.py text eol=lf
 *.tex text eol=lf

@@ -14,12 +14,10 @@ SHA_PATH = MANIFEST_DIR / "sha256.txt"
 EXCLUDED_RELATIVE_PATHS = {
     "manifest/file_inventory.csv",
     "manifest/sha256.txt",
-    "reports/release_verification.json",
-    "reports/release_verification.md",
     "reports/summit_verification.json",
     "reports/summit_verification.md",
 }
-EXCLUDED_SUFFIXES = {".aux", ".log", ".out", ".pyc"}
+EXCLUDED_SUFFIXES = {".aux", ".log", ".out"}
 
 
 def sha256(path: Path) -> str:
@@ -35,8 +33,8 @@ def included(path: Path) -> bool:
     return (
         relative not in EXCLUDED_RELATIVE_PATHS
         and path.suffix.lower() not in EXCLUDED_SUFFIXES
-        and ".git" not in path.relative_to(ROOT).parts
-        and "__pycache__" not in path.relative_to(ROOT).parts
+        and not any(part in {"__pycache__", "tmp", "backup"} for part in path.relative_to(ROOT).parts)
+        and path.suffix.lower() != ".pyc"
     )
 
 

@@ -9,10 +9,7 @@ HERE = Path(__file__).resolve().parent
 PACKAGE_ROOT = HERE.parent
 PROJECT_NEW = PACKAGE_ROOT.parent
 OUTPUT_ROOT = PACKAGE_ROOT / "experiments" / "timing_repeats_r2025b_20260804"
-SOURCE_ROOTS = [
-    PROJECT_NEW / "strategies",
-    PACKAGE_ROOT / "data" / "strategy_code",
-]
+SOURCE_ROOTS = [PACKAGE_ROOT / "experiments" / "full_grid_r2025b_20260804"]
 
 STRATEGIES = [
     "traditional",

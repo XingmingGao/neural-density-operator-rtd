@@ -11,7 +11,7 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 
 
-DEFAULT_DATASET = str(Path(__file__).resolve().parent / "density_dataset_Nd.pt")
+DEFAULT_DATASET = str(Path(__file__).resolve().parents[3] / "data" / "training" / "density_dataset_Nd.pt")
 DEFAULT_OUTDIR = str(Path(__file__).resolve().parent / "n_operator_runs_Nd")
 
 SEED = 42

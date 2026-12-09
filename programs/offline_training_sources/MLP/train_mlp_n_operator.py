@@ -27,6 +27,7 @@ DROPOUT = 0.0
 def auto_dataset_path():
     here = Path(__file__).resolve().parent
     candidates = [
+        Path(__file__).resolve().parents[3] / "data" / "training" / "density_dataset_Nd.pt",
         here / "density_dataset_Nd.pt",
         here / "iter_history_dataset_JX1.pt",
         here / "density_dataset.pt",

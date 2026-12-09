@@ -30,9 +30,8 @@ MLP_STRATEGY_ROOT = (
     / "raw_results"
 )
 ANALYSIS_ROOT = DATA_ROOT / "derived"
-LATEX_ROOT = PACKAGE_ROOT / "paper"
 BACKUP_FIG_DIR = PACKAGE_ROOT / "figures_generated"
-FIG_DIR = LATEX_ROOT / "figures" if LATEX_ROOT.is_dir() else BACKUP_FIG_DIR
+FIG_DIR = BACKUP_FIG_DIR
 REPORT_PATH = PACKAGE_ROOT / "reports" / "paper_figures_generation_report.md"
 
 

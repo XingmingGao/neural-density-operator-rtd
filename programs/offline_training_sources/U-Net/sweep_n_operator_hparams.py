@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader
 import train_n_operator as base
 
 
-DEFAULT_DATASET = str(Path(__file__).resolve().parent / "density_dataset_Nd.pt")
+DEFAULT_DATASET = str(Path(__file__).resolve().parents[3] / "data" / "training" / "density_dataset_Nd.pt")
 DEFAULT_OUTDIR = str(Path(__file__).resolve().parent / "n_operator_hparam_sweep_Nd")
 DEFAULT_MATLAB_OUTDIR = str(Path(__file__).resolve().parent / "n_operator_runs_Nd")
 

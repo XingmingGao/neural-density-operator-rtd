@@ -14,9 +14,7 @@ DATASET_JSON = (
     PACKAGE_ROOT / "data" / "offline_summaries" / "density_dataset_Nd.json"
 )
 OUT_DIR = PACKAGE_ROOT / "data" / "derived"
-RAW_ROOT = (
-    PACKAGE_ROOT.parent / "spatial_refinement_training_data" / "mat_runs"
-)
+RAW_ROOT = PACKAGE_ROOT / "data" / "training" / "mat_runs"
 RUN_DIRS = [
     RAW_ROOT / "dx1_train_20260616_223756" / "bcxs1_dx1nm",
     RAW_ROOT / "dx1_dense_ef_20260616_222752" / "bcxs1_dx1nm",

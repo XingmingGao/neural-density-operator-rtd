@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "records": "experiments/full_grid_r2025b_20260804/FNO_pure_operator",
+  "checkpoint": "data/models/FNO/overall_best_n_operator_full.pt",
+  "checkpoint_sha256": "29E22160B651A0C44625C8CA7802BDE96C623B1EF00F6E99C1A393BA70EE4203",
+  "source_sha256": {
+    "dlmd.m": "8DA898673F6AB51EF0D73352A2BB93B5E046F4E466FD9253631A952EA6723D24",
+    "gummel.m": "B7B1D99C41D96134EBB4A1EEF77A00B98EB232B2139D2BEADD62520E5C16884B",
+    "purse.m": "E95ACBE956937712A8F5A3FF1249DCFD33DDA0FB179D6071924A96056C205D37",
+    "n_operator_matlab_bridge.py": "93F40490A067FB8C8AD23FAD06D6778263073E616B70863EC6FD6CB89468D848"
+  },
+  "physics": {
+    "n_points": 136,
+    "q": 1.60218,
+    "k_b": 0.0001380650524,
+    "temperature": 300.0,
+    "epsilon_0": 0.08854187817,
+    "epsilon_r": 11.4,
+    "dx": 1.0,
+    "alpha": 0.5
+  },
+  "ef_values": [0.023953, 0.067097, 0.098348, 0.123456],
+  "bias_indices": [1, 18, 36],
+  "seed": 20260929,
+  "random_directions": 8,
+  "radii_u_over_q": [0.000001, 0.00001, 0.0001, 0.001],
+  "fd_steps_u_over_q": [0.00001, 0.000001, 0.0000001],
+  "tolerances": {
+    "analytic_jacobian_relative": 1e-8,
+    "fd_best_relative": 1e-4,
+    "bridge_relative": 1e-5,
+    "archive_density_relative": 0.001,
+    "archive_replay_absolute_u_over_q": 1e-6,
+    "precision_density_relative": 0.001
+  }
+}

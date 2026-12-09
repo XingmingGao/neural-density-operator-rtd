@@ -39,7 +39,7 @@ def packaged_or_legacy_root(packaged_parent: Path, strategy_dir: str) -> Path:
     packaged = packaged_parent / strategy_dir
     if packaged.is_dir():
         return packaged
-    return PROJECT_NEW / "strategies" / strategy_dir
+    raise FileNotFoundError(f"Missing packaged strategy records: {packaged}")
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
