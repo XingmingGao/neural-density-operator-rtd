@@ -72,7 +72,7 @@ as `jcp_extensions_results_v1.zip`:
 - size: 363,425,400 bytes (101 files, 409 MB unpacked);
 - SHA-256: `cda5df21c428da83faa4e0ddd9e920156c07008f25fa20e3f154ab730716c47f`.
 
-Unpack it inside this folder, so that its `results/` directory replaces the lightweight one. The scripts read the
+Unpack it inside this folder, so that its `results/` directory is merged into the one here. The scripts read the
 records from there; `paper_figs.py` and `report_numbers.py` need no rerun of the experiments.
 
 ## Notes
