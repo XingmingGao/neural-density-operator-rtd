@@ -64,8 +64,16 @@ This folder contains only the lightweight results:
 - training summaries, histories and logs of the seed runs;
 - fine-tuning logs of the DAgger runs.
 
-The raw result records (`results/benchmark/*.pkl`, about 260 MB) and the retrained checkpoints (`*.pt`) are not
-included because of their size. The scripts above regenerate them, and the authors can share them on request.
+The complete results, including the raw result records (`benchmark/*.pkl`) and all retrained and fine-tuned
+checkpoints (`*.pt`), are attached to the release
+[`jcp-extensions-results-v1`](https://github.com/XingmingGao/neural-density-operator-rtd/releases/tag/jcp-extensions-results-v1)
+as `jcp_extensions_results_v1.zip`:
+
+- size: 363,425,400 bytes (101 files, 409 MB unpacked);
+- SHA-256: `cda5df21c428da83faa4e0ddd9e920156c07008f25fa20e3f154ab730716c47f`.
+
+Unpack it inside this folder, so that its `results/` directory replaces the lightweight one. The scripts read the
+records from there; `paper_figs.py` and `report_numbers.py` need no rerun of the experiments.
 
 ## Notes
 
