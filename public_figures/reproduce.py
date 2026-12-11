@@ -4,15 +4,17 @@ import csv
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+EXP7 = HERE.parent/"experiments"/"jcp_revision"/"exp7_bistability_refined"
 NAMES = """fig1_workflow_comparison architecture_mlp architecture_unet architecture_deeponet
 architecture_fno fig6_pure_operator_by_ef fig12_p1_density_vs_potential_transfer fig_theory_check
-fig_mechanism fig8_iv_curve_comparison fig_bistability fig_grid_transfer exp5_ood_iv
+fig_mechanism fig8_iv_curve_comparison fig8_refined fig_grid_transfer exp5_ood_iv
 exp5_ood_theorem6 exp3_pareto_plot fig7_fno_speedup_error_pareto fig_acceleration
 fig2_dataset_construction fig13_offline_dataset_distribution fig9_residual_convergence_case
 fig10_profile_comparison_case fig11_error_heatmap exp6_learning_curves""".split()
@@ -45,6 +47,11 @@ def render(dest):
         for script,args in [("architecture_panels",[str(dest)]),("legacy_plots",[]),
                             ("analysis_plots",[]),("revision_figures",[])]:
             subprocess.run([sys.executable,"-B",str(HERE/(script+".py")),*args],env=env,check=True)
+        # Reuse the experiment's figure-only replay; its PNG is not a paper input.
+        out8 = Path(tmp)/"exp7"
+        subprocess.run([sys.executable,"-B",str(EXP7/"public_replay.py"),
+                        "render","--out",str(out8)],env=env,check=True)
+        shutil.copyfile(out8/"fig8_refined.pdf",dest/"fig8_refined.pdf")
     outputs={p.stem:p for p in dest.glob("*.pdf")}
     assert set(outputs)==set(NAMES),set(outputs)^set(NAMES)
     for p in outputs.values():

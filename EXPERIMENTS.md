@@ -31,12 +31,31 @@ active numerical driver and local helper modules; the frozen results are:
 | `exp4_dagger_matched` | `run01/` protocol, arm completion records, exposure/pool/batch composition, state and endpoint measurements, ablation table | Four 11,250-update arms and a pretrained reference. The near arm samples 1,093 existing last-window states, not new labels. |
 | `exp5_ood_extrap` | `run02/` protocol, ledger, attempt/point, curve, stratum and theorem-site tables | 108 paired points of 112 planned; 29 valid vector-gap sites. In-range segments of the OOD I-V figure additionally require the eight external AA archives, not interpolated points. |
 | `exp6_cosine_final` | Frozen static protocol, formal run manifest/status; `runs/20261210T201339_583663Z/formal/` measured learning curves, offline/closed-loop tables, summaries and paired ranks | Joint length/schedule change. Original MLP/FNO seeds 49/50. The four-arm intersection is 107 potential, 104 current points, distinct from Exp2. |
+| [exp7_bistability_refined](experiments/jcp_revision/exp7_bistability_refined/README.md) | Formal 642 scalar records, scan protocol/completion, crossing and bracket tables, public redraw, original scan/analysis, independent forward peak audit | Lowest contact energy, 1 mV refined traversal, TMM/FNO/C midpoint widths 14/4/2 mV. The separate 24-curve forward audit is not evidence about the reverse branch. |
 
 The plot-ready revision inputs include tables 3A/3B, the OOD point/curve/theorem
 tables and protocol, and the 6,500 actual learning-curve rows. Older core/legacy
 figures, manuscript/build files, generated figures, model/checkpoint tensors,
 per-point binary states, caches, smoke outputs and superseded run trees are outside
 this package. Historical reports may refer to artifacts outside this selection.
+
+## Exp7 without external files
+
+From the repository root, check the Exp7 source/data digests and recompute all
+six switching brackets and 18 level checks. The second command checks the
+three-seed forward peak/valley results using the release's Exp2 CSVs and
+Table 6 reference. Neither check loads a model or a state archive.
+
+```sh
+python -I -S -B experiments/jcp_revision/exp7_bistability_refined/public_replay.py check
+python -I -S -B experiments/jcp_revision/exp7_bistability_refined/peak_audit/audit_peaks.py --check
+python -B experiments/jcp_revision/exp7_bistability_refined/public_replay.py render --out build/fig8-only
+```
+
+The redraw uses the same [Fig. 8 drawing routine](experiments/jcp_revision/exp7_bistability_refined/analyze_scan.py)
+as the central renderer. See the [Exp7 guide](experiments/jcp_revision/exp7_bistability_refined/README.md)
+for the independent raw-state checks, external inputs and original smoke/full
+entry points. Exp7 is not a profile of `check_experiment_inputs.py`.
 
 ## External inputs
 

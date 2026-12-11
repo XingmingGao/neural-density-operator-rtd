@@ -16,6 +16,8 @@ python public_figures/reproduce.py render --out build/figures
 python public_figures/reproduce.py table 5
 python reference_data/four_models/evaluate.py
 python verification/check_results.py
+python -I -S -B experiments/jcp_revision/exp7_bistability_refined/public_replay.py check
+python -I -S -B experiments/jcp_revision/exp7_bistability_refined/peak_audit/audit_peaks.py --check
 ```
 
 The [figure and table index](PUBLIC_FIGURES.md) identifies each drawing
@@ -23,17 +25,16 @@ routine, its inputs and every main and supplementary table. The `table`
 command prints a transcription of the published cells; it is **not** a new
 numerical evaluation. The four-model evaluation and the independent checks
 above instead recompute statistics from the archived numerical records.
-One protocol entry remains unresolved: Table 1 and the protocol table in S2
-report ten DeepONet trials, but the available sweep contains seven. The checker
-prints a review notice for both displays and retains the manuscript values.
+The confirmed DeepONet sweep contains seven trials.
 
 | Publication item | Numerical or drawing entry point |
 |---|---|
 | Figs. 1, 2 | `public_figures/legacy_plots.py` (workflow); `architecture_panels.py` (four panels) |
-| Figs. 3, 4 | `public_figures/revision_figures.py` (groupwise closed-loop outcomes); `legacy_plots.py` (same-state comparison) |
+| Figs. 3, 4 | `public_figures/revision_figures.py` (groupwise closed-loop outcomes); [Fig. 4 same-state drawing](public_figures/legacy_plots.py), function `fig12_p1_density_vs_potential_transfer` |
 | Figs. 5, 6 | `public_figures/analysis_plots.py`; conventional Jacobian and projected density response |
 | Fig. 7 | `public_figures/revision_figures.py`; forward current-density curves |
-| Figs. 8, 9 | `public_figures/analysis_plots.py`; forward/reverse continuation and spatial-grid comparison |
+| Fig. 8 | [Refined continuation: CSV check and redraw](experiments/jcp_revision/exp7_bistability_refined/README.md); [drawing routine](experiments/jcp_revision/exp7_bistability_refined/analyze_scan.py), function `draw` |
+| Fig. 9 | `public_figures/analysis_plots.py` (spatial-grid comparison) |
 | Figs. 10, 11, 12 | `public_figures/revision_figures.py`; exp5 extrapolation and first-order diagnostics, exp3 Pareto |
 | Tables 1, 2, 3 | Four training protocols (`src/reference/study/programs`), device configuration (`solver.py`), test-set predictions; see index for model-specific input sources |
 | Table 4 | `python reference_data/four_models/evaluate.py` |
@@ -60,7 +61,7 @@ reference inputs to the relative directories used by the hash-pinned
 drivers. It neither downloads binary data nor overwrites conflicting files.
 Three historical MATLAB `purse.m` files retain their GBK-encoded comments;
 their numerical source has not been transcoded.
-Use the [experiment guide](EXPERIMENTS.md) for the six experiment families,
+Use the [experiment guide](EXPERIMENTS.md) for the seven numbered experiments,
 run identifiers, entry points and full-run prerequisites. Use separate
 working copies for expensive reruns; do not overwrite the published records.
 

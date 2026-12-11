@@ -3,138 +3,159 @@
     "final_sha256": "0250431f360d3121975beee8c5606f9dbdbbf0ec425e864fd983ca56736627c1",
     "final_raster": "016f85ade651daabb45d0c01e9365e5f359eed06f1c8d74b894d40079ac0c54b",
     "public_raster": "016f85ade651daabb45d0c01e9365e5f359eed06f1c8d74b894d40079ac0c54b",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "architecture_fno": {
     "final_sha256": "f45155f7f074c72904c0698161f0ff3a4271ce5cf2ef57cbdc4be1fbe1e0fa1a",
     "final_raster": "fd1c98fc75a09d1cc980665a713507ff9bfbc1bc1948efda4662c34d46ed659a",
     "public_raster": "fd1c98fc75a09d1cc980665a713507ff9bfbc1bc1948efda4662c34d46ed659a",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "architecture_mlp": {
     "final_sha256": "f54e51ff59f40363ae09b7be093cf16451193746d0b6428ce13803b2e3756aa8",
     "final_raster": "83f127fc30c67d0943a71d6747d681a0347dd36b59fb87f6ccfacd1d53c1fcf2",
     "public_raster": "83f127fc30c67d0943a71d6747d681a0347dd36b59fb87f6ccfacd1d53c1fcf2",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "architecture_unet": {
     "final_sha256": "5ae31f83920b727732639f16b695267271d328bb316f44e9554517b8a6422a42",
     "final_raster": "8cc9d119d6701dd74e615b8c70d5f27f06b8817f883f409ddbe4585da913a826",
     "public_raster": "8cc9d119d6701dd74e615b8c70d5f27f06b8817f883f409ddbe4585da913a826",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "exp3_pareto_plot": {
     "final_sha256": "edadcaa2b1745254133d985367430e210a0eca0d81756a5974bb1900d9f71798",
     "final_raster": "224d6a33930911a7989b8572b7458788d7f6526ca95d08f2e065d57a3437c962",
     "public_raster": "224d6a33930911a7989b8572b7458788d7f6526ca95d08f2e065d57a3437c962",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "exp5_ood_iv": {
     "final_sha256": "27271a5ecac4d2cb32f632ed5a0f41a291a763df1476ee2ba07f1d640e0440af",
     "final_raster": "a1611ff1c2b6cc4776ebffe01ab77f27e67f9746704f16db6653a5f3bc966794",
     "public_raster": "a1611ff1c2b6cc4776ebffe01ab77f27e67f9746704f16db6653a5f3bc966794",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "exp5_ood_theorem6": {
     "final_sha256": "cf1ebd157fb90286395291a80e53f383e2fc0ac3f2b29a971d346a1f652c7917",
     "final_raster": "02a76544c60f1d45f6691769a73c53eebd7f3e33a41fc75993910461833539fe",
     "public_raster": "02a76544c60f1d45f6691769a73c53eebd7f3e33a41fc75993910461833539fe",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "exp6_learning_curves": {
     "final_sha256": "2fe0ac03eab686c8fc51f36212208c316698063d9f0aaf7d70d9643162fce6bb",
     "final_raster": "6f45970fedd44707371a43021686e79628922dac3c437df30f8301f74b9a6297",
     "public_raster": "6f45970fedd44707371a43021686e79628922dac3c437df30f8301f74b9a6297",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig10_profile_comparison_case": {
     "final_sha256": "1054092c08621e234a1787ed8e50ccb2535073494ab5d75c1d62c0613224199f",
     "final_raster": "adf7aff0a0e3eb959ca2b7cfcd0099d3153eb31b19739e3e795d453f75c6ced6",
     "public_raster": "cfe6b33c44760ff3735f6736943bb1e0c3ed1025cb57fd7156c3711e03f1c380",
-    "different_pixel_fraction": 0.032905
+    "different_pixel_fraction": 0.032905,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig11_error_heatmap": {
     "final_sha256": "14d9c5a37e86c3bf9e1d948bb4848365006c2ba451a02429d01eb7a4845c27a3",
     "final_raster": "66bf26df78d7f8fcbdd63374c2f381dc717808a688a06c50515d589a1b1908ef",
     "public_raster": "29a5988cab8fda80f7d596537e3cdeeccb508e47ecea620ba68aa49b70dff8ff",
-    "different_pixel_fraction": 0.064651
+    "different_pixel_fraction": 0.064651,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig12_p1_density_vs_potential_transfer": {
-    "final_sha256": "7a5bd4ffbc630f7fe3c49d2eb9686ae64a0dab303c7255b49b621d3a1c252174",
-    "final_raster": "2f020bd0c6ca9a160fa6d9cccd79593bd1b0458cbc040b63794a53cf28fc6c50",
-    "public_raster": "2f020bd0c6ca9a160fa6d9cccd79593bd1b0458cbc040b63794a53cf28fc6c50",
-    "different_pixel_fraction": 0.0
+    "reference_edition": "manuscript_exp7_final",
+    "exp7_paper_sha256": "9488f8c24667f8569f9eb33a223d1ffe81a41b8a7845f76c423346e1beb6c036",
+    "exp7_paper_raster": "d59000f9da1ebf669dc1bd6b0e1150bdf472e27530543bcf0a1539e4402428d0",
+    "public_raster": "d59000f9da1ebf669dc1bd6b0e1150bdf472e27530543bcf0a1539e4402428d0"
   },
   "fig13_offline_dataset_distribution": {
     "final_sha256": "98660cdc5dc562ca0c750a017b0bfb252e53ae1432adf6e42ef3d0a1aafe4364",
     "final_raster": "5304f678f963e46abf5543a04feb48624b950a62669a9cbbf282bff8e9fc411e",
     "public_raster": "449de88d987fb3bc82bcbea7f4d7ae271179214e22e9ed75129fb2e725d0cafe",
-    "different_pixel_fraction": 0.071291
+    "different_pixel_fraction": 0.071291,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig1_workflow_comparison": {
     "final_sha256": "c7ae7ee507700b65aa1cff9e9d297b1e3d1b6adcdbc1561dabf857e73c978177",
     "final_raster": "b6be0c24d14024d5d878d9a1ab35b66cef92da9f3a68e8efea97b81e4d7e564b",
     "public_raster": "b6be0c24d14024d5d878d9a1ab35b66cef92da9f3a68e8efea97b81e4d7e564b",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig2_dataset_construction": {
     "final_sha256": "260e4bb70b8f3e23d47e403cdc2602c6028d3d8e91b409e03598f88f32ee1e34",
     "final_raster": "5196ada99dfdb098ba059e5db1a5b86538e6534a1746eec143940ad637c2dd0b",
     "public_raster": "caf47021c8a3ca75bd575d807d70c4d34bee6b0e7997fd340f3e11e7fc54fc7b",
-    "different_pixel_fraction": 0.012993
+    "different_pixel_fraction": 0.012993,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig6_pure_operator_by_ef": {
     "final_sha256": "6cac0415e68a4b648c2e0840da433a21ed725a6354184b160d1dd4775dbafd34",
     "final_raster": "f33886c5f5a992b0963c37756b9df2f278d76d527dc2152a9f15913d1e0d313f",
     "public_raster": "f33886c5f5a992b0963c37756b9df2f278d76d527dc2152a9f15913d1e0d313f",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig7_fno_speedup_error_pareto": {
     "final_sha256": "41e6d07adb84da4682abca82428105c5c12177842ac8c865fd616643396879ad",
     "final_raster": "6a1fd7818866f933def77e8f4a566043ca3e5633310639315a57b1888c94b793",
     "public_raster": "fe356a339afa648c56e598b959fc9a09166b995eb703c90701091dbb699622b0",
-    "different_pixel_fraction": 0.036364
+    "different_pixel_fraction": 0.036364,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig8_iv_curve_comparison": {
     "final_sha256": "0b55a635397fa88848861669e4fab5602310a614a0fd4a6afce8c265be060bb6",
     "final_raster": "30b2bcf8cffc90c8de325797feae55c332bd68dd68b025c4335d2e08cd9dd069",
     "public_raster": "30b2bcf8cffc90c8de325797feae55c332bd68dd68b025c4335d2e08cd9dd069",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig9_residual_convergence_case": {
     "final_sha256": "ade5ef46740ad71fe3d67ff366b021efd07e9fa7211479185bdb515041b24aef",
     "final_raster": "cb79b80ae38c39652060200688f7f98085282d756f03a275e92e003e6025e9b7",
     "public_raster": "6ed6ab2f801f50ae2bd12ac19a401c8e3b69d4bb5e9059d945817d6cc04d94af",
-    "different_pixel_fraction": 0.048889
+    "different_pixel_fraction": 0.048889,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig_acceleration": {
     "final_sha256": "f9823fb0a118ca12a9a08154be40ea1cbb4a0d6389758aa116e7becadcfc497b",
     "final_raster": "ec2df30824f840efb32eeb54b69980db40ae08910cc37dc1e580169fab273ecc",
     "public_raster": "ec2df30824f840efb32eeb54b69980db40ae08910cc37dc1e580169fab273ecc",
-    "different_pixel_fraction": 0.0
-  },
-  "fig_bistability": {
-    "final_sha256": "3e2ce7496c6f533003f2253868840b2b2da4b0efc7581265158a46c5ca782008",
-    "final_raster": "4d29eba251f8cd8a829b86cccfaaf174113ece90f8e8b9bcf97876b1e96d9d88",
-    "public_raster": "4d29eba251f8cd8a829b86cccfaaf174113ece90f8e8b9bcf97876b1e96d9d88",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig_grid_transfer": {
     "final_sha256": "1273a817545d260450df7c07c19329bd7b028f47e4756d6eb0985e99876ae1e5",
     "final_raster": "8f0c1f73d50ab0481f6efca52daa851810ac29b95107f4eb14e53123fdafb5fc",
     "public_raster": "8f0c1f73d50ab0481f6efca52daa851810ac29b95107f4eb14e53123fdafb5fc",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig_mechanism": {
     "final_sha256": "f1e42ca892f11d1effceb4d140c8fb4418e5a8685d6cecc9a053b4538fed2d58",
     "final_raster": "1b9916655ca5be05fc413bc3ce11a676aeda269afba9709503eb0fc19119a54d",
     "public_raster": "1b9916655ca5be05fc413bc3ce11a676aeda269afba9709503eb0fc19119a54d",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
   },
   "fig_theory_check": {
     "final_sha256": "e11c623ef119076de226dbdc00c0a036d7d64e458baf5f5a9154b94a9c1449d9",
     "final_raster": "f3bbb2ffe054a2d7454c0ad06809b6ec1f03c744180444f8811352f86a83448f",
     "public_raster": "f3bbb2ffe054a2d7454c0ad06809b6ec1f03c744180444f8811352f86a83448f",
-    "different_pixel_fraction": 0.0
+    "different_pixel_fraction": 0,
+    "reference_edition": "manuscript_final_layout"
+  },
+  "fig8_refined": {
+    "reference_edition": "manuscript_exp7_final",
+    "exp7_paper_sha256": "344bee7db2f5da2144c38d1a38a3e499d7020915a2fb704dc19223bcc42bfda9",
+    "exp7_paper_raster": "26b2409954e08ef42b52a6156c3bf713dfe96a1fac77fbbe59dc941cee701768",
+    "public_raster": "26b2409954e08ef42b52a6156c3bf713dfe96a1fac77fbbe59dc941cee701768"
   }
 }

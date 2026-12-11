@@ -1,5 +1,5 @@
 Model,Search trials,Seed,Max. epochs,Selected epoch,Learning rate,lambda_g
 MLP,7,49,1000,996,10^-5,0.01
 U-Net,7,47,1500,513,10^-4,0.01
-DeepONet,10,46,1500,505,10^-4,0.01
+DeepONet,7,46,1500,505,10^-4,0.01
 FNO,10,50,1500,1424,10^-5,0.01

@@ -65,5 +65,13 @@
  "NEW/summit/releases/fno_initial_guess_20261209/study_release/measurements/confirm_full/summary.csv": "56cf194caa0159c66e74faac10f1a016e6e953804e06f6f70a4003d157bbaef3",
  "NEW/summit/releases/fno_initial_guess_20261209/study_release/measurements/repeat108/summary.csv": "03cb7b062656daf1f0a9b69a599d6abbe508627605cc0b32437dc05722233cbc",
  "experiments/jcp_revision/exp2_multiseed_final/evaluation/run01/seed_metrics.csv": "cb132b67e5e188d524b751a06e06571efa6c84e2eabd4f9f5e2cb66937dcbec5",
- "experiments/jcp_revision/exp4_dagger_matched/run01/exp4_dagger_ablation.csv": "3c1d2a563f6167491c6af5c8b789203fe6675c8d5aa7dd271c0212baa19ba06f"
+ "experiments/jcp_revision/exp4_dagger_matched/run01/exp4_dagger_ablation.csv": "3c1d2a563f6167491c6af5c8b789203fe6675c8d5aa7dd271c0212baa19ba06f",
+ "experiments/jcp_revision/exp7_bistability_refined/analyze_scan.py": "85f9a0b6b753b46dff8addaa58b567f6047e52ea6e848e3366b2ae061309ea58",
+ "experiments/jcp_revision/exp7_bistability_refined/run01/full/points.csv": "ad76ab2de35ddd47f6701bd4a1f96a3990d9745d7a3cb7daaf291fff319f9eac",
+ "experiments/jcp_revision/exp7_bistability_refined/run01/full/complete.json": "2d38938f4680eff2ca0b701e31d46d61e73f51dea16ee931110aa56ee398939e",
+ "experiments/jcp_revision/exp7_bistability_refined/run01/full/protocol.json": "3b3ca64dcf34f6a46de7f0d0de515436a1224431bef322e6fedee00f44b8ae75",
+ "experiments/jcp_revision/exp7_bistability_refined/results/crossing_checks.csv": "da9a6538f948f13bccaf4f555a3ee8bd85576b37f24f9e97ac4b4042eaa937c2",
+ "experiments/jcp_revision/exp7_bistability_refined/results/jump_brackets.csv": "f6bbbce21bece824f599b7edf56b12998337b0808bddbca874f6f478a8c8b86e",
+ "experiments/jcp_revision/exp2_fno_ablation/exp2_ablation_table.csv": "13bd50793c62137c06887bdd71555ad82c481144220a2d760b2fea92b8ee28a8",
+ "experiments/jcp_revision/manuscript_exp7_final/paper/sections/sec54_en.tex": "901b892346e667b5f58fc7f4abb64884e5ab2b429e144b42929cef09bac4cf42"
 }

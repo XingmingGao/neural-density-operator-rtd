@@ -1,0 +1,4 @@
+model,down_lo_mV,down_hi_mV,down_first_post_mV,down_mid_mV,down_level_check,up_lo_mV,up_hi_mV,up_first_post_mV,up_mid_mV,up_level_check,width_mid_mV,width_lo_mV,width_hi_mV,max_branch_difference_J_over_Jp
+TMM,301,302,302,301.5,True,287,288,287,287.5,True,14.0,13,15,0.8366953238265135
+FNO,300,301,301,300.5,True,296,297,296,296.5,True,4.0,3,5,0.7599928846593025
+C,300,301,301,300.5,True,298,299,298,298.5,True,2.0,1,3,0.6645142275551873

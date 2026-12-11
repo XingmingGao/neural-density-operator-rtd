@@ -114,21 +114,6 @@ def curve(tag, Ef):
     assert len(rr)==36
     return np.array([float(r["ub"]) for r in rr]), np.array([float(r["J"] or "nan") for r in rr])
 
-Ef = EFS[0]
-ub, Jcf = curve("conventional", Ef); _, Jcr = curve("conventional_reverse", Ef)
-_, Jff = curve("fno", Ef); _, Jfr = curve("fno_reverse", Ef)
-Jp = np.nanmax(Jcf)
-fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.7), gridspec_kw=dict(width_ratios=[1.25, 1]))
-for ax, sl in zip(axs, [slice(0, 36), slice(22, 36)]):
-    ax.plot(ub[sl], Jcf[sl] / Jp, "-", color=COL["conv"], label="Conventional, forward")
-    ax.plot(ub[sl], Jcr[sl] / Jp, "--", color=COL["conv"], label="Conventional, reverse")
-    ax.plot(ub[sl], Jff[sl] / Jp, "s", ms=4.5, mfc=COL["fno"], mec="white", mew=0.5, color=COL["fno"], label="FNO, forward")
-    ax.plot(ub[sl], Jfr[sl] / Jp, "s", ms=6.5, mfc="none", mec=COL["fno"], mew=1.0, label="FNO, reverse")
-    ax.set_xlabel(r"bias $U_b$ (V)"); ax.set_ylabel(r"$J/J_p$")
-axs[0].legend(frameon=False, loc="upper left"); panel(axs[0], "(a)"); panel(axs[1], "(b)")
-axs[1].axvspan(0.285, 0.305, color="#eeeeee", zorder=0)
-fig.tight_layout(); fig.savefig(OUT / "fig_bistability.pdf"); plt.close(fig)
-
 fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.6), sharey=True)
 for ax, Ef in zip(axs, EFS):
     ub2, J2 = curve("conventional_dx2", Ef); _, Jf2 = curve("fno_dx2", Ef); ub1, J1 = curve("conventional", Ef)

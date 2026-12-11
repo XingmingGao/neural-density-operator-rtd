@@ -1,0 +1,31 @@
+{
+  "mode": "full",
+  "step_mV": 1,
+  "Ef_internal": 0.023953,
+  "Ef_eV": 0.014950255277184835,
+  "F0": 0.0005142073923166806,
+  "tolerance_V": 1e-06,
+  "damping": "first update 1, subsequent updates 0.5",
+  "caps": {
+    "TMM": 2001,
+    "FNO": 20001,
+    "C": 20001
+  },
+  "contact_grid_nodes": 136,
+  "pytorch": "2.5.1+cu124",
+  "numpy": "2.1.2",
+  "weights": {
+    "C": "0a4cd43171c6c4cf46427cdc6cf7e98c3a066546c5abadac562cd8bb768d5659",
+    "FNO": "29e22160b651a0c44625c8ca7802bde96c623b1ef00f6e99c1a393ba70ee4203"
+  },
+  "coarse_archive": {
+    "conventional": "0f7870744c3a6af74054db559d149658d723b0e89e73225c18b5ae837fc51cbd",
+    "conventional_reverse": "1cc6844779ebfe0d938f9b26bca2807c6f687f5fd49467f61c7b80477ec428dd",
+    "fno": "66503c7a9360f43ebaf240b6c4de8de1936325b0bfa7be660a31b462a2704091",
+    "fno_reverse": "0265f5be79ec3b778a60e7b8152c5d61668f0968b06aeab03aad94ce6bffac04"
+  },
+  "driver_sha256": "7a33e00df935390b02e532ce8c50fb689470a559ac46674723b12d7e1a9b9b6d",
+  "solver_sha256": "d82b2d62af30b43f920ffeebe75c330765a8b06c3495c4d06be62ccd11269623",
+  "turning_point": "forward endpoint is also the reverse starting state; no independent reseeding",
+  "jump": "unique abrupt crossing of J/Jp=0.5 in scan order; brackets at adjacent grid points; Jp=archived coarse TMM forward maximum"
+}

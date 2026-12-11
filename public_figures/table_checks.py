@@ -34,9 +34,9 @@ def check_values(root):
         for row in display(id):
             r=protocol[row[0]]
             if row[0]=="DeepONet":
-                # Do not silently replace the final article's 10 with the archive's 7.
-                assert row[1]=="10" and int(r["search_runs"])==len(data("deeponet_trials"))==7
-                print(f"REVIEW {id}: DeepONet trials: final table 10; archived sweep 7.")
+                trials=data("deeponet_trials")
+                assert row[1]=="7" and int(r["search_runs"])==len(trials)==7
+                assert sorted(int(t["run_index"]) for t in trials)==list(range(1,8))
             else:
                 compare(row[1:2],[int(r["search_runs"])])
             compare(row[2:],nums(r,"selected_seed epochs best_epoch learning_rate"+(" lambda_grad" if id=="1" else "")))
@@ -58,6 +58,14 @@ def check_values(root):
         compare(cells,[mean(float(r["mean_updates"]) for r in g) for g in groups]+
                 [scale*mean(float(r[k]) for r in groups[1]) for k,scale in [("mean_U",100),("mean_eJ",100),("pair_speedup",1)]]+
                 [",".join(counts[k] for k in ["50","1","2"])])
+    half=data("seed50_half")
+    assert [r["variant"] for r in half]==["baseline","A","B","C"]
+    for (model,*cells),r in zip(display("5B"),half,strict=True):
+        assert model.lower()==r["variant"].lower() and r["rule"]=="half"
+        assert nums(r,"all8_with_ref_N common_current_N smooth_reference_N smooth_endpoint_N raw_negative_checked")==[143,139,143,143,144]
+        compare(cells,[float(r["common_mean_updates"]),100*float(r["common_mean_U_RelL2"]),
+                       100*float(r["common_mean_current_error"]),float(r["reference_jac_rel_2_median"]),
+                       float(r["endpoint_rho_map_median"]),int(r["raw_negative_endpoints"])])
     for ef,*cells in display("6"):
         r=benchmark["fom"][ef]
         vals=nums(r["ref"],"Vp PVCR")

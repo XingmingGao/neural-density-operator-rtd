@@ -1085,11 +1085,11 @@ def fig11_error_heatmap() -> FigureResult:
 def fig12_p1_density_vs_potential_transfer() -> FigureResult:
     rows = read_csv_rows(P1_DETAIL_CSV)
     models = [
-        ("MLP offline-best", "#aa3377"),
-        ("FNO offline-best", "#4477aa"),
+        ("MLP offline-best", "#943c12", "^"),
+        ("FNO offline-best", "#155a8a", "o"),
     ]
-    fig, ax = plt.subplots(figsize=(8.2, 5.4), constrained_layout=True)
-    for model_name, color in models:
+    fig, ax = plt.subplots(figsize=(5.15, 3.65), constrained_layout=True)
+    for model_name, color, marker in models:
         model_rows = [
             row
             for row in rows
@@ -1098,21 +1098,27 @@ def fig12_p1_density_vs_potential_transfer() -> FigureResult:
             and maybe_float(row.get("density_rel_l2")) > 0
             and maybe_float(row.get("potential_next_rel_l2")) > 0
         ]
+        assert len(model_rows) == 100, model_name
         ax.scatter(
             [maybe_float(row["density_rel_l2"]) for row in model_rows],
             [maybe_float(row["potential_next_rel_l2"]) for row in model_rows],
             s=28,
-            alpha=0.68,
-            color=color,
+            marker=marker,
+            facecolors="none" if marker == "^" else color,
+            edgecolors=color,
+            linewidths=1.05 if marker == "^" else .45,
             label=model_name,
         )
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("Same-state density RelL2")
-    ax.set_ylabel("Next-potential RelL2")
-    ax.set_title("Density error versus propagated potential error")
-    ax.grid(True, which="both", alpha=0.22)
-    ax.legend(frameon=False)
+    ax.set_xlabel("Same-state density RelL2", fontsize=12)
+    ax.set_ylabel("Next-potential RelL2", fontsize=12)
+    ax.set_title("Density error versus propagated potential error", fontsize=12.5, pad=7)
+    ax.tick_params(which="major", labelsize=10.5, colors="#202020")
+    ax.set_axisbelow(True)
+    ax.grid(False, which="minor")
+    ax.grid(True, which="major", color="#d5d9db", linewidth=.6, alpha=1)
+    ax.legend(frameon=False, fontsize=10.5, loc="upper left")
     path = savefig(fig, "fig12_p1_density_vs_potential_transfer.pdf")
     return FigureResult(
         Path(path).name,

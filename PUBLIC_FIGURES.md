@@ -1,6 +1,6 @@
 # Reproducing the final article figures and tables
 
-This release reproduces Figures 1–12 and S1.1–S1.8 offline. Numbering follows the compiled final article, not the historical asset filenames. Final Figure 12 is the two-panel accuracy–cost plot. The superseded timing-route chart is not included.
+This release reproduces Figures 1–12 and S1.1–S1.8 of the exp7 edition offline. Figure 4 has revised styling; Figure 8 uses measured coarse and refined continuations. Figure 12 remains the two-panel accuracy–cost plot, not the superseded timing-route chart.
 
 ## Run
 
@@ -10,6 +10,7 @@ From the repository root, using Python 3.10 or later:
 python -B public_figures/reproduce.py check
 python -B public_figures/reproduce.py render --out figure-output
 python -B public_figures/reproduce.py table 5
+python -B public_figures/reproduce.py table 5B
 python -B public_figures/reproduce.py table S2.sec7
 python -B public_figures/reproduce.py pixels --out figure-output
 ```
@@ -18,19 +19,19 @@ python -B public_figures/reproduce.py pixels --out figure-output
 
 ## Figure map
 
-Every row uses the `render` command above. Output basenames have the suffix `.pdf`. Input filenames refer to [public_figures/data/](public_figures/data/). Original repository-relative paths and SHA-256 hashes are in [origins.json](public_figures/origins.json); they are provenance identifiers, not runtime dependencies.
+Every row uses the `render` command above. Output basenames have the suffix `.pdf`. For a standalone copy, keep `public_figures/` and [experiments/jcp_revision/exp7_bistability_refined/](experiments/jcp_revision/exp7_bistability_refined/) at those relative locations. All other figure inputs live in [public_figures/data/](public_figures/data/). Original archive-relative paths and SHA-256 hashes are in [origins.json](public_figures/origins.json).
 
 | Figure | Output basename | Input and origin |
 |---|---|---|
 | 1 | fig1_workflow_comparison | Summit workflow drawing; final-layout label substitutions. No observational input. |
 | 2a–d | architecture_mlp, architecture_unet, architecture_deeponet, architecture_fno | Four original schematic panels in article order, from final-layout `architecture_panels.py`. No weights. |
 | 3 | fig6_pure_operator_by_ef | Summit MATLAB `strategy_by_ef.csv` and `strategy_detail.csv`; counts out of 36, paired errors and nonzero-bias relative currents. Highest-level MLP errors are missing, not zero. |
-| 4 | fig12_p1_density_vs_potential_transfer | Summit `p1_probe_detail.csv`; 100 finite pairs per model at the same prescribed inputs. The historical filename is not the article number. |
+| 4 | fig12_p1_density_vs_potential_transfer | Summit `p1_probe_detail.csv`: 100 unchanged measured pairs per model. The original coordinate digest is asserted. Larger labels, darker marks and open triangles versus filled circles distinguish the two series in print. |
 | 5 | fig_theory_check | `theory.json`: four conventional linearization series and paired prediction/error norms from the pinned theory check. Right-panel counts 107/143/143/36. |
 | 6 | fig_mechanism | `theory.json` and `projected.json`: endpoint density medians, spectral radii and slow-mode projections from the theory and projected-derivative records. Original offline constants and seeded jitter. |
 | 7 | fig8_iv_curve_comparison | Summit MATLAB `strategy_detail.csv`, forward currents in A/cm² checked against the separate raw-unit snapshot. The finite TMM budget-limit point at 0.13 V is not connected. |
-| 8 | fig_bistability | `sweep_currents.csv`: lowest-energy forward/reverse conventional and FNO benchmark branches. Conventional forward peak denominator. |
-| 9 | fig_grid_transfer | Same export: conventional 1 nm, conventional 0.5 nm and FNO 0.5 nm currents at four energies. Per-energy conventional 0.5 nm peak denominator. |
+| 8 | fig8_refined | Exp7 [measured points](experiments/jcp_revision/exp7_bistability_refined/run01/full/points.csv) and [jump brackets](experiments/jcp_revision/exp7_bistability_refined/results/jump_brackets.csv). The [CSV replay](experiments/jcp_revision/exp7_bistability_refined/public_replay.py) calls the original `analyze_scan.draw`. All currents use the coarse forward TMM peak. Refined 1 mV sweeps follow their own continuation history, not a crop of the 10 mV sweeps. The TMM/original FNO/C midpoint widths are 14/4/2 mV; the latter two are seed 50. |
+| 9 | fig_grid_transfer | Legacy `sweep_currents.csv`: conventional 1 nm, conventional 0.5 nm and FNO 0.5 nm currents at four energies. Per-energy conventional 0.5 nm peak denominator. |
 | 10 | exp5_ood_iv | Experiment 5 run02 `exp5_ood_metrics.csv`, `curve_metrics.csv` and `benchmark_aa.csv` (eight pinned AA+Aitken branches). Original gaps, finite-count/peak checks and final symmetric-log axes in panels 1 and 5. |
 | 11 | exp5_ood_theorem6 | Experiment 5 run02 `theorem6.csv`; 29 of 30 reserved pairs. Shared observed-norm axis; discrepancy is 100 times the vector gap. |
 | 12 | exp3_pareto_plot | Experiment 3 run01/full `table_3A.csv` and `table_3B.csv`. The inset enlarges three unchanged coordinates. 143 common pairs; fixed-budget solver times exclude the independent check. |
@@ -51,11 +52,12 @@ Use `python -B public_figures/reproduce.py table ID` for each ID below. Output i
 
 | ID | Table and evidence |
 |---|---|
-| 1 | Training protocol: Summit `training_protocol_summary.csv`. DeepONet count requires review (below). |
+| 1 | Training protocol: Summit `training_protocol_summary.csv`. The seven DeepONet trials are checked against distinct run indices 1–7 in `deeponet_trials.csv`. |
 | 2 | Physical/numerical setup: literal final-article specification; display and structure checked, no independent parameter regeneration. |
 | 3 | Prescribed-potential validation/test metrics: `offline_metrics.json` from four selected Summit model summaries. |
 | 4 | Direct replacement: `benchmark_metrics.json`, `pure_python`. Per-model paired endpoints. |
-| 5 | Three-seed ablation: `seed_metrics.csv` from Experiment 2, primary validation loss, common benchmark; mean of per-seed speedups and negative counts in seed order 50/1/2. |
+| 5 | Table 5(a): three-seed ablation from Experiment 2 `seed_metrics.csv`. Primary validation loss, common benchmark; mean of per-seed speedups. Negative counts are per 143 paired AA endpoints in seed order 50/1/2. |
+| 5B | Table 5(b), seed 50 only: fixed half-step Baseline/A/B/C. `seed50_half.csv` projects the four half-step rows of [the measured Experiment 2 ablation table](experiments/jcp_revision/exp2_fno_ablation/exp2_ablation_table.csv). Updates and potential error use 143 pairs; current uses 139 nonzero-bias pairs. The last three columns are the median relative derivative error at 143 reference states, median half-step spectral radius at 143 paired endpoints, and pre-projection negative counts over all 144 converged endpoints. |
 | 6 | I–V figures of merit: `benchmark_metrics.json`, `fom`; highest-energy MLP entries unavailable. |
 | 7 | Extrapolation strata: Experiment 5 `strata.csv`, separate potential, current and derivative denominators. |
 | 8 | Matched-tolerance initialization: `table_3A.csv`, joint and all-attempt speedups. |
@@ -73,14 +75,14 @@ Use `python -B public_figures/reproduce.py table ID` for each ID below. Output i
 | S1.10 | Non-paired recorded costs: Summit `strategy_attempt_costs.csv`, excluding `paired_valid`. |
 | S1.11 | Fixed warm starts: Summit `simple_hybrid_baseline_summary.csv`. |
 | S1.12 | Three-pass MATLAB timings: Summit `repeated_timing_summary.csv`; median/min/max on 24 conditions. |
-| S2.sec2 | Unnumbered training table in §2: same source and count discrepancy as Table 1. |
+| S2.sec2 | Unnumbered training table in §2: same checked protocol and seven DeepONet trials as Table 1. |
 | S2.sec7 | Unnumbered full scans in §7: `full_rank1.csv` and `confirm_full.csv` from the initial-guess study. Not the later Table 8 batch. |
 | S2.sec8 | Unnumbered repeated scans in §8: `repeat108.csv` from the same study, two passes on 108 conditions each. |
 
-**Review required:** Table 1 and S2 §2 both display **10** DeepONet trials. The archived protocol summary gives **7**; `deeponet_trials.csv` contains seven distinct archived runs. No evidence for the other three trials was identified here. The check reports both locations and preserves both records.
+Figure 8 can also be rebuilt alone: `python -B experiments/jcp_revision/exp7_bistability_refined/public_replay.py render --out exp7-output`. The combined article renderer keeps only its vector PDF. The replay checks all 642 measured records and 18 crossing checks without loading saved potential states or model weights.
 
 ## Output checks
 
 - The portable code retains the drawing sections from final-layout `drawing/revision_figures.py`, `drawing/architecture_panels.py`, Summit `generate_paper_figures_summit.py`, `gen_paper_figs_ev.py` and the December JCP `analysis/figures.py`. Archive-dependent input loaders were replaced with CSV/JSON. The AA baseline export multiplies converged raw currents by 17490427.539029796 to obtain A/cm²; an absent point remains absent. The sweep export retains bias order, raw converged current and missing values. Peak normalization happens in the drawing routine. All four coordinate digests from the original final-layout label audit are checked when plotting.
-- [checksums.json](public_figures/checksums.json) covers portable data, table displays and code (LF-normalized SHA-256). Rendering checks expected filenames, PDF signatures, nontrivial sizes and source-level assertions. [render_reference.json](public_figures/render_reference.json) records each final-layout PDF hash, final/public PPM hashes and unequal-pixel fraction at 96 dpi.
-- Verification used a relocated copy, Python 3.10.9, Matplotlib 3.10.1 (Agg, DejaVu Sans), NumPy 2.1.2, Pillow 11.0.0 and Poppler 26.11.0. **All 15 main assets plus S1.2 and S1.8 matched the final-layout rasters exactly.** The other six S1 assets, originally emitted by Matplotlib 3.11.2, matched page dimensions but not every pixel (1.30–7.13% differed). S1.5 applies the final labels directly rather than editing a frozen PDF. All 23 public rerenders matched their own reference rasters. These are renderer-specific comparisons, not claims of byte-identical PDFs.
+- [checksums.json](public_figures/checksums.json) covers the portable plotting code, local inputs and table displays (LF-normalized SHA-256). The exp7 replay checks its own input manifest. Rendering checks the expected 23 PDFs, signatures, sizes and source-level assertions.
+- [render_reference.json](public_figures/render_reference.json) separates references by edition. For the 21 unchanged assets, `final_*` retains the earlier final-layout comparison: the 13 unchanged main assets and S1.2/S1.8 matched those rasters exactly; six older S1 assets matched dimensions but differed in 1.30–7.13% of pixels. For new Figures 4 and 8, `exp7_paper_*` identifies the **new** manuscript's figure file and its raster. No earlier-PDF comparison is asserted for these two. `public_raster` in all 23 records is the expected public replay at 96 dpi (Poppler 26.11.0). PDF byte equality across renders is not required. Tested with Python 3.10.9, Matplotlib 3.10.1, NumPy 2.1.2 and Pillow 11.0.0.

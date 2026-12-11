@@ -21,7 +21,14 @@
  },
  "5": {
   "origin": "paper/sections/sec54_en.tex",
+  "edition": "manuscript_exp7_final, panel (a)",
   "data_rows": 3,
+  "columns": 7
+ },
+ "5B": {
+  "origin": "paper/sections/sec54_en.tex",
+  "edition": "manuscript_exp7_final, panel (b)",
+  "data_rows": 4,
   "columns": 7
  },
  "6": {
