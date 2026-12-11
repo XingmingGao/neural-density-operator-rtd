@@ -1,0 +1,32 @@
+{
+  "attempts": 144,
+  "states": {
+    "converged": 143,
+    "budget": 1
+  },
+  "archival_paper_reference_N": 143,
+  "fresh_and_paper_N": 143,
+  "all144_time_s": 227.4017508001998,
+  "reference_pairs_time_s": 56.06245960018714,
+  "ef1_bias013": {
+    "c": 1,
+    "i": 13,
+    "rule": "aa_aitken",
+    "id": "TMM",
+    "bias_V": 0.13,
+    "ef_internal": 0.067097,
+    "status": "budget",
+    "updates": 2001,
+    "calls": 2001,
+    "last_checked_V": 1.6245556023541118e-05,
+    "t_loop_s": 171.33929120001267,
+    "cap": 2001,
+    "endpoint_step_V": 2.631786387294884e-06,
+    "neg_post_nodes": 0,
+    "min_post": 1.776856759502134e-06,
+    "neg_pre_nodes": null,
+    "min_pre": null,
+    "timed_start_epoch": 1796925816.4282143,
+    "inherited_gap": false
+  }
+}

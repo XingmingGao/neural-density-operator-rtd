@@ -1,0 +1,7 @@
+Initial potential,FNO inputs,TMM calls,t_{144} (s),S_{143},R_{144}
+Continuation,0,2704,212.75,1.00,1.00
+Polynomial extrapolation,0,2497,199.94,1.43,1.06
+FNO-ranked polynomial candidates,664,2447,195.23,1.53,1.09
+"FNO warm start, tau=10^-2 V",150,2697,212.34,0.99,1.00
+"FNO warm start, tau=10^-3 V",178,2678,212.49,1.02,1.00
+"FNO warm start, tau=10^-4 V",367,2555,203.22,1.22,1.05

@@ -1,0 +1,26 @@
+{
+  "rule": {
+    "objective_id": "per_state_signed_relative_charge_squared_mean",
+    "charge_penalty": "mean(((sum_nhat - sum_nref)/sum_nref)**2)",
+    "charge_metric": "mean(abs((sum_nhat - sum_nref)/sum_nref))",
+    "den_floor": 1e-30,
+    "lambda_rel": 1.0,
+    "lambda_charge": 1.0,
+    "val_selection": "minimum original base validation total",
+    "epochs": 1500,
+    "updates": 112500,
+    "seed": 50,
+    "batch_size": 128,
+    "source": "original task 2 line 29, corrected before full B; not a post-results retune"
+  },
+  "v1_signature": "68343e4911b1d16ff7c509cb75613fcef7bb307175a0a4aa6d91b3f9631171b7",
+  "v1_source_hashes": {
+    "train.py": "ab51c4509f22d09681ed92227c52cb02fca431631453b861430e65009d3fe6a7",
+    "artifacts.py": "4794916de6c670880579f93304c41c4f5bbe65b795389b6d9f02b48843f30e22",
+    "protocol.py": "e3d40638ba264d6bbc19510edfa818b54bf4f697cc79da7f8c63c81b9bb995cf"
+  },
+  "corrected_driver_sha256": "a1c8fcf29c806db8b8904b8972d142e771ba0baac4be67b85cbca288925f34f1",
+  "legacy_B_probe": "absolute-charge MAE; not a squared-B runtime or gradient check",
+  "canonical_loader": "training.artifacts.load_variant('B')",
+  "offline_test_owner": "evaluation only"
+}

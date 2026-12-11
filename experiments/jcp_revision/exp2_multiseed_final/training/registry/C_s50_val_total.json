@@ -1,0 +1,27 @@
+{
+  "name": "C",
+  "seed": 50,
+  "criterion": "val_total",
+  "epoch_one_based": 354,
+  "history": "experiments/jcp_revision/exp2_fno_ablation/training/run_seed50/C/history.json",
+  "history_sha256": "a89e29f4ee261d7c4ac8990621190733372fc1f28be1aec48cd1cbfa9438c041",
+  "val": {
+    "base": 9.848937893366382e-05,
+    "rel_phys": 0.0013313520350493491,
+    "charge": 0.0004768292768858373,
+    "objective": 9.848937893366382e-05,
+    "dir": 0.0
+  },
+  "origin": "original full seed-50 C history",
+  "trained_epochs": 1500,
+  "updates": 112500,
+  "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+  "split_hashes": {
+    "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+    "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+    "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+  },
+  "status": "ready",
+  "checkpoint": "experiments/jcp_revision/exp2_fno_ablation/training/run_seed50/C/best.pt",
+  "sha256": "0a4cd43171c6c4cf46427cdc6cf7e98c3a066546c5abadac562cd8bb768d5659"
+}

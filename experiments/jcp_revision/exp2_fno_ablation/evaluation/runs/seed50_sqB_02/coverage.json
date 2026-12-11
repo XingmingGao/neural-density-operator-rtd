@@ -1,0 +1,11 @@
+{
+  "ref_pool": 143,
+  "full_scan_methods": 8,
+  "all8_common": 143,
+  "ref_matrices": {
+    "verified_archive": 143
+  },
+  "diagnostic_slots_committed": 1728,
+  "all8_smooth_endpoint_common": 143,
+  "all4_smooth_reference_common": 143
+}

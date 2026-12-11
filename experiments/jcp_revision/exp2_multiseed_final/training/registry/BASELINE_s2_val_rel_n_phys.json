@@ -1,0 +1,28 @@
+{
+  "name": "BASELINE",
+  "seed": 2,
+  "criterion": "val_rel_n_phys",
+  "epoch_one_based": 1435,
+  "history": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed2/history.json",
+  "history_sha256": "b4f289466f9814d8c81667535ced53f74ed817bd63ba81d971e00b6f8a8fba80",
+  "val": {
+    "total": 9.837691408165483e-05,
+    "mse_n": 9.812509357516319e-05,
+    "grad_n": 2.5181850728965096e-05,
+    "rel_n_norm": 0.001060142684339856,
+    "rel_n_phys": 0.0007316740113310516,
+    "charge_error": 0.0002916441531851888
+  },
+  "origin": "S1.4 archived extra-seed baseline",
+  "trained_epochs": 1500,
+  "updates": 112500,
+  "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+  "split_hashes": {
+    "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+    "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+    "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+  },
+  "status": "ready",
+  "checkpoint": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed2/best_val_rel_n_phys.pt",
+  "sha256": "732a16f1c77c3d241f7ed44e013a61dea3ca772b9fe5d48737ebcac422b70529"
+}

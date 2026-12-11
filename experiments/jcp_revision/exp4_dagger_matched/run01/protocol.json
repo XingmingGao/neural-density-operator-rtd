@@ -1,0 +1,27 @@
+{
+  "model": "FNO",
+  "seed": 0,
+  "start": "identical published checkpoint",
+  "lr": 1e-05,
+  "steps": 11250,
+  "batch": 128,
+  "validation_every": 75,
+  "near_mode": "existing only; within last 3 integer iterations; 995 one, 49 two",
+  "weighted_quota": 16,
+  "aug_quota": "balanced cumulative fraction 6290 / 15855 (50 or 51 of 128)",
+  "sampling": "deterministic shuffled cycles, source-dependent streams, no incomplete batches",
+  "eval_selection": "minimum original validation total and separately last matched update",
+  "hashes": {
+    "work\\fupeng_full_local_20261209\\study\\data\\training\\density_dataset_Nd.pt": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+    "work\\fupeng_full_local_20261209\\study\\data\\models\\FNO\\overall_best_n_operator_full.pt": "29e22160b651a0c44625c8ca7802bde96c623b1ef00f6e99c1a393ba70ee4203",
+    "work\\fupeng_full_local_20261209\\extensions\\results\\dagger\\fno_r1_data.pkl": "4261d1cb71126298419eb2e14b53ee4b0e7643adb8f73236e2629454b2d22b96",
+    "work\\fupeng_full_local_20261209\\extensions\\results\\benchmark\\conventional.pkl": "0f7870744c3a6af74054db559d149658d723b0e89e73225c18b5ae837fc51cbd",
+    "work\\fupeng_full_local_20261209\\extensions\\rtd_py\\dagger.py": "3267fe31201279c9d99bb10344b4c467cb156a2183ecce68ba56d36b142f819e",
+    "work\\fupeng_full_local_20261209\\extensions\\rtd_py\\solver.py": "d82b2d62af30b43f920ffeebe75c330765a8b06c3495c4d06be62ccd11269623",
+    "work\\fupeng_full_local_20261209\\extensions\\rtd_py\\predictors.py": "b83064e9fadd3858b166a0e08cb56fd3b680bb1df0e48c34a55554fd006756c4",
+    "work\\fupeng_full_local_20261209\\study\\programs\\operator_training_common.py": "8a32ed83cd2f2b927e07221e60aa849b21f6e56c981ddad1c3e101270c1270e4",
+    "experiments\\jcp_revision\\exp2_fno_ablation\\evaluation\\spectra.py": "016b4b896b7e7bafed12b713608ac44b57077aa59baf98c3c50efa7857c8fedc",
+    "experiments\\jcp_revision\\exp4_dagger_matched\\train_matched.py": "f9318ff3affcb833c4ac0569abdb7515afaf13b824844ee0619b7de5bb406813",
+    "experiments\\jcp_revision\\exp4_dagger_matched\\shared.py": "5c741ab1fb4862ec27f74ee7dde60c4568ce2bcaa9c5dde5135d57182d9201db"
+  }
+}

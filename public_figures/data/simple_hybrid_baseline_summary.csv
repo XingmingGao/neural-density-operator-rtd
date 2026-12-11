@@ -1,0 +1,3 @@
+strategy_dir,strategy,cases,strict_converged_cases,paired_cases,paired_mean_iterations,paired_mean_traditional_calls,paired_mean_nn_calls,paired_mean_u_rel_l2,paired_mean_n_rel_l2,paired_mean_charge_rel_error,paired_mean_current_rel_error
+FNO_fixed_1nn_then_traditional,FNO fixed 1-step warm start,144,143,143,13.328671328671328,12.328671328671328,1.0,9.390260498070497e-06,1.2008852002752081e-05,4.778548646019194e-06,4.205941967852638e-05
+FNO_fixed_10nn_then_traditional,FNO fixed 10-step warm start,144,143,143,19.93006993006993,9.93006993006993,10.0,2.5773332052795896e-05,4.4754682371426344e-05,2.788359484331227e-05,6.176127646961209e-05

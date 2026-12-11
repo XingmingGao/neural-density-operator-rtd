@@ -1,6 +1,0 @@
-# Keep byte-level provenance portable, including original CSV line endings.
-* -text
-*.npy binary
-*.pkl binary
-*.pdf binary
-*.png binary

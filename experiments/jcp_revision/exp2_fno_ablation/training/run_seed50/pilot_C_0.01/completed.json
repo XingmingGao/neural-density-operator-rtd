@@ -1,0 +1,33 @@
+{
+  "key": {
+    "stage": "pilot_C_0.01",
+    "variant": "C",
+    "weight": 0.01,
+    "epochs": 50,
+    "signature": "68343e4911b1d16ff7c509cb75613fcef7bb307175a0a4aa6d91b3f9631171b7",
+    "selection_sha256": null
+  },
+  "best": {
+    "epoch": 49,
+    "updates": 3675,
+    "train": {
+      "base": 4.091765122817985e-05,
+      "rel_phys": 0.003797825748721759,
+      "charge": 0.0016244179631272953,
+      "objective": 0.0009996830640981596,
+      "dir": 0.0958765425781409
+    },
+    "val": {
+      "base": 0.0002846416945127809,
+      "rel_phys": 0.004376217885874212,
+      "charge": 0.001974252285435796,
+      "objective": 0.0002846416945127809,
+      "dir": 0.0
+    },
+    "max_unclipped_grad": 0.07133300602436066,
+    "seconds": 1.4607659999892348
+  },
+  "epochs_completed": 50,
+  "updates": 3750,
+  "resume_sha256": "0c7a2c75b7b29784a4e3177f22c1111c6a27fef29f8f64a16c7fe0589bbc84df"
+}

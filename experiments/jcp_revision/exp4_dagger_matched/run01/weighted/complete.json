@@ -1,0 +1,8 @@
+{
+  "steps": 11250,
+  "batch": 128,
+  "lr": 1e-05,
+  "best_step": 2250,
+  "best": "92710788e9debe8a6ed835f50f0eb74d51b804d29d673eecd23798774cbe12dc",
+  "last": "570f81ebee3d27c5f5be1614f49f52edc74af97fa328e393b2955fa10e0a5257"
+}

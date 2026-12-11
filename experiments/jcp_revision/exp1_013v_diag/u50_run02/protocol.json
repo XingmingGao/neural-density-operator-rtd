@@ -1,0 +1,10 @@
+{
+  "source_hash": "70c88354f756b646bbe4447d1bb8a2180dbcec8eb13ce06357f66e8f1d283822",
+  "solver": "d82b2d62af30b43f920ffeebe75c330765a8b06c3495c4d06be62ccd11269623",
+  "matrix": "de2b13b742796db48278d33c16b246cbc4c73ca346c0ad1e88ba1fff0bc08749",
+  "script": "9080aa7aef2a275d4d67f65bd9f985b73c7f193159579dae1c06a51d185105e4",
+  "start": 50,
+  "limit": 2001,
+  "tol": 1e-06,
+  "note": "k=50..2000 inclusive, then independent original adaptive certification; the trapezoid step does not enter the subsequent mixer history"
+}

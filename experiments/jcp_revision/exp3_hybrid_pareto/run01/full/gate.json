@@ -1,0 +1,25 @@
+{
+  "mode": "full",
+  "status": "pass",
+  "errors": [],
+  "seconds": 3901.3622217000084,
+  "hashes": {
+    "NEW/summit/programs/hybrid_search/run_ranked.py": "2ae2a8e1d969bfb9a06788cb9eb27ccf1023f260b1f7b4ebd0b2d2720fb0ec10",
+    "NEW/summit/programs/hybrid_search/run_search.py": "c98b2142cca39f04bfb17f3da12831b84b593605a9da769fceb6fd98232984a2",
+    "NEW/summit/programs/aitken_matrix/run_matrix.py": "de2b13b742796db48278d33c16b246cbc4c73ca346c0ad1e88ba1fff0bc08749",
+    "work/fupeng_full_local_20261209/extensions/rtd_py/solver.py": "d82b2d62af30b43f920ffeebe75c330765a8b06c3495c4d06be62ccd11269623",
+    "work/fupeng_full_local_20261209/extensions/rtd_py/predictors.py": "b83064e9fadd3858b166a0e08cb56fd3b680bb1df0e48c34a55554fd006756c4",
+    "work/fupeng_full_local_20261209/study/data/models/FNO/overall_best_n_operator_full.pt": "29e22160b651a0c44625c8ca7802bde96c623b1ef00f6e99c1a393ba70ee4203",
+    "NEW/summit/experiments/aitken_matrix_20261209/aa_aitken_TMM_s0_ef0.pkl": "decfd8729e11715638576d8d0d3e66033756ab69c8fe448cea66cdea43e40fd8",
+    "NEW/summit/experiments/aitken_matrix_20261209/aa_aitken_TMM_s0_ef1.pkl": "dac827524678d1bdfa377d780746c5c10842a962a6341c194b9ff0f762f34b9f",
+    "NEW/summit/experiments/aitken_matrix_20261209/aa_aitken_TMM_s0_ef2.pkl": "8cdeafe26270907d51e6b34a69d1fe3e4cdb6d0a57af448a1ba09e597c4684e0",
+    "NEW/summit/experiments/aitken_matrix_20261209/aa_aitken_TMM_s0_ef3.pkl": "d151659561bfe9eca62934f3fa8ad902df4cbc28506d91da1ed32cb71fa13982",
+    "work/fupeng_full_local_20261209/extensions/results/benchmark/conventional.pkl": "0f7870744c3a6af74054db559d149658d723b0e89e73225c18b5ae837fc51cbd",
+    "NEW/summit/experiments/hybrid_search_20261209/full_rank1/cases.csv": "4791f5289b69a43a234d328313a8e05beafabce3915407e610ef1311e0b78ab8",
+    "work/fupeng_full_local_20261209/study/programs/offline_training_sources/FNO/train_fno_n_operator.py": "236024fa8668f1853f63c1426220f30442699dacd262dc738577667930bf5969",
+    "experiments/jcp_revision/exp3_hybrid_pareto/run.py": "281a1a45ea17983af8b26d569ed4d172e56588fb99f75e62e4966718b2242ba3",
+    "experiments/jcp_revision/exp3_hybrid_pareto/engine.py": "619fb036a40f9b546064eb05955d98e667cbe31c2abed42540a7cf15e7923b44",
+    "experiments/jcp_revision/exp3_hybrid_pareto/report.py": "8c81e21be5a6bd957f0de75052d16e7c9f24ffd408b15fba6168a11686a12213"
+  },
+  "cases_sha256": "64f798810f52aaa2a4f302584f6fe333c2cb53d2395903ad08308d1961cf2328"
+}

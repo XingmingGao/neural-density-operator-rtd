@@ -1,5 +1,0 @@
-split,cases,kept_states,ef_min_eV,ef_max_eV,bias_min_V,bias_max_V,trajectory_min,trajectory_q1,trajectory_median,trajectory_q3,trajectory_max
-train,797,9565,0.01,0.25,0.0,0.4,5,8.0,10.0,12.0,200
-validation,171,1896,0.01,0.25,0.0,0.4,6,8.0,10.0,12.0,47
-test,171,2075,0.01,0.25,0.0,0.4,6,8.0,10.0,12.0,200
-all,1139,13536,0.01,0.25,0.0,0.4,5,8.0,10.0,12.0,200

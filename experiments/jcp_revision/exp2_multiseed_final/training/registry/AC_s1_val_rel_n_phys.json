@@ -1,0 +1,28 @@
+{
+  "status": "ready",
+  "name": "AC",
+  "seed": 1,
+  "criterion": "val_rel_n_phys",
+  "epoch_one_based": 1446,
+  "trained_epochs": 1500,
+  "updates": 112500,
+  "checkpoint": "experiments/jcp_revision/exp2_multiseed_final/training/run01/AC_s1/val_rel_n_phys.pt",
+  "sha256": "7c1162d15c947426d610dffbe02529569712d0f2d1f127f9499412998b73f171",
+  "origin": "new training",
+  "history": "experiments/jcp_revision/exp2_multiseed_final/training/run01/AC_s1/history.json",
+  "history_sha256": "5526cce17db5b97b0877a40c5d438d2181707c38b7725a76b7d6deec20824f7e",
+  "val": {
+    "base": 0.00012057938788530009,
+    "rel_phys": 0.0012104309358013173,
+    "charge": 0.0005087682676579182,
+    "objective": 0.00012057938788530009,
+    "dir": 0.0
+  },
+  "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+  "split_hashes": {
+    "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+    "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+    "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+  },
+  "signature": "5f9197d8b95bfe2f7dc32c20748cd731f17f9d6ef3b3eb9f1bd22beb5ddcf3d1"
+}

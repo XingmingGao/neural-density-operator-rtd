@@ -1,0 +1,29 @@
+{
+  "status": "published",
+  "objective_id": "per_state_signed_relative_charge_squared_mean",
+  "run_signature": "3c74db54604ce15ec1f7a5f0a7946869d2d6b87a378ce5ff6402647f5e0a35a9",
+  "updates": 112500,
+  "best": {
+    "epoch": 1468,
+    "updates": 110100,
+    "train": {
+      "base": 4.827978397467329e-06,
+      "rel_phys": 0.0010033136450996003,
+      "charge": 0.0007436354799817006,
+      "objective": 0.0010089419999470314,
+      "dir": 0.0,
+      "charge_mse": 8.003755336479421e-07
+    },
+    "val": {
+      "base": 0.00021875372234111032,
+      "rel_phys": 0.0011806123695957164,
+      "charge": 0.0006769877266682064,
+      "objective": 0.0014022201804133752,
+      "dir": 0.0,
+      "charge_mse": 2.8541412007143663e-06
+    },
+    "max_unclipped_grad": 7.816401481628418,
+    "seconds": 0.454124399999273
+  },
+  "sha256": "14f6b305020a2ceeb7d5390103c0d0cedfeaca2db02541ff8dbbfbf9bdcfd54c"
+}

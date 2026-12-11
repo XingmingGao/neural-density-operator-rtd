@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "objective_id": "per_state_signed_relative_charge_squared_mean",
+  "sha256": "14f6b305020a2ceeb7d5390103c0d0cedfeaca2db02541ff8dbbfbf9bdcfd54c",
+  "signature": "3c74db54604ce15ec1f7a5f0a7946869d2d6b87a378ce5ff6402647f5e0a35a9",
+  "max_abs_diff": 4.3655745685100555e-10,
+  "best_val": {
+    "base": 0.00021875372234111032,
+    "rel_phys": 0.0011806123695957164,
+    "charge": 0.0006769877266682064,
+    "objective": 0.0014022201804133752,
+    "dir": 0.0,
+    "charge_mse": 2.8541412007143663e-06
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "record_type": "verified historical cost-model inputs, not new training timings",
+  "project_source": "work/fupeng_full_local_20261209/coverage.json",
+  "source_sha256": "1e2e83be37e75e554dd464f33a37172869ca9f84947350e4bafc995b389a9b6f",
+  "source_object": "amortization",
+  "historical_generation_seconds": 940,
+  "historical_training_seconds": 779,
+  "comparison_inputs_relative_to_jcp_revision": [
+    "exp2_multiseed_final/evaluation/run01/tmm_reference.json",
+    "exp2_multiseed_final/evaluation/run01/seed_metrics.csv"
+  ],
+  "selection": "BASELINE; seed=50; primary_val_loss; aa_aitken; common_benchmark",
+  "break_even": "ceil((historical_generation_seconds + historical_training_seconds) / (TMM_seconds - original_FNO_seconds))",
+  "all_attempts": 8,
+  "joint_successes": 34
+}

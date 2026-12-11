@@ -1,0 +1,6 @@
+Training data,Relative potential error,Relative density error,Updates
+Before fine-tuning,0.181%,0.0406%,34.9
+Original data only,0.331%,0.126%,29.2
+Pooled data,0.855%,0.209%,45.3
+"Full pool, fixed fraction",0.304%,0.0926%,35.9
+"Late states, fixed fraction",0.952%,0.147%,42.1

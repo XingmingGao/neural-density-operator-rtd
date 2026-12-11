@@ -1,0 +1,692 @@
+[
+  {
+    "source": "src/reference/extensions/rtd_py/benchmark.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/benchmark.py",
+    "sha256": "41f2432d60d149b48d18250b355864308e1a4b37d5d096eacb37369ae6d343e1"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/common.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/common.py",
+    "sha256": "d91f184c1b420bf9bee35b35751000ec82e4b92993a1062c08eda8fd76f76ccf"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/dagger.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/dagger.py",
+    "sha256": "3267fe31201279c9d99bb10344b4c467cb156a2183ecce68ba56d36b142f819e"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/hybrids.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/hybrids.py",
+    "sha256": "e6b30a053e088e6a840742fcbea4b9f7eb5a0ffb2c98d650ed44f2ea51b2f56e"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/jacobian_check.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/jacobian_check.py",
+    "sha256": "467d07e91932ec6b1e3966926821ce7663ba9782a48a2f8619ce8f3bd36596e8"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/predictors.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/predictors.py",
+    "sha256": "b83064e9fadd3858b166a0e08cb56fd3b680bb1df0e48c34a55554fd006756c4"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/report_numbers.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/report_numbers.py",
+    "sha256": "ef08361757525cc2a27fab6a70fb739162731f7327d1d72ce8a8b05af8b74081"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/solver.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/solver.py",
+    "sha256": "d82b2d62af30b43f920ffeebe75c330765a8b06c3495c4d06be62ccd11269623"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/theory_check.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/theory_check.py",
+    "sha256": "802a7a6b6c52a52d7731c3028fc0ca4ba8539f7d939863d46b10edc4514b7a87"
+  },
+  {
+    "source": "src/reference/extensions/rtd_py/train_seeds.py",
+    "target": "work/fupeng_full_local_20261209/extensions/rtd_py/train_seeds.py",
+    "sha256": "7fbe75852ff3795d80f2aee3fee2441d1ee31211a74a22bce831f248bd3a2ad7"
+  },
+  {
+    "source": "src/reference/study/programs/offline_training_sources/DeepONet/sweep_deeponet_n_operator_hparams.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/offline_training_sources/DeepONet/sweep_deeponet_n_operator_hparams.py",
+    "sha256": "e6fc9a4ed7099442814a925f53edd929b96ed49b46c24fdfe95e08b13c2cd464"
+  },
+  {
+    "source": "src/reference/study/programs/offline_training_sources/DeepONet/train_deeponet_n_operator.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/offline_training_sources/DeepONet/train_deeponet_n_operator.py",
+    "sha256": "80367bb50c9a68ff4c9a00288bc6d91dc3b7981d651411545be64cf30999ef0f"
+  },
+  {
+    "source": "src/reference/study/programs/offline_training_sources/FNO/sweep_fno_n_operator_hparams.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/offline_training_sources/FNO/sweep_fno_n_operator_hparams.py",
+    "sha256": "ae83b13db881320b16e6e3a665b9aba6d54cddb55a3aaac256fe11b9262f1f11"
+  },
+  {
+    "source": "src/reference/study/programs/offline_training_sources/FNO/train_fno_n_operator.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/offline_training_sources/FNO/train_fno_n_operator.py",
+    "sha256": "236024fa8668f1853f63c1426220f30442699dacd262dc738577667930bf5969"
+  },
+  {
+    "source": "src/reference/study/programs/offline_training_sources/MLP/sweep_mlp_n_operator_hparams.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/offline_training_sources/MLP/sweep_mlp_n_operator_hparams.py",
+    "sha256": "e5060fb07823772d8cd3015976af048425c58e8826d9f57f8b4153215d1a148f"
+  },
+  {
+    "source": "src/reference/study/programs/offline_training_sources/MLP/train_mlp_n_operator.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/offline_training_sources/MLP/train_mlp_n_operator.py",
+    "sha256": "94ffd01f0758c686f6d0d10aeb90520fed54c8faaa75c547d1fc02b22e1a2b52"
+  },
+  {
+    "source": "src/reference/study/programs/offline_training_sources/U-Net/sweep_n_operator_hparams.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/offline_training_sources/U-Net/sweep_n_operator_hparams.py",
+    "sha256": "a49fc4b3a83e2a4b72dc4f0e377daba3e4572a8712d73382cf3f5a4b0f47fe3b"
+  },
+  {
+    "source": "src/reference/study/programs/offline_training_sources/U-Net/train_n_operator.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/offline_training_sources/U-Net/train_n_operator.py",
+    "sha256": "a7ad62a8ee89026dbf569bcf1cb895c1e6d4dd0bfb3c717eec4b9a86396bf4cf"
+  },
+  {
+    "source": "src/reference/study/programs/operator_training_common.py",
+    "target": "work/fupeng_full_local_20261209/study/programs/operator_training_common.py",
+    "sha256": "8a32ed83cd2f2b927e07221e60aa849b21f6e56c981ddad1c3e101270c1270e4"
+  },
+  {
+    "source": "src/solvers/aitken_matrix/run_matrix.py",
+    "target": "NEW/summit/programs/aitken_matrix/run_matrix.py",
+    "sha256": "de2b13b742796db48278d33c16b246cbc4c73ca346c0ad1e88ba1fff0bc08749"
+  },
+  {
+    "source": "src/solvers/hybrid_search/run_search.py",
+    "target": "NEW/summit/programs/hybrid_search/run_search.py",
+    "sha256": "c98b2142cca39f04bfb17f3da12831b84b593605a9da769fceb6fd98232984a2"
+  },
+  {
+    "source": "src/solvers/hybrid_search/run_ranked.py",
+    "target": "NEW/summit/programs/hybrid_search/run_ranked.py",
+    "sha256": "2ae2a8e1d969bfb9a06788cb9eb27ccf1023f260b1f7b4ebd0b2d2720fb0ec10"
+  },
+  {
+    "source": "src/solvers/hybrid_search/confirm.py",
+    "target": "NEW/summit/programs/hybrid_search/confirm.py",
+    "sha256": "8b41a094098d3fb566c831630662cecbbe33ac7dea4ada444f767ea8e0c8eb98"
+  },
+  {
+    "source": "src/solvers/aitken_matrix/run_matrix.py",
+    "target": "NEW/summit/releases/fno_initial_guess_20261209/study_release/programs/aitken_matrix/run_matrix.py",
+    "sha256": "de2b13b742796db48278d33c16b246cbc4c73ca346c0ad1e88ba1fff0bc08749"
+  },
+  {
+    "source": "reference_data/four_models/evaluate.py",
+    "target": "NEW/summit/releases/fno_initial_guess_20261209/study_release/table1/evaluate.py",
+    "sha256": "f10466462a92a9a86c2962b010f665753282ea5ed247d5b0e593d752c75de2b9"
+  },
+  {
+    "source": "reference_data/four_models/cases.csv",
+    "target": "NEW/summit/releases/fno_initial_guess_20261209/study_release/table1/cases.csv",
+    "sha256": "3b269137c87d981451222a7c6876cad571703b45063f41b7d39465b940b883e3"
+  },
+  {
+    "source": "reference_data/four_models/model_facts.csv",
+    "target": "NEW/summit/releases/fno_initial_guess_20261209/study_release/table1/model_facts.csv",
+    "sha256": "d255d4176f8558db3cba962032625f7845ae4a8dd659882c21baa80b05d7431c"
+  },
+  {
+    "source": "reference_data/offline/MLP/history.json",
+    "target": "NEW/summit/data/models/MLP/history.json",
+    "sha256": "2cd12939ced4919b8ccfb57b8105128fc65c15fb1148f7b575865eec91496d4b"
+  },
+  {
+    "source": "reference_data/offline/FNO/history.json",
+    "target": "NEW/summit/data/models/FNO/history.json",
+    "sha256": "70480d706fc44441b103efdf1d86f63a2ef02a97b55aea0ae474572381d9dd31"
+  },
+  {
+    "source": "reference_data/aitken_matrix_20261209/protocol.json",
+    "target": "NEW/summit/experiments/aitken_matrix_20261209/protocol.json",
+    "sha256": "58d21ebc6c27e200534c3c5c8c095802e3d1acadd71039d2903bc5594a2c8766"
+  },
+  {
+    "source": "reference_data/aitken_matrix_20261209/common_summary.csv",
+    "target": "NEW/summit/experiments/aitken_matrix_20261209/common_summary.csv",
+    "sha256": "4c288303edb5229daa9fc3a911aac4642a9fef7f4fd4714d21ac4d7351228467"
+  },
+  {
+    "source": "reference_data/aitken_matrix_20261209/paired_summary.csv",
+    "target": "NEW/summit/experiments/aitken_matrix_20261209/paired_summary.csv",
+    "sha256": "4c288303edb5229daa9fc3a911aac4642a9fef7f4fd4714d21ac4d7351228467"
+  },
+  {
+    "source": "reference_data/hybrid_search_20261209/confirm_full/protocol.json",
+    "target": "NEW/summit/experiments/hybrid_search_20261209/confirm_full/protocol.json",
+    "sha256": "67cfe4f9a0fdfe3f50bdb46fb8336d0718e23b7a6154678d560b61152e36a08e"
+  },
+  {
+    "source": "reference_data/hybrid_search_20261209/full_rank1/cases.csv",
+    "target": "NEW/summit/experiments/hybrid_search_20261209/full_rank1/cases.csv",
+    "sha256": "4791f5289b69a43a234d328313a8e05beafabce3915407e610ef1311e0b78ab8"
+  },
+  {
+    "source": "reference_data/hybrid_search_20261209/full_rank1/summary.csv",
+    "target": "NEW/summit/experiments/hybrid_search_20261209/full_rank1/summary.csv",
+    "sha256": "950703e17e40a63d1607740bafd2543ad6e3a06c77f233ccfd6b6c8bff212b1a"
+  },
+  {
+    "source": "reference_data/hybrid_search_20261209/confirm_full/summary.csv",
+    "target": "NEW/summit/experiments/hybrid_search_20261209/confirm_full/summary.csv",
+    "sha256": "56cf194caa0159c66e74faac10f1a016e6e953804e06f6f70a4003d157bbaef3"
+  },
+  {
+    "source": "src/matlab_reference/dlmd.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/dlmd.m",
+    "sha256": "e2ea55c4826c3fc618157215c61862aa4c489d63bfe9cdf00956b4cca1c2a2da"
+  },
+  {
+    "source": "src/matlab_reference/dznd_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/matlab_reference/func.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/func.m",
+    "sha256": "65b4c40ad9a40606d2f79207282a9fe06836a75bc7fc88cde086217a5e05fd04"
+  },
+  {
+    "source": "src/matlab_reference/gummel.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/gummel.m",
+    "sha256": "a2cb9fbf294b07fe5aec3e26af45eb0cae464cb86d46128013dd295ea15f0a44"
+  },
+  {
+    "source": "src/matlab_reference/purse.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/matlab_reference/sequation.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/matlab_reference/sequation2.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/matlab_reference/sequationrl.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  },
+  {
+    "source": "src/matlab_reference/taizsysimpson_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/traditional/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/dlmd.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/dlmd.m",
+    "sha256": "1cc3642a53192751a13ff99147bb67e75b077006a583cefa7cd1be1a9433daf8"
+  },
+  {
+    "source": "src/matlab_reference/dznd_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/matlab_reference/func.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/func.m",
+    "sha256": "65b4c40ad9a40606d2f79207282a9fe06836a75bc7fc88cde086217a5e05fd04"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/gummel.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/gummel.m",
+    "sha256": "234a7d0fef844a3a26011100dae81eef80c31654bbc1dbac8b2e97f2f66ac615"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/n_operator_matlab_bridge.py",
+    "sha256": "93f40490a067fb8c8ad23fad06d6778263073e616b70863ec6fd6cb89468d848"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/predict_n_operator.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/predict_n_operator.m",
+    "sha256": "75e5eb74d52cd69469edb4c1fafabb1508c760d17f11710831a47c1d20c4e62a"
+  },
+  {
+    "source": "src/matlab_reference/purse.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/matlab_reference/sequation.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/matlab_reference/sequation2.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/matlab_reference/sequationrl.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  },
+  {
+    "source": "src/matlab_reference/taizsysimpson_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_continuation_short_nn_correction/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_defect_corrected_nn_burst/dlmd.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/dlmd.m",
+    "sha256": "f37ffd7630123e67992727cc1ffd483d7ba77ef27c2c83f160b16fed099f4e7b"
+  },
+  {
+    "source": "src/matlab_reference/dznd_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_defect_corrected_nn_burst/func.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/func.m",
+    "sha256": "588e22ec13ecac61d373fdb6e20cb95172f0ec9f11f46f15c23d67fba972fe37"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_defect_corrected_nn_burst/gummel.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/gummel.m",
+    "sha256": "11f4af1ba38680366a987813adeed2a82cc414abf4847a404aab2adc24954aab"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/n_operator_matlab_bridge.py",
+    "sha256": "93f40490a067fb8c8ad23fad06d6778263073e616b70863ec6fd6cb89468d848"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/predict_n_operator.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/predict_n_operator.m",
+    "sha256": "75e5eb74d52cd69469edb4c1fafabb1508c760d17f11710831a47c1d20c4e62a"
+  },
+  {
+    "source": "src/matlab_reference/purse.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/matlab_reference/sequation.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/matlab_reference/sequation2.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/matlab_reference/sequationrl.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  },
+  {
+    "source": "src/matlab_reference/taizsysimpson_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_defect_corrected_nn_burst/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_fixed_10nn_then_traditional/dlmd.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/dlmd.m",
+    "sha256": "cd7e1755612cc650518e9cf0c7a0f294459cc5df196ead41dd0f58ad26941afa"
+  },
+  {
+    "source": "src/matlab_reference/dznd_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/matlab_reference/func.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/func.m",
+    "sha256": "65b4c40ad9a40606d2f79207282a9fe06836a75bc7fc88cde086217a5e05fd04"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_fixed_10nn_then_traditional/gummel.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/gummel.m",
+    "sha256": "b56f24717201da1910c664587c2bff2023bbfd3d832dcf2655eedbbae04924b5"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/n_operator_matlab_bridge.py",
+    "sha256": "93f40490a067fb8c8ad23fad06d6778263073e616b70863ec6fd6cb89468d848"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/predict_n_operator.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/predict_n_operator.m",
+    "sha256": "75e5eb74d52cd69469edb4c1fafabb1508c760d17f11710831a47c1d20c4e62a"
+  },
+  {
+    "source": "src/matlab_reference/purse.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/matlab_reference/sequation.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/matlab_reference/sequation2.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/matlab_reference/sequationrl.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  },
+  {
+    "source": "src/matlab_reference/taizsysimpson_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_10nn_then_traditional/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_fixed_10nn_then_traditional/dlmd.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/dlmd.m",
+    "sha256": "cd7e1755612cc650518e9cf0c7a0f294459cc5df196ead41dd0f58ad26941afa"
+  },
+  {
+    "source": "src/matlab_reference/dznd_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/matlab_reference/func.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/func.m",
+    "sha256": "65b4c40ad9a40606d2f79207282a9fe06836a75bc7fc88cde086217a5e05fd04"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_fixed_1nn_then_traditional/gummel.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/gummel.m",
+    "sha256": "73cf0c7518fdd906c6ef7cd07784bbd5afb0c55392c99b3f13eae8c7749d78eb"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/n_operator_matlab_bridge.py",
+    "sha256": "93f40490a067fb8c8ad23fad06d6778263073e616b70863ec6fd6cb89468d848"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/predict_n_operator.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/predict_n_operator.m",
+    "sha256": "75e5eb74d52cd69469edb4c1fafabb1508c760d17f11710831a47c1d20c4e62a"
+  },
+  {
+    "source": "src/matlab_reference/purse.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/matlab_reference/sequation.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/matlab_reference/sequation2.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/matlab_reference/sequationrl.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  },
+  {
+    "source": "src/matlab_reference/taizsysimpson_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_fixed_1nn_then_traditional/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_nn_guided_damping/dlmd.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/dlmd.m",
+    "sha256": "fbf531bc1246b8c438963ce69ffa93e6ea601c9eef1a7bd39716f935e54f2317"
+  },
+  {
+    "source": "src/matlab_reference/dznd_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/matlab_reference/func.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/func.m",
+    "sha256": "65b4c40ad9a40606d2f79207282a9fe06836a75bc7fc88cde086217a5e05fd04"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_nn_guided_damping/gummel.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/gummel.m",
+    "sha256": "355278db9a76b40a6bc37d0e7b5fa33eac146308ff71e598b2ae970e37160cd9"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/n_operator_matlab_bridge.py",
+    "sha256": "93f40490a067fb8c8ad23fad06d6778263073e616b70863ec6fd6cb89468d848"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/predict_n_operator.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/predict_n_operator.m",
+    "sha256": "75e5eb74d52cd69469edb4c1fafabb1508c760d17f11710831a47c1d20c4e62a"
+  },
+  {
+    "source": "src/matlab_reference/purse.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/matlab_reference/sequation.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/matlab_reference/sequation2.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/matlab_reference/sequationrl.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  },
+  {
+    "source": "src/matlab_reference/taizsysimpson_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_nn_guided_damping/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_pure_operator/dlmd.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/dlmd.m",
+    "sha256": "8da898673f6ab51ef0d73352a2bb93b5e046f4e466fd9253631a952ea6723d24"
+  },
+  {
+    "source": "src/matlab_reference/dznd_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/matlab_reference/func.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/func.m",
+    "sha256": "65b4c40ad9a40606d2f79207282a9fe06836a75bc7fc88cde086217a5e05fd04"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_pure_operator/gummel.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/gummel.m",
+    "sha256": "b7b1d99c41d96134ebb4a1eef77a00b98eb232b2139d2beadd62520e5c16884b"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/n_operator_matlab_bridge.py",
+    "sha256": "93f40490a067fb8c8ad23fad06d6778263073e616b70863ec6fd6cb89468d848"
+  },
+  {
+    "source": "src/legacy_strategies/FNO_continuation_short_nn_correction/predict_n_operator.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/predict_n_operator.m",
+    "sha256": "75e5eb74d52cd69469edb4c1fafabb1508c760d17f11710831a47c1d20c4e62a"
+  },
+  {
+    "source": "src/matlab_reference/purse.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/matlab_reference/sequation.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/matlab_reference/sequation2.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/matlab_reference/sequationrl.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  },
+  {
+    "source": "src/matlab_reference/taizsysimpson_k.m",
+    "target": "NEW/summit/experiments/full_grid_r2025b_20260804/FNO_pure_operator/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/legacy_strategies/MLP_pure/analyze_p0_results.py",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/analyze_p0_results.py",
+    "sha256": "17f18b26b552faf510ee273314e3cc7f74a53f016a5ff7e38cd104123a6f5d36"
+  },
+  {
+    "source": "src/legacy_strategies/MLP_pure/dlmd.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/dlmd.m",
+    "sha256": "5fd62ff94c43663d3aa44808abb233014821ac73dd2a028aab574903f414c6e3"
+  },
+  {
+    "source": "src/matlab_reference/dznd_k.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/legacy_strategies/MLP_pure/func.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/func.m",
+    "sha256": "dd520bc8ac2de17ce09bcfd98536961eb21f2badce7f4a30bb499b14b53bc318"
+  },
+  {
+    "source": "src/legacy_strategies/MLP_pure/gummel.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/gummel.m",
+    "sha256": "1efbdc7cc25062eeb9e753286146864e877e998096a1f8341b8222cc9309f536"
+  },
+  {
+    "source": "src/legacy_strategies/MLP_pure/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/n_operator_matlab_bridge.py",
+    "sha256": "b1c8fef5faa38a7bf27bcf264d876a44de8e99f3989dc445e22b96afdc905c4f"
+  },
+  {
+    "source": "src/legacy_strategies/MLP_pure/p0_checkpoint_metadata.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/p0_checkpoint_metadata.m",
+    "sha256": "8bacb79b3f80e5aaeea0ed15a3bec7f0c5cceb1a98df2ce557de39192379f9d7"
+  },
+  {
+    "source": "src/legacy_strategies/MLP_pure/predict_n_operator.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/predict_n_operator.m",
+    "sha256": "70431c4d9706410962d97251c6dee05fd31e53e4983f497435408fa3de8c19ee"
+  },
+  {
+    "source": "src/matlab_reference/purse.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/matlab_reference/sequation.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/matlab_reference/sequation2.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/matlab_reference/sequationrl.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  },
+  {
+    "source": "src/matlab_reference/taizsysimpson_k.m",
+    "target": "NEW/summit/experiments/mlp_pure_operator_uniform_1e6_20260803/code/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/analysis/projected.py",
+    "target": "work/jcp_manuscript_update_20261209/analysis/projected.py",
+    "sha256": "fd536842be50adfe81ad22ce74448ae558688098deeedc5a3a29d2ae03758149"
+  },
+  {
+    "source": "src/analysis/check_sweep_endpoints.py",
+    "target": "work/bistability_check_20261209/check.py",
+    "sha256": "53153c5bb0d069a9cbeb4b3cdf4f5d7d318a091902e3b75dbeb6df545a5e8c15"
+  },
+  {
+    "source": "reference_data/sweep_direction/endpoints.json",
+    "target": "work/bistability_check_20261209/endpoints.json",
+    "sha256": "b3fbebdd9c5503d7a16ff3cdb35ac14129b008f0c3603589632f79c6d9f36751"
+  },
+  {
+    "source": "src/same_state/prepare_p1_predictions.py",
+    "target": "NEW/summit/data/p1_same_state_probe/code/prepare_p1_predictions.py",
+    "sha256": "b402d5de01006bddcaa429fa19a8cf8ae7321baae01ca19be7965dd5b28be5a1"
+  },
+  {
+    "source": "src/same_state/analyze_p1_results.py",
+    "target": "NEW/summit/data/p1_same_state_probe/code/analyze_p1_results.py",
+    "sha256": "cffdf3b8ec9f887f0c2f5fa6f848d34238e88cf0136282ed77f4f28fd8d437f2"
+  },
+  {
+    "source": "src/same_state/mlp/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/data/p1_same_state_probe/code/mlp/n_operator_matlab_bridge.py",
+    "sha256": "b1c8fef5faa38a7bf27bcf264d876a44de8e99f3989dc445e22b96afdc905c4f"
+  },
+  {
+    "source": "src/same_state/fno/n_operator_matlab_bridge.py",
+    "target": "NEW/summit/data/p1_same_state_probe/code/fno/n_operator_matlab_bridge.py",
+    "sha256": "93f40490a067fb8c8ad23fad06d6778263073e616b70863ec6fd6cb89468d848"
+  },
+  {
+    "source": "src/same_state/matlab/run_p1_probes.m",
+    "target": "NEW/summit/data/p1_same_state_probe/code/matlab/run_p1_probes.m",
+    "sha256": "3072bf4891a1a7b540144c98a18a09970aa145ce843b39d7278a598f1a188a57"
+  },
+  {
+    "source": "src/same_state/matlab/purse.m",
+    "target": "NEW/summit/data/p1_same_state_probe/code/matlab/purse.m",
+    "sha256": "e95acbe956937712a8f5a3ff1249dcfd33dda0fb179d6071924a96056c205d37"
+  },
+  {
+    "source": "src/same_state/matlab/dznd_k.m",
+    "target": "NEW/summit/data/p1_same_state_probe/code/matlab/dznd_k.m",
+    "sha256": "843b337e9990c02b2d40dac48eeae4e8ec0501b5b508d634ab14c8e37f48c9d4"
+  },
+  {
+    "source": "src/same_state/matlab/taizsysimpson_k.m",
+    "target": "NEW/summit/data/p1_same_state_probe/code/matlab/taizsysimpson_k.m",
+    "sha256": "64fa6c43181d30147558baf5f205f7394d17431f14ef69dc17968162450aec11"
+  },
+  {
+    "source": "src/same_state/matlab/sequation.m",
+    "target": "NEW/summit/data/p1_same_state_probe/code/matlab/sequation.m",
+    "sha256": "10ef804a25a23adf2763f0c40cff6e44dfea746fa5c80198c5cb6c58edf69255"
+  },
+  {
+    "source": "src/same_state/matlab/sequation2.m",
+    "target": "NEW/summit/data/p1_same_state_probe/code/matlab/sequation2.m",
+    "sha256": "6c3cf7828ae791d731326d53e70d5d7e98b1c39d3cada1825111119d6a7b335a"
+  },
+  {
+    "source": "src/same_state/matlab/sequationrl.m",
+    "target": "NEW/summit/data/p1_same_state_probe/code/matlab/sequationrl.m",
+    "sha256": "b64ec89d9e162fd885cb47c1837ca43e26a1e6ecd92fefcc6ce0bfd5d4b876ab"
+  }
+]

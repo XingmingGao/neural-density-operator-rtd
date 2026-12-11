@@ -1,0 +1,4 @@
+Model,Mean updates: Half-step,Mean updates: AA+Aitken,AA+Aitken: e_U (%),"AA+Aitken: e_{J,c} (%)",AA+Aitken: Speedup,AA+Aitken: Negative
+FNO,35.43,7.11,0.186,0.375,11.88 x,"3,5,11"
+C,16.82,4.70,0.123,0.374,16.87 x,"31,9,15"
+A+C,19.32,5.07,0.195,0.482,15.83 x,"0,0,0"

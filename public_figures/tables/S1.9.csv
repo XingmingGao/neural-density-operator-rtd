@@ -1,0 +1,4 @@
+Strategy,Damping used,FNO candidates or steps,Trigger,Decision
+FNO-GD,"1.0 at the first update, then 0.5; trial damping 1.0","First: {0.5,0.8,1.0,1.2}; later: {0.5,0.8,1.0}",Base update norm >50tau,Accept best score if <=0.98 of the base score; otherwise use base damping
+FNO-DC,Base 0.5; trial-state validation 0.5,"Five corrected steps, damping 0.5; growth limit 5",Base update norm >20tau,Accept if conventional update norm at the trial state <=0.98r_{base}; otherwise reuse base step
+FNO-CC,Initial damping 1.0; trial-state validation 1.0; finish 0.5,"Ten steps, damping 0.5",Initial update norm >=tau,Accept if conventional update norm at the trial state <=0.98r_{base}; otherwise reuse base step

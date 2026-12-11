@@ -1,0 +1,5 @@
+model,search_runs,selection_metric,selected_seed,batch_size,epochs,best_epoch,learning_rate,learning_rate_schedule,lambda_grad,weight_decay,gradient_clip,search_space
+MLP,7,val_total,49,128,1000,996,1e-05,fixed,0.01,1e-06,1.0,hidden=[512; 768; 1024]; layers=[4; 5]; lr=[1e-05; 5e-05; 0.0001; 0.0002]; lambda_grad=[0.005; 0.01; 0.02]; dropout=[0; 0.02]
+U-Net,7,val_total,47,128,1500,513,0.0001,fixed,0.01,1e-06,1.0,channels=[32; 48; 64]; depth=[3; 4]; lr=[1e-05; 5e-05; 0.0001]; lambda_grad=[0.01; 0.02]
+DeepONet,7,val_total,46,128,1500,505,0.0001,fixed,0.01,1e-06,1.0,latent_dim=[128; 256; 512]; branch_width=[256; 512; 768]; branch_layers=[3; 4]; trunk_width=[128; 256]; trunk_layers=[3; 4]; lr=[5e-05; 0.0001; 0.0005]; lambda_grad=[0.005; 0.01]
+FNO,10,val_total,50,128,1500,1424,1e-05,fixed,0.01,1e-06,1.0,width=[48; 64; 96]; modes=[16; 24; 32]; blocks=[4; 6]; lr=[1e-05; 5e-05; 0.0001]; lambda_grad=[0.005; 0.01]

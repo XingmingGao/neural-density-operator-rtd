@@ -1,0 +1,20 @@
+{
+  "unique_surrogates": 14,
+  "catalog_rows": 20,
+  "common_N": 143,
+  "nonzero_N": 139,
+  "rho_sources": {
+    "bound_prior_endpoint": 576,
+    "fresh_endpoint_AD": 3456
+  },
+  "endpoints_scanned": 4032,
+  "tmm_all_s": 227.4017508001998,
+  "outputs": {
+    "seed_metrics.csv": "cb132b67e5e188d524b751a06e06571efa6c84e2eabd4f9f5e2cb66937dcbec5",
+    "multiseed_summary.csv": "a261ab5f0d2af006fd975ae070e22cf2fcc768075b0bc7ba8d4a6fdf8acbd975",
+    "tmm_attempts.csv": "cbd0b011a7fc09ee8351419f69cd2a2006a89fdb7d97da5ae21aec88b65966be",
+    "scanned_points.csv": "c2b70ec316488b6f1c16b40d5240c2ee53b367c3d70d41b620f7b8d1ca636b81",
+    "checkpoint_catalog.csv": "85391223d567d9a4d40d397527afdf46577d35e7f3204ce0ef6c8f5e54511aeb",
+    "report.md": "8c531fe45ba6fca53bb3c9500d00da4095d722edf85a42e0d3d8f15c442cc82b"
+  }
+}

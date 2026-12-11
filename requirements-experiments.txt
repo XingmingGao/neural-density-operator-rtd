@@ -1,0 +1,7 @@
+-r requirements-figures.txt
+scipy==1.15.2
+threadpoolctl==3.6.0
+pandas==2.2.3
+h5py==3.13.0
+psutil==5.9.0
+# Install PyTorch separately; see REPRODUCIBILITY.md for the recorded build.

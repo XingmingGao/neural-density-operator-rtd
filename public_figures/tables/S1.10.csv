@@ -1,0 +1,9 @@
+Strategy,Record status,Records,Conventional solves,NN evaluations,Loop time (s)
+Conventional,update limit reached,1,2001,0,131.279
+Pure MLP,nonfinite initial state,1,0,8817,4.727
+Pure MLP,not computed after continuation stop,35,0,2,0.0019
+Pure MLP,conventional reference unavailable,1,0,70,0.039
+Pure FNO,conventional reference unavailable,1,0,36,0.066
+FNO-GD,update limit reached,1,2001,4,131.292
+FNO-DC,update limit reached,1,2001,12,132.926
+FNO-CC,update limit reached,1,2001,10,130.826

@@ -1,0 +1,78 @@
+{
+  "training_complete": true,
+  "phase": "phase3_step1_training_only",
+  "jobs": {
+    "AC_s50": {
+      "new_epochs": 1500,
+      "total_epochs": 1500,
+      "published_as": "AC",
+      "updates_new": 112500
+    },
+    "C_s50": {
+      "new_epochs": 1450,
+      "total_epochs": 1500,
+      "published_as": "C_REPLAY",
+      "updates_new": 108750
+    },
+    "C_s1": {
+      "new_epochs": 1500,
+      "total_epochs": 1500,
+      "published_as": "C",
+      "updates_new": 112500
+    },
+    "AC_s1": {
+      "new_epochs": 1500,
+      "total_epochs": 1500,
+      "published_as": "AC",
+      "updates_new": 112500
+    },
+    "C_s2": {
+      "new_epochs": 1500,
+      "total_epochs": 1500,
+      "published_as": "C",
+      "updates_new": 112500
+    },
+    "AC_s2": {
+      "new_epochs": 1500,
+      "total_epochs": 1500,
+      "published_as": "AC",
+      "updates_new": 112500
+    }
+  },
+  "new_epochs": 8950,
+  "new_updates": 671250,
+  "verified_registry": {
+    "AC_s1_val_rel_n_phys.json": "875df12d7ac6271c30256d150e0bd30b7849370782473dcae897f71856196036",
+    "AC_s1_val_total.json": "4582169b182c76ebf0df80b636b397863dd6984ec9d2ab73aa2a48fe5fa15e97",
+    "AC_s2_val_rel_n_phys.json": "4aba1b608bddbea18697e224f7b513af9006ddd27ce5460fc23698a02dfb8544",
+    "AC_s2_val_total.json": "e1878f0647a91250b661b5c32f59b6cbdf404de763328ccbf663a015c727be21",
+    "AC_s50_val_rel_n_phys.json": "809bcea4fce6c78844c443406475ab1c124604bbc79bbf70e10f2e500b5a2466",
+    "AC_s50_val_total.json": "bc0d33113ecfa211145c3ad4bf5a9d8b9e0b5978121be2edbc49963913bdb960",
+    "BASELINE_s1_val_rel_n_phys.json": "711ae150fe5ad84813bb98bf0e4ba35b70b506434613a1a427a5e73744fd4145",
+    "BASELINE_s1_val_total.json": "7a1b441ba248057d9cdeeadd831597c6c68ef316c7208fad7ff929d95eb28145",
+    "BASELINE_s2_val_rel_n_phys.json": "c4b1567cdaf5bd22a9002843f8c2f207381e996ee9576766b6affc0e1d570372",
+    "BASELINE_s2_val_total.json": "962f7b849bd443abe0bbc39344cb08139281911eea874cded4d7683d8de64ea2",
+    "BASELINE_s50_val_rel_n_phys.json": "a7d7c0fbcdde7816838c36dae44e360378dbd7735b4b1f20c520a1a9a453fcd9",
+    "BASELINE_s50_val_total.json": "033b4dfa2f04142638725ccd780e1914581021d9a6f86e6c5a4d4daeb523fbb0",
+    "C_REPLAY_s50_val_rel_n_phys.json": "f8977394aba6e3e54795ac9a8fd68dc75957f3f889a60118b4ea9b7a2fcf9612",
+    "C_REPLAY_s50_val_total.json": "4c550b4cb6097fe6c8d8c95fc7d8410fd5a8b1f77c2b355da97aa5e2abd0a9de",
+    "C_s1_val_rel_n_phys.json": "e76698356a345734b4083ce41a1e5bc7f9d2a573a7ce41fb567168778fea9034",
+    "C_s1_val_total.json": "b274e3fa963a756a63a25c59f80b447df106940900774284345c6a9f94b74870",
+    "C_s2_val_rel_n_phys.json": "76e76d4870bca55e291e26ce1182da61a8c563a5ac59d2d12045c7063de6e681",
+    "C_s2_val_total.json": "ad0feb62e99177ac95260b2c180c8f6cd1bfcc7560e3db8803b0ec28c02f2748",
+    "C_s50_val_rel_n_phys.json": "75a6c2e5edb42df80a7592e30d7e8e4b077999c618f65131f9857d91d66e9049",
+    "C_s50_val_total.json": "95492b969553564ed988a2994a4d77aabd457a9f5435f85e5fb5b269017fd41d"
+  },
+  "ready": 18,
+  "unavailable": 2,
+  "selector_table_sha256": "72c0a3dc3e7e9e31a9f4065c6393e115955343c052f9e9db821b491defc3fd6a",
+  "C50_replay": {
+    "identical_all_epoch_metrics": false,
+    "identical_epoch354_state": false,
+    "publish_name": "C_REPLAY",
+    "original_physical_epoch": 1368,
+    "replay_physical_epoch": 1182
+  },
+  "protocol_sha256": "ce4de2f1128f0137bfe7aad8fbd367fec6ff077f9ac486716c66e3419bfb368e",
+  "scope": "validation only; evaluator owns test, endpoints, spectrum and CPU timings"
+}

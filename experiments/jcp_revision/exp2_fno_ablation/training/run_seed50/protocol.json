@@ -1,0 +1,117 @@
+{
+  "args": {
+    "seed": 50,
+    "epochs": 1500,
+    "batch_size": 128,
+    "lr": 1e-05,
+    "weight_decay": 1e-06,
+    "grad_clip": 1.0,
+    "lambda_grad": 0.01,
+    "width": 96,
+    "modes": 32,
+    "blocks": 4,
+    "dropout": 0.0,
+    "selection_metric": "val_total",
+    "device": "cuda"
+  },
+  "model": {
+    "name": "FNODensityNet",
+    "model_type": "fno1d",
+    "in_channels": 3,
+    "out_channels": 1,
+    "n_points": 136,
+    "width": 96,
+    "modes": 32,
+    "blocks": 4,
+    "dropout": 0.0
+  },
+  "stats": {
+    "u_mean": -0.12465285509824753,
+    "u_std": 0.1865183413028717,
+    "du_mean": -7.77697641751729e-05,
+    "du_std": 0.0010702774161472917,
+    "n_mean": 0.6870546936988831,
+    "n_std": 0.4246949255466461,
+    "n_transform": "log1p",
+    "n_scale": 0.0009350310428999364,
+    "nx_log_mean": -3.6873247623443604,
+    "nx_log_std": 1.3462538719177246,
+    "nx_floor": 4.0137172163667855e-13,
+    "nd_heavy_log_mean": -2.893207311630249,
+    "nd_heavy_log_std": 0.24632161855697632,
+    "nd_heavy_floor": 4.0137171163223683e-10,
+    "ef_mean": 0.09229535609483719,
+    "ef_std": 0.049723442643880844,
+    "f0_mean": 0.0014991738134995103,
+    "f0_std": 0.0009127751691266894
+  },
+  "input_names": [
+    "u",
+    "x_over_L",
+    "log10_Nd_heavy"
+  ],
+  "best_epoch_zero_based": 1424,
+  "input_hashes": {
+    "work/fupeng_full_local_20261209/study/data/models/FNO/overall_best_n_operator_full.pt": "29e22160b651a0c44625c8ca7802bde96c623b1ef00f6e99c1a393ba70ee4203",
+    "work/fupeng_full_local_20261209/study/data/training/density_dataset_Nd.pt": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+    "work/fupeng_full_local_20261209/study/programs/operator_training_common.py": "8a32ed83cd2f2b927e07221e60aa849b21f6e56c981ddad1c3e101270c1270e4",
+    "work/fupeng_full_local_20261209/study/programs/offline_training_sources/FNO/train_fno_n_operator.py": "236024fa8668f1853f63c1426220f30442699dacd262dc738577667930bf5969",
+    "work/fupeng_full_local_20261209/extensions/rtd_py/predictors.py": "b83064e9fadd3858b166a0e08cb56fd3b680bb1df0e48c34a55554fd006756c4"
+  },
+  "source_hashes": {
+    "train.py": "ab51c4509f22d09681ed92227c52cb02fca431631453b861430e65009d3fe6a7",
+    "artifacts.py": "4794916de6c670880579f93304c41c4f5bbe65b795389b6d9f02b48843f30e22",
+    "protocol.py": "e3d40638ba264d6bbc19510edfa818b54bf4f697cc79da7f8c63c81b9bb995cf"
+  },
+  "policy": {
+    "C_weights": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "C_screen_epochs": 50,
+    "B_rel": 1.0,
+    "B_charge": 1.0,
+    "A_softplus_beta": 10.0,
+    "A_transformed_floor": 1e-12,
+    "C_eps_relative_median": 0.01,
+    "validation_fit_gate": 1.05,
+    "checkpoints_every": 10,
+    "selection": "eligible if val_total and val_rel<=1.05*matched baseline; rank by val_rel, val_charge, val_total, smaller lambda",
+    "finite_no_pass": {
+      "lambda_dir": 0.001,
+      "label": "failed-screen/least-intervention fallback",
+      "screen_passed": false,
+      "total_epochs": 1500,
+      "requires_all_four_finite_completed_pilots": true
+    },
+    "offline_test_metrics_owner": "evaluation; training selects using validation only, never test or closed-loop metrics",
+    "checkpoint_selection": "minimum validation base MSE + 0.01*gradient MSE, equal batch means, first tie"
+  },
+  "split_states": [
+    9565,
+    1896,
+    2075
+  ],
+  "split_cases": [
+    797,
+    171,
+    171
+  ],
+  "split_hashes": {
+    "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+    "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+    "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+  },
+  "train_adjacent_pairs": 8768,
+  "train_pairs_global_sha256": "418d1873ed1ba702c15baa613d8c4619e252f79d9e3b9ca2e66e829df52299d2",
+  "median_delta_n": 9.765131877144543e-07,
+  "epsilon_dir": 9.535780057802449e-17,
+  "steps_per_epoch": 75,
+  "updates_per_full": 112500,
+  "updates_per_pilot": 3750,
+  "torch": "2.5.1+cu124",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "memory_bytes": 12877955072
+}

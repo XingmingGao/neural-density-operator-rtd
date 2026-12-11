@@ -1,3 +1,0 @@
-﻿strategy_dir,ef,bias_voltage,strict_converged,break_reason,traditional_calls,nn_calls,final_residual,gummel_time_sec
-FNO_periodic_4nn_1traditional,0.023953,0.0,False,max_traditional_calls,2001,8004,7.860585418154158e-05,137.7777027
-FNO_periodic_1nn_4traditional,0.023953,0.0,False,max_traditional_calls,2001,501,2.314009920063042e-05,121.8721522

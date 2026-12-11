@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "recipes": {
+    "mlp": {
+      "args": {
+        "seed": 49,
+        "epochs": 1000,
+        "batch_size": 128,
+        "lr": 1e-05,
+        "weight_decay": 1e-06,
+        "grad_clip": 1.0,
+        "lambda_grad": 0.01,
+        "hidden": 512,
+        "layers": 4,
+        "dropout": 0.0,
+        "selection_metric": "val_total",
+        "print_every": 50,
+        "device": "cuda"
+      },
+      "model": {
+        "name": "MLPDensityNet",
+        "model_type": "mlp",
+        "in_channels": 3,
+        "out_channels": 1,
+        "n_points": 136,
+        "hidden": 512,
+        "layers": 4,
+        "dropout": 0.0
+      },
+      "best_epoch0": 996
+    },
+    "fno": {
+      "args": {
+        "seed": 50,
+        "epochs": 1500,
+        "batch_size": 128,
+        "lr": 1e-05,
+        "weight_decay": 1e-06,
+        "grad_clip": 1.0,
+        "lambda_grad": 0.01,
+        "width": 96,
+        "modes": 32,
+        "blocks": 4,
+        "dropout": 0.0,
+        "selection_metric": "val_total",
+        "print_every": 50,
+        "device": "cuda"
+      },
+      "model": {
+        "name": "FNODensityNet",
+        "model_type": "fno1d",
+        "in_channels": 3,
+        "out_channels": 1,
+        "n_points": 136,
+        "width": 96,
+        "modes": 32,
+        "blocks": 4,
+        "dropout": 0.0
+      },
+      "best_epoch0": 1424
+    }
+  },
+  "epochs": 2000,
+  "schedule": "epoch-end cosine, eta_min=0",
+  "split_hashes": {
+    "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+    "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+    "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+  },
+  "split_states": [
+    9565,
+    1896,
+    2075
+  ],
+  "split_cases": [
+    797,
+    171,
+    171
+  ],
+  "inputs": {
+    "experiments/jcp_revision/exp2_fno_ablation/training/run_seed50/protocol.json": "a19f26b5ad9f4f347519b3836eb6fc0ce255b6c3d079574eb61038af6c10ac0a",
+    "work/fupeng_full_local_20261209/study/data/models/MLP/overall_best_n_operator_full.pt": "583303558699aa7a3c3fbabc2427771bb77026c98e830a331358e1abcb38fd01",
+    "work/fupeng_full_local_20261209/study/programs/offline_training_sources/MLP/train_mlp_n_operator.py": "94ffd01f0758c686f6d0d10aeb90520fed54c8faaa75c547d1fc02b22e1a2b52",
+    "work/fupeng_full_local_20261209/extensions/rtd_py/benchmark.py": "41f2432d60d149b48d18250b355864308e1a4b37d5d096eacb37369ae6d343e1",
+    "work/fupeng_full_local_20261209/extensions/rtd_py/solver.py": "d82b2d62af30b43f920ffeebe75c330765a8b06c3495c4d06be62ccd11269623",
+    "work/fupeng_full_local_20261209/extensions/results/benchmark/conventional.pkl": "0f7870744c3a6af74054db559d149658d723b0e89e73225c18b5ae837fc51cbd",
+    "work/fupeng_full_local_20261209/extensions/results/benchmark/mlp.pkl": "2aa34521b4642362b2724ebd7c35d237cba11f1b869daefc5203b67bd06c2a37",
+    "work/fupeng_full_local_20261209/extensions/results/benchmark/fno.pkl": "66503c7a9360f43ebaf240b6c4de8de1936325b0bfa7be660a31b462a2704091",
+    "NEW/summit/releases/fno_initial_guess_20261209/study_release/table1/cases.csv": "3b269137c87d981451222a7c6876cad571703b45063f41b7d39465b940b883e3",
+    "NEW/summit/releases/fno_initial_guess_20261209/study_release/table1/evaluate.py": "f10466462a92a9a86c2962b010f665753282ea5ed247d5b0e593d752c75de2b9",
+    "NEW/summit/data/models/MLP/history.json": "2cd12939ced4919b8ccfb57b8105128fc65c15fb1148f7b575865eec91496d4b",
+    "NEW/summit/data/models/FNO/history.json": "70480d706fc44441b103efdf1d86f63a2ef02a97b55aea0ae474572381d9dd31",
+    "NEW/summit/data/models/MLP/summary.json": "6aab01a8c7bf1cb8407b015ae514af8d688a67e5761e2fb9facf838334135d41",
+    "NEW/summit/data/models/FNO/summary.json": "4a0064bc72d47d77ca22c4b143a6bc30da5717edcbe968610b531382b611c2f0",
+    "work/fupeng_full_local_20261209/study/data/models/FNO/overall_best_n_operator_full.pt": "29e22160b651a0c44625c8ca7802bde96c623b1ef00f6e99c1a393ba70ee4203",
+    "work/fupeng_full_local_20261209/study/data/training/density_dataset_Nd.pt": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+    "work/fupeng_full_local_20261209/study/programs/operator_training_common.py": "8a32ed83cd2f2b927e07221e60aa849b21f6e56c981ddad1c3e101270c1270e4",
+    "work/fupeng_full_local_20261209/study/programs/offline_training_sources/FNO/train_fno_n_operator.py": "236024fa8668f1853f63c1426220f30442699dacd262dc738577667930bf5969",
+    "work/fupeng_full_local_20261209/extensions/rtd_py/predictors.py": "b83064e9fadd3858b166a0e08cb56fd3b680bb1df0e48c34a55554fd006756c4",
+    "NEW/summit/data/models/MLP/overall_best_n_operator_full.pt": "583303558699aa7a3c3fbabc2427771bb77026c98e830a331358e1abcb38fd01",
+    "NEW/summit/data/models/FNO/overall_best_n_operator_full.pt": "29e22160b651a0c44625c8ca7802bde96c623b1ef00f6e99c1a393ba70ee4203"
+  },
+  "scripts": {
+    "closed_loop.py": "4c6a0612349053816601351e60370564955027c356116cedf918a66ea4781955",
+    "design.py": "21c290c8e8df01175cc22d706cbec89261b40729ea49e3b0da5e47c325017733",
+    "report.py": "34f5bbe67202497c30de5106a4d1777103ccfa436134a99bad0555aea52f43f5",
+    "run.py": "44431ace8493333cc854c1e6ef87e0558bb4498aca49b315e7d501f54f8d831e",
+    "training.py": "9a1ff14de470e6c13e417d84af319a6e6bb20fa4d554fe8b628e62af58809336"
+  }
+}

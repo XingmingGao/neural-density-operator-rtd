@@ -1,0 +1,7 @@
+Batch,Initial potential,N_T,N_F,Paired (s),All (s)
+Ranking batch,Default,703,0,54.63,218.87
+,Polynomial,496,0,37.84,204.07
+,FNO ranking,446,660,35.36,199.57
+Confirmation batch,Default,703,0,53.62,218.11
+,Potential difference,492,1060,41.63,206.38
+,FNO ranking,446,660,35.09,200.32

@@ -1,0 +1,11 @@
+{
+  "used_s": 935.0310000000027,
+  "carry_from": "run01/budget.json",
+  "carry_s": 7.093000000008033,
+  "limit_s": 1800,
+  "status": "finished_scheduled_attempts",
+  "phase": "all",
+  "lease": null,
+  "actual_invocation_s": 927.9379999999946,
+  "overrun_s": 0.0
+}

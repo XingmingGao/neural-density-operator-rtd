@@ -1,0 +1,5 @@
+Model,Validation Total loss,Validation Density RelL2,Validation Charge error,Test Density RelL2,Test Charge error
+MLP,6.572 x 10^-5,1.544 x 10^-3,5.467 x 10^-4,1.373 x 10^-3,5.146 x 10^-4
+U-Net,6.554 x 10^-4,3.484 x 10^-3,2.924 x 10^-3,2.795 x 10^-3,2.335 x 10^-3
+DeepONet,3.626 x 10^-4,5.141 x 10^-3,2.341 x 10^-3,5.203 x 10^-3,2.880 x 10^-3
+FNO,1.044 x 10^-4,7.550 x 10^-4,3.558 x 10^-4,6.065 x 10^-4,3.743 x 10^-4

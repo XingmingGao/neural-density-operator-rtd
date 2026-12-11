@@ -1,0 +1,12 @@
+Quantity,Implemented value
+Device and grid,"L=135 nm, Delta x=1 nm, N_x=136"
+Barrier regions,"[60,65] nm and [70,75] nm; 5 nm central well"
+Barrier height,E_g=0.3 eV
+Effective mass,m=0.067m_e
+Relative permittivity,epsilon_r=11.4
+Temperature,T=300 K
+Doping profile,N_D=F_0(E_f) for x<50 nm and x>85 nm; N_D=10^-3F_0(E_f) in between
+Contact density F_0,"{5.14207 x 10^-4,9.99747 x 10^-4,1.47962 x 10^-3,1.93682 x 10^-3} nm^-3, in the listed E_f order"
+Fermi levels in the self-consistent tests,"E_f in {0.0150,0.0419,0.0614,0.0771} eV"
+Bias grid,"U_b=0,0.01,...,0.35 V and V_L=-q_eU_b"
+Current integration,"E_{max}=0.5 eV, 5000 uniform subintervals"

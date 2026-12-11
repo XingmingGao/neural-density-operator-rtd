@@ -1,0 +1,9 @@
+variant,rule,selection_label,screen_passed,lambda_dir,planned,reference_pool,completed,attempted,converged,paired_ref,unreached,not_run,budget,other_failed,success_within_2001,neg_pre_nodes_available_endpoints,neg_pre_nodes_negative_endpoints,neg_pre_nodes_count,neg_post_nodes_available_endpoints,neg_post_nodes_negative_endpoints,neg_post_nodes_count
+baseline,half,,,,144,143,144,144,144,143,0,0,0,0,144,144,4,9,144,0,0
+baseline,aa_aitken,,,,144,143,144,144,144,143,0,0,0,0,144,144,3,8,144,0,0
+A,half,,,,144,143,144,144,144,143,0,0,0,0,144,144,0,0,144,0,0
+A,aa_aitken,,,,144,143,144,144,144,143,0,0,0,0,144,144,0,0,144,0,0
+B,half,,,,144,143,144,144,144,143,0,0,0,0,144,144,4,8,144,0,0
+B,aa_aitken,,,,144,143,144,144,144,143,0,0,0,0,144,144,3,7,144,0,0
+C,half,validation-selected,True,0.01,144,143,144,144,144,143,0,0,0,0,144,144,31,78,144,0,0
+C,aa_aitken,validation-selected,True,0.01,144,143,144,144,144,143,0,0,0,0,144,144,31,78,144,0,0

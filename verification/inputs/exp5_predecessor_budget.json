@@ -1,0 +1,9 @@
+{
+  "limit_s": 1800,
+  "used_s": 7.093000000008033,
+  "status": "smoke_gate_failed",
+  "phase": "all",
+  "lease": null,
+  "actual_invocation_s": 7.093000000008033,
+  "overrun_s": 0.0
+}

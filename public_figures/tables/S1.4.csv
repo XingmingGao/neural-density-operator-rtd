@@ -1,0 +1,5 @@
+Model and selection rule,Test density RelL2,Converged,Mean U RelL2,Current-density error
+"MLP, validation total loss","[1.17,1.36] x 10^-3",72/144 (each),"[6.85,9.89] x 10^-3","[0.601,1.26] x 10^-2"
+"MLP, validation density RelL2","[1.06,1.17] x 10^-3",72/144 (each),"[5.54,8.05] x 10^-3","[5.53,9.21] x 10^-3"
+"FNO, validation total loss","[5.08,7.62] x 10^-4",144/144 (each),"[1.2,2.44] x 10^-3","[2.33,5.74] x 10^-3"
+"FNO, validation density RelL2","[5.08,5.24] x 10^-4",144/144 (each),"[0.97,1.46] x 10^-3","[2.01,2.94] x 10^-3"

@@ -1,5 +1,0 @@
-﻿closed_loop_ef_eV,bias_points,bias_range_V,exact_ef_in_offline_cases,nearest_offline_ef_eV,nearest_ef_distance_eV,bias_indices_present_offline,exact_case_overlap
-0.023953,36,0.00--0.35,False,0.025,0.0010470000000000028,36,0
-0.067097,36,0.00--0.35,False,0.065,0.0020970000000000016,36,0
-0.098348,36,0.00--0.35,False,0.1,0.0016520000000000007,36,0
-0.123456,36,0.00--0.35,False,0.125,0.0015440000000000037,36,0

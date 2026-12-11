@@ -1,4 +1,0 @@
-﻿model_name,states,x,y,spearman_rho,p_value_unadjusted,interpretation_limit
-FNO offline-best,100,density_rel_l2,potential_next_rel_l2,0.7963516351635163,3.999310903518643e-23,exploratory association; clustered states; no causal claim
-MLP historical closed-loop,100,density_rel_l2,potential_next_rel_l2,0.7006900690069007,4.851410147521322e-16,exploratory association; clustered states; no causal claim
-MLP offline-best,100,density_rel_l2,potential_next_rel_l2,0.8208460846084608,1.4136978349467605e-25,exploratory association; clustered states; no causal claim

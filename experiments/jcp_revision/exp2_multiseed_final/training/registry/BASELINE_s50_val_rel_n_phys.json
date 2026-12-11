@@ -1,0 +1,27 @@
+{
+  "name": "BASELINE",
+  "seed": 50,
+  "criterion": "val_rel_n_phys",
+  "epoch_one_based": 1276,
+  "history": "NEW/summit/data/models/FNO/history.json",
+  "history_sha256": "70480d706fc44441b103efdf1d86f63a2ef02a97b55aea0ae474572381d9dd31",
+  "val": {
+    "total": 0.00010561373070837969,
+    "mse_n": 0.0001053393898170422,
+    "grad_n": 2.7434175175737135e-05,
+    "rel_n_norm": 0.0010185865413707992,
+    "rel_n_phys": 0.0006999792084873964,
+    "charge_error": 0.0002466190805231842
+  },
+  "origin": "main FNO history",
+  "trained_epochs": 1500,
+  "updates": 112500,
+  "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+  "split_hashes": {
+    "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+    "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+    "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+  },
+  "status": "unavailable",
+  "reason": "No archived checkpoint identified for physical-selected epoch; never substitute val_total."
+}

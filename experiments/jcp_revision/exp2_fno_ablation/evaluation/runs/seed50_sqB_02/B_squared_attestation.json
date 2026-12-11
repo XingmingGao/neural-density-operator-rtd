@@ -1,0 +1,10 @@
+{
+  "objective_id": "per_state_signed_relative_charge_squared_mean",
+  "checkpoint": "training/run_seed50/B/best.pt",
+  "sha256": "14f6b305020a2ceeb7d5390103c0d0cedfeaca2db02541ff8dbbfbf9bdcfd54c",
+  "run_signature": "3c74db54604ce15ec1f7a5f0a7946869d2d6b87a378ce5ff6402647f5e0a35a9",
+  "updates": 112500,
+  "driver_sha256": "a1c8fcf29c806db8b8904b8972d142e771ba0baac4be67b85cbca288925f34f1",
+  "release_sha256": "554a58cf18caac603d2cc9cc7e0cefeeaba10b050353c5aa052608c36f4b3ee1",
+  "predeclaration_sha256": "42824b5bfbdbae2748f8a415b34903581fab5d3128fa145950339d4577a4c053"
+}

@@ -1,0 +1,57 @@
+{
+  "trajectory_pair": 87,
+  "bracket_inf_V": 2.0571812183125077e-17,
+  "intervals_lo": 189,
+  "intervals_hi": 179,
+  "R_lo": 2.6274644348290854e-06,
+  "R_hi": 1.5956412280216715e-05,
+  "adaptive_jump_V": 1.85838767150458e-05,
+  "frozen_jump_V": 5.987887662377463e-17,
+  "tighter_jump_V": 7.897328624384414e-16,
+  "density_jump_l2": 1.5687467946527224e-06,
+  "common_mesh": [
+    {
+      "subdivision": 1,
+      "intervals": 189,
+      "R_lo": 2.627464434839942e-06,
+      "R_hi": 2.6274644348886157e-06,
+      "jump_V": 4.867347776454749e-17,
+      "change_from_previous_V": null
+    },
+    {
+      "subdivision": 2,
+      "intervals": 378,
+      "R_lo": 2.4879127474924786e-06,
+      "R_hi": 2.487912747410562e-06,
+      "jump_V": 8.191655632896339e-17,
+      "change_from_previous_V": 1.4031020065542552e-07
+    },
+    {
+      "subdivision": 4,
+      "intervals": 756,
+      "R_lo": 2.650902776389168e-06,
+      "R_hi": 2.6509027763301686e-06,
+      "jump_V": 5.916525136571288e-17,
+      "change_from_previous_V": 1.706926105598803e-07
+    },
+    {
+      "subdivision": 8,
+      "intervals": 1512,
+      "R_lo": 2.6362711524334865e-06,
+      "R_hi": 2.6362711524480783e-06,
+      "jump_V": 2.5718249619245508e-17,
+      "change_from_previous_V": 1.6178763256290242e-08
+    }
+  ],
+  "regions": [
+    {
+      "k_left": -0.6079795813858494,
+      "k_right": -0.6006545261884295,
+      "norm_dn": 1.5687467946572781e-06,
+      "energy_span_eV": 0.005035400390624972,
+      "kinetic_peak_eV": 0.20980521316528333,
+      "sampled_FWHM_eV": 0.000480769348144533,
+      "source_side": "right"
+    }
+  ]
+}

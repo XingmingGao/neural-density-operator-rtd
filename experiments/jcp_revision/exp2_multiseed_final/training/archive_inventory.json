@@ -1,0 +1,243 @@
+{
+  "supplement": {
+    "path": "work/term_review_20261210/support/s1_legacy_en.tex",
+    "sha256": "3af8b62be394db7415331c9a435e6d9ae7ffb3fb289190cb20e615829aa3357e"
+  },
+  "baseline_retraining_source": {
+    "path": "work/fupeng_full_local_20261209/extensions/rtd_py/train_seeds.py",
+    "sha256": "7fbe75852ff3795d80f2aee3fee2441d1ee31211a74a22bce831f248bd3a2ad7"
+  },
+  "new_seeds_confirmed": [
+    1,
+    2
+  ],
+  "references": [
+    {
+      "name": "BASELINE",
+      "seed": 50,
+      "criterion": "val_total",
+      "epoch_one_based": 1425,
+      "history": "NEW/summit/data/models/FNO/history.json",
+      "history_sha256": "70480d706fc44441b103efdf1d86f63a2ef02a97b55aea0ae474572381d9dd31",
+      "val": {
+        "total": 0.00010439858133774275,
+        "mse_n": 0.00010412735641314914,
+        "grad_n": 2.712269938172085e-05,
+        "rel_n_norm": 0.0010783274425193667,
+        "rel_n_phys": 0.0007550168413824091,
+        "charge_error": 0.0003557597568336253
+      },
+      "origin": "original reported seed-50 baseline",
+      "trained_epochs": 1500,
+      "updates": 112500,
+      "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+      "split_hashes": {
+        "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+        "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+        "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+      },
+      "status": "ready",
+      "checkpoint": "work/fupeng_full_local_20261209/study/data/models/FNO/overall_best_n_operator_full.pt",
+      "sha256": "29e22160b651a0c44625c8ca7802bde96c623b1ef00f6e99c1a393ba70ee4203"
+    },
+    {
+      "name": "BASELINE",
+      "seed": 50,
+      "criterion": "val_rel_n_phys",
+      "epoch_one_based": 1276,
+      "history": "NEW/summit/data/models/FNO/history.json",
+      "history_sha256": "70480d706fc44441b103efdf1d86f63a2ef02a97b55aea0ae474572381d9dd31",
+      "val": {
+        "total": 0.00010561373070837969,
+        "mse_n": 0.0001053393898170422,
+        "grad_n": 2.7434175175737135e-05,
+        "rel_n_norm": 0.0010185865413707992,
+        "rel_n_phys": 0.0006999792084873964,
+        "charge_error": 0.0002466190805231842
+      },
+      "origin": "main FNO history",
+      "trained_epochs": 1500,
+      "updates": 112500,
+      "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+      "split_hashes": {
+        "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+        "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+        "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+      },
+      "status": "unavailable",
+      "reason": "No archived checkpoint identified for physical-selected epoch; never substitute val_total."
+    },
+    {
+      "name": "BASELINE",
+      "seed": 1,
+      "criterion": "val_total",
+      "epoch_one_based": 1456,
+      "history": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed1/history.json",
+      "history_sha256": "971740df29bfd98e358fbefb6f0824854c02c09b42613c9bb90c1be6f96de9a6",
+      "val": {
+        "total": 0.00013613032156172266,
+        "mse_n": 0.00013584246959036744,
+        "grad_n": 2.8784547039132726e-05,
+        "rel_n_norm": 0.0010892619689305623,
+        "rel_n_phys": 0.0007692567596677691,
+        "charge_error": 0.00027049641115202877
+      },
+      "origin": "S1.4 archived extra-seed baseline",
+      "trained_epochs": 1500,
+      "updates": 112500,
+      "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+      "split_hashes": {
+        "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+        "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+        "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+      },
+      "status": "ready",
+      "checkpoint": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed1/best_val_total.pt",
+      "sha256": "d2b1d3ec5dffccf14cfef6a0d040ebe8c70884b945710cdf2517239176efc837"
+    },
+    {
+      "name": "BASELINE",
+      "seed": 1,
+      "criterion": "val_rel_n_phys",
+      "epoch_one_based": 1456,
+      "history": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed1/history.json",
+      "history_sha256": "971740df29bfd98e358fbefb6f0824854c02c09b42613c9bb90c1be6f96de9a6",
+      "val": {
+        "total": 0.00013613032156172266,
+        "mse_n": 0.00013584246959036744,
+        "grad_n": 2.8784547039132726e-05,
+        "rel_n_norm": 0.0010892619689305623,
+        "rel_n_phys": 0.0007692567596677691,
+        "charge_error": 0.00027049641115202877
+      },
+      "origin": "S1.4 archived extra-seed baseline",
+      "trained_epochs": 1500,
+      "updates": 112500,
+      "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+      "split_hashes": {
+        "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+        "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+        "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+      },
+      "status": "ready",
+      "checkpoint": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed1/best_val_rel_n_phys.pt",
+      "sha256": "e64f126abe91eeea8252084249cc941dfecd2a71d0e5b06e317d2c98c55d166a"
+    },
+    {
+      "name": "BASELINE",
+      "seed": 2,
+      "criterion": "val_total",
+      "epoch_one_based": 1490,
+      "history": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed2/history.json",
+      "history_sha256": "b4f289466f9814d8c81667535ced53f74ed817bd63ba81d971e00b6f8a8fba80",
+      "val": {
+        "total": 9.800027706129792e-05,
+        "mse_n": 9.774945852996098e-05,
+        "grad_n": 2.5082240087688965e-05,
+        "rel_n_norm": 0.0013792615733109414,
+        "rel_n_phys": 0.0009468707100798686,
+        "charge_error": 0.00043699793556394674
+      },
+      "origin": "S1.4 archived extra-seed baseline",
+      "trained_epochs": 1500,
+      "updates": 112500,
+      "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+      "split_hashes": {
+        "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+        "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+        "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+      },
+      "status": "ready",
+      "checkpoint": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed2/best_val_total.pt",
+      "sha256": "58c635c80d98c28f4674ba4484c84ae88a0ad0630edfba2e56795398ccbd467a"
+    },
+    {
+      "name": "BASELINE",
+      "seed": 2,
+      "criterion": "val_rel_n_phys",
+      "epoch_one_based": 1435,
+      "history": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed2/history.json",
+      "history_sha256": "b4f289466f9814d8c81667535ced53f74ed817bd63ba81d971e00b6f8a8fba80",
+      "val": {
+        "total": 9.837691408165483e-05,
+        "mse_n": 9.812509357516319e-05,
+        "grad_n": 2.5181850728965096e-05,
+        "rel_n_norm": 0.001060142684339856,
+        "rel_n_phys": 0.0007316740113310516,
+        "charge_error": 0.0002916441531851888
+      },
+      "origin": "S1.4 archived extra-seed baseline",
+      "trained_epochs": 1500,
+      "updates": 112500,
+      "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+      "split_hashes": {
+        "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+        "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+        "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+      },
+      "status": "ready",
+      "checkpoint": "work/fupeng_full_local_20261209/extensions/results/seeds_hpc/fno_seed2/best_val_rel_n_phys.pt",
+      "sha256": "732a16f1c77c3d241f7ed44e013a61dea3ca772b9fe5d48737ebcac422b70529"
+    },
+    {
+      "name": "C",
+      "seed": 50,
+      "criterion": "val_total",
+      "epoch_one_based": 354,
+      "history": "experiments/jcp_revision/exp2_fno_ablation/training/run_seed50/C/history.json",
+      "history_sha256": "a89e29f4ee261d7c4ac8990621190733372fc1f28be1aec48cd1cbfa9438c041",
+      "val": {
+        "base": 9.848937893366382e-05,
+        "rel_phys": 0.0013313520350493491,
+        "charge": 0.0004768292768858373,
+        "objective": 9.848937893366382e-05,
+        "dir": 0.0
+      },
+      "origin": "original full seed-50 C history",
+      "trained_epochs": 1500,
+      "updates": 112500,
+      "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+      "split_hashes": {
+        "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+        "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+        "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+      },
+      "status": "ready",
+      "checkpoint": "experiments/jcp_revision/exp2_fno_ablation/training/run_seed50/C/best.pt",
+      "sha256": "0a4cd43171c6c4cf46427cdc6cf7e98c3a066546c5abadac562cd8bb768d5659"
+    },
+    {
+      "name": "C",
+      "seed": 50,
+      "criterion": "val_rel_n_phys",
+      "epoch_one_based": 1368,
+      "history": "experiments/jcp_revision/exp2_fno_ablation/training/run_seed50/C/history.json",
+      "history_sha256": "a89e29f4ee261d7c4ac8990621190733372fc1f28be1aec48cd1cbfa9438c041",
+      "val": {
+        "base": 9.98722407113443e-05,
+        "rel_phys": 0.0010789088322781027,
+        "charge": 0.00047275688557419927,
+        "objective": 9.98722407113443e-05,
+        "dir": 0.0
+      },
+      "origin": "original full seed-50 C history",
+      "trained_epochs": 1500,
+      "updates": 112500,
+      "dataset_sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb",
+      "split_hashes": {
+        "train": "3dce68fd8def221591012956bb0410bfd11793b342d284ed1e7de8f3f47a1454",
+        "val": "9c70ed356b0eac1adc79fb988f23c4c806bff8756895a93b860738671584e4f7",
+        "test": "20577052bd39151e31d8ace76556f33b9fd1b7c36c594f2ba1385da70786e16e"
+      },
+      "status": "unavailable",
+      "reason": "No archived physical-best C weight; recovery requires verified trajectory, not just a history row."
+    }
+  ],
+  "dataset": {
+    "path": "work/fupeng_full_local_20261209/study/data/training/density_dataset_Nd.pt",
+    "sha256": "852a5b33d7b76eacafe852c4c5fb30d5d101031ed344e36ff921c06b5d27aafb"
+  },
+  "offline_split": "stored splits.test_idx; 2075 states / 171 cases",
+  "offline_selection": "none; both selection rules use validation only",
+  "epoch_convention": "one-based in registry"
+}

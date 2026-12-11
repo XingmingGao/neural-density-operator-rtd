@@ -1,0 +1,30 @@
+{
+  "Ef_internal": 0.067097,
+  "Ef_eV": 0.041878565454568153,
+  "rules": [
+    "aa3",
+    "half",
+    "full",
+    "aa1",
+    "aa5",
+    "guard3"
+  ],
+  "grids": [
+    "adaptive",
+    "fixed_u0"
+  ],
+  "tol": 1e-06,
+  "solver": "d82b2d62af30b43f920ffeebe75c330765a8b06c3495c4d06be62ccd11269623",
+  "matrix": "de2b13b742796db48278d33c16b246cbc4c73ca346c0ad1e88ba1fff0bc08749",
+  "script": "1080ad4a01db3261bd756ee7726eefcbb4c1ad90bfecf0f332734ae3c9fd005f",
+  "TMM_records": "dac827524678d1bdfa377d780746c5c10842a962a6341c194b9ff0f762f34b9f",
+  "FNO_records": "2cb1ab97fa984520e395d93a99f29fe306e61a91bc26e6c7d9bd09a9e795d500",
+  "guard": "reset AA and relaxation when cond(DF)>1e6 or R_current>1.5 R_previous",
+  "fixed_nodes": "accepted intervals from adaptive density at the archived entrance potential; retest using original adaptive density",
+  "torch_threads": 1,
+  "env": {
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "frozen",
+  "screen_passed": true,
+  "selection_label": "validation-selected",
+  "eligible_weights": [
+    0.001,
+    0.01
+  ],
+  "lambda_dir": 0.01,
+  "chosen": "pilot_C_0.01",
+  "signature": "68343e4911b1d16ff7c509cb75613fcef7bb307175a0a4aa6d91b3f9631171b7",
+  "screens": {
+    "pilot_base": "c57e936fc6c662f82182b9438c8cefc65079f62b2d0fbfbf7f5ad7d754d6e607",
+    "pilot_C_0.001": "66a137a5f77a46e908c6f400f1dc1abd16def015745d32bec3e5434f0da58434",
+    "pilot_C_0.01": "4f709465206bef3d31acae0c4943e696100c1bb9cdba782df8c8a8f9ad6cf3d5",
+    "pilot_C_0.1": "a6e812062468c72dda6ecd171b109d4cc7e69213f35efead9bafac3eea6a676c"
+  }
+}

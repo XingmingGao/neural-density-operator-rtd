@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "signature": "68343e4911b1d16ff7c509cb75613fcef7bb307175a0a4aa6d91b3f9631171b7",
+  "sha256": "0a4cd43171c6c4cf46427cdc6cf7e98c3a066546c5abadac562cd8bb768d5659",
+  "max_abs_diff": 6.984919309616089e-10,
+  "best_val": {
+    "base": 9.848937893366382e-05,
+    "rel_phys": 0.0013313520350493491,
+    "charge": 0.0004768292768858373,
+    "objective": 9.848937893366382e-05,
+    "dir": 0.0
+  }
+}

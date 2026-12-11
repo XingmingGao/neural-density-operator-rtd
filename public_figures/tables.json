@@ -1,0 +1,127 @@
+{
+ "1": {
+  "origin": "paper/main.tex",
+  "data_rows": 4,
+  "columns": 7
+ },
+ "2": {
+  "origin": "paper/main.tex",
+  "data_rows": 11,
+  "columns": 2
+ },
+ "3": {
+  "origin": "paper/main.tex",
+  "data_rows": 4,
+  "columns": 6
+ },
+ "4": {
+  "origin": "paper/main.tex",
+  "data_rows": 4,
+  "columns": 7
+ },
+ "5": {
+  "origin": "paper/sections/sec54_en.tex",
+  "data_rows": 3,
+  "columns": 7
+ },
+ "6": {
+  "origin": "paper/sections/sec55_en.tex",
+  "data_rows": 4,
+  "columns": 9
+ },
+ "7": {
+  "origin": "paper/sections/sec55_en.tex",
+  "data_rows": 4,
+  "columns": 7
+ },
+ "8": {
+  "origin": "paper/sections/sec6_en.tex",
+  "data_rows": 6,
+  "columns": 6
+ },
+ "9": {
+  "origin": "paper/sections/sec6_en.tex",
+  "data_rows": 4,
+  "columns": 7
+ },
+ "S1.1": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 6,
+  "columns": 8
+ },
+ "S1.2": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 4,
+  "columns": 7
+ },
+ "S1.3": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 2,
+  "columns": 7
+ },
+ "S1.4": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 4,
+  "columns": 5
+ },
+ "S1.5": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 6,
+  "columns": 5
+ },
+ "S1.6": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 8,
+  "columns": 6
+ },
+ "S1.7": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 3,
+  "columns": 7
+ },
+ "S1.8": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 5,
+  "columns": 4
+ },
+ "S1.MLP": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 3,
+  "columns": 7
+ },
+ "S1.9": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 3,
+  "columns": 5
+ },
+ "S1.10": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 8,
+  "columns": 6
+ },
+ "S1.11": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 2,
+  "columns": 7
+ },
+ "S1.12": {
+  "origin": "support/s1_legacy_en.tex",
+  "data_rows": 7,
+  "columns": 5
+ },
+ "S2.sec2": {
+  "origin": "support/s2_initial_guess_en.tex",
+  "data_rows": 4,
+  "columns": 6
+ },
+ "S2.sec7": {
+  "origin": "support/s2_initial_guess_en.tex",
+  "data_rows": 6,
+  "columns": 6
+ },
+ "S2.sec8": {
+  "origin": "support/s2_initial_guess_en.tex",
+  "data_rows": 5,
+  "columns": 7
+ }
+}

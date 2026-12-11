@@ -1,0 +1,6 @@
+RESERVED_FOR_SQUARED_CHARGE_B_V2
+This is a boundary guard, not a model or completed training stage. The live v1
+driver must finish C and A, then stop at mkdir(run_seed50/B) before any full B
+optimizer update. Its earlier absolute-charge B preflight remains legacy only.
+The corrected publisher archives this guard before atomically installing the
+verified, squared-penalty B deployment. Do not remove it or run legacy B.

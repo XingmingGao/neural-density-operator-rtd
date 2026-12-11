@@ -1,0 +1,4 @@
+Model and training data,Added states,Converged,Mean U RelL2,Median U RelL2,Current-density error,Mean updates
+"MLP, control",0,144/144,9.21 x 10^-1,2.68 x 10^-2,1.95,583.6
+"MLP, aggregated",4917,99/144,3.59 x 10^1,2.37 x 10^1,1.00,863.7
+"MLP, converged runs",4791,36/144,1.60,8.10 x 10^-1,5.53 x 10^-1,97.2

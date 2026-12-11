@@ -1,0 +1,9 @@
+Strategy,N_S,N_N,Modelled loop time (ms),Modelled speedup,Median U RelL2 vs conventional
+"Conventional (alpha=1, then 0.5)",13.06,0,835,1.00,0
+Undamped (alpha=1),7.12,0,455,1.83,5.0 x 10^-6
+"Anderson, m=3",5.66,0,362,2.31,6.4 x 10^-6
+"Anderson, m=5",5.65,0,361,2.31,6.4 x 10^-6
+Fixed 10-step FNO warm start,9.92,10.0,653,1.28,1.2 x 10^-5
+"Final FNO iterate, then alpha=0.5",12.98,58.2,941,0.89,1.4 x 10^-5
+"Final FNO iterate, then alpha=1",6.99,58.5,559,1.49,7.8 x 10^-6
+"Final FNO iterate, then Anderson (m=3)",5.10,58.5,439,1.90,6.9 x 10^-6

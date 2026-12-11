@@ -1,0 +1,5 @@
+Model,Converged,Paired,Mean U RelL2,Median U RelL2,Current-density error,Mean updates
+MLP,108/144,107,1.322 x 10^-1,1.003 x 10^-2,9.495 x 10^-2,573.7
+U-Net,144/144,143,5.055 x 10^-1,2.208 x 10^-2,9.027,122.8
+DeepONet,36/144,36,2.567 x 10^-2,1.648 x 10^-2,4.216 x 10^-2,115.2
+FNO,144/144,143,1.813 x 10^-3,1.113 x 10^-3,4.368 x 10^-3,34.9
