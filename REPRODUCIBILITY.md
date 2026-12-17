@@ -6,6 +6,20 @@ Work from `experiments/jcp_revision/exp16_neumann` on branch `manuscript-v3-neum
 
 From that directory run `matlab -batch "figures16('paper_inputs')"`. The five PDF/PNG pairs are written to `paper_inputs/figures/`. No Python, weights or transport solve is needed. The compact tables exclude historical amplitude-based current columns and concurrent training timings.
 
+## FNO names and run IDs
+
+The architecture is fixed. Only the output map and training objective vary. Use the original IDs in commands, filenames and CSV selectors.
+
+| Paper and figure label | Seed 50 ID | Change relative to FNO |
+|---|---|---|
+| FNO | `FNO_50` | Base log-density loss with a spatial difference penalty; clip negative outputs. |
+| Softplus-FNO | `A_50` | Smooth positive output in place of clipping. |
+| DQ-FNO | `B_50` | Add relative density and total charge errors, both with unit weight. |
+| JVP-FNO | `C_50` | Match Jacobian-vector products along successive training states to density increments (weight 0.01). |
+| Softplus-JVP-FNO | `AC_50` | Combine the smooth output and directional penalty. |
+
+For Table 5 select `population=per_strategy` and `method=pure` in `paper_inputs/costs.csv`. With `rule=half`, `negative_ends` counts converged cases with negative predictions before clipping; `charge_only_at_limit` counts unsuccessful cases meeting only the correction tolerance. With `rule=aa_aitken` (AA: Anderson acceleration with Aitken relaxation), use mean updates and total neural calls. Take errors from `groups.csv` (`group=ablation`). The paired three-seed selector remains `FNO_C`.
+
 ## Article data map
 
 All names below are relative to `paper_inputs/`. Relative errors are fractions; the manuscript reports percentages. Use the **primary** paired sets in the error tables, not the supplemental quadrature grids.
@@ -17,7 +31,7 @@ All names below are relative to `paper_inputs/`. Relative errors are fractions; 
 | Fig. 2, response and extrapolation | response_half.csv, response_aa.csv, response_ood.csv (derivatives). For the extension panel use **extension.csv** (currents). |
 | Table 3 | aggregation_FNO_50.csv, groups.csv (aggregation); training.csv and aggregation_MLP_49.csv for controls |
 | Table 4, Fig. 3 | seed_means.csv, seeds_main.csv (FNO_C), seeds_derivatives.csv |
-| Table 5 | groups.csv (ablation), costs.csv, fine_grid.csv |
+| Table 5 | groups.csv (ablation), costs.csv, benchmarks.csv, offline.csv; fine_grid.csv for the spatial grid check |
 | Fig. 4 | turn.csv, switches.csv and crossings.csv; common threshold from the TMM 10 mV forward peak, 1 mV brackets |
 | Table 6, Fig. 5 | ood_groups.csv and ood.csv for primary errors; extension.csv for refined currents; case380.csv for the separate common-start test |
 | Table 7 | panel_ranking.csv, panel_confirmation.csv, panel_original.csv, panel_subset.csv, panel_classical.csv, panel_extras.csv, costs.csv |

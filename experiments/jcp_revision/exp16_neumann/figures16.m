@@ -10,7 +10,9 @@ assert(height(b)==67*144 && height(t)==642 && height(d)==18*144 && height(o)==33
 assert(isequal(profiles.nm,(0:135)') && all(profiles{1,2:end}==0));
 c=[.08 .18 .24;.04 .36 .70;.78 .23 .06;.04 .50 .36];
 mr={'o','s','^','d'};
-labels=["TMM","FNO","C","U-Net"];
+% Display names are independent of the archived run and architecture keys.
+arch=["TMM","FNO","C","UNet"];
+labels=["TMM","FNO","JVP-FNO","U-Net"];
 jobs=["TMM","FNO_50","C_50","UNet_50"];
 g=panel();
 ax=nexttile; hold on
@@ -38,10 +40,10 @@ finish(g,dest,'endpoints');
 g=panel();
 for k=1:2
     nexttile; hold on
-    rules=["half","aa_aitken"]; desc=["(a) Half steps","(b) Anderson and Aitken"];
+    rules=["half","aa_aitken"]; desc=["(a) Half steps","(b) Anderson with Aitken relaxation"];
     p=s(s.rule==rules(k) & s.group=="FNO_C",:);
     for j=2:3
-        z=sortrows(p(p.arch==labels(j),:),'seed','descend');
+        z=sortrows(p(p.arch==arch(j),:),'seed','descend');
         assert(height(z)==3);
         plot(z.updates,100*z.U_mean,'LineStyle','none','Color',c(j,:),'Marker',mr{j},'MarkerFaceColor',c(j,:),'MarkerSize',7,'DisplayName',labels(j));
         if j==2, w=z; else
@@ -98,7 +100,7 @@ for m=1:2
         z.J(~z.ok | ~z.current_ok)=NaN;
         plot(z.mV,z.J,'-','Color',c(k,:),'Marker',mr{k},'MarkerIndices',1:1+(m-1)*2:height(z),'MarkerSize',5,'DisplayName',labels(k));
         if k==1 && m==1
-            plot(z.mV,z.corrected_J,':d','Color',c(4,:),'MarkerFaceColor','w','DisplayName','TMM, corrected');
+            plot(z.mV,z.corrected_J,':d','Color',c(4,:),'MarkerFaceColor','w','DisplayName','Corrected TMM');
         end
     end
     if m==1
