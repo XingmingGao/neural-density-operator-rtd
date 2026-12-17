@@ -30,13 +30,15 @@ All names below are relative to `paper_inputs/`. Relative errors are fractions; 
 | Table 2, Fig. 1 | groups.csv (architecture; unet_fno for text), benchmarks.csv and profiles120.csv |
 | Fig. 2, response and extrapolation | response_half.csv, response_aa.csv, response_ood.csv (derivatives). For the extension panel use **extension.csv** (currents). |
 | Table 3 | aggregation_FNO_50.csv, groups.csv (aggregation); training.csv and aggregation_MLP_49.csv for controls |
-| Table 4, Fig. 3 | seed_means.csv, seeds_main.csv (FNO_C), seeds_derivatives.csv |
+| Table 4, Fig. 3 | seed_means.csv, seeds_main.csv (FNO_C), seeds_derivatives.csv; for the plot match each model and seed to timing.csv (method=pure, shared_s), 119 half-step and 143 accelerated cases |
 | Table 5 | groups.csv (ablation), costs.csv, benchmarks.csv, offline.csv; fine_grid.csv for the spatial grid check |
 | Fig. 4 | turn.csv, switches.csv and crossings.csv; common threshold from the TMM 10 mV forward peak, 1 mV brackets |
 | Table 6, Fig. 5 | ood_groups.csv and ood.csv for primary errors; extension.csv for refined currents; case380.csv for the separate common-start test |
-| Table 7 | panel_ranking.csv, panel_confirmation.csv, panel_original.csv, panel_subset.csv, panel_classical.csv, panel_extras.csv, costs.csv |
+| Table 7 | timing.csv and by_pass.csv (block=aa, all_s and all_gain for tmm, poly, rank, warm2, warm3, warm4); panel_ranking.csv, panel_confirmation.csv, panel_original.csv, panel_subset.csv, panel_classical.csv, panel_extras.csv and costs.csv for supporting diagnostics |
 | Table 8 | groups.csv (fixed), pairs.csv (K = 0,1,2,3); strict is the count passing the separate TMM test |
 | Table 9 | timing.csv, by_pass.csv, sources.csv; mean3 averages times across seeds within each pass before computing speedups |
+
+Times are single-thread wall times for the self-consistent loop, including network input preparation and transfers, excluding startup, independent verification and final current integration. For each pass, sum over the indicated cases and compute speedup against TMM with the same update rule. Report medians of the times and the per-pass speedups separately. Table 7 uses all 144 cases and seed 50 for neural initialization. Table 9 includes failures in the full sweep and also reports the common successful cases.
 
 The current uses flux transmission for open channels on the real energy axis. Original 80,000/40,000-interval eligibility is unchanged for tabulation. For the continuation plots, switches and 380 mV test, refined.csv and grid_history.csv document repeated doubling of flagged integrals until two successive relative changes are below 1e-4. Failed self-consistent solves remain gaps. Speedups concern single-thread solution loops, not terminal current integration.
 

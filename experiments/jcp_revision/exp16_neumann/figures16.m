@@ -3,7 +3,7 @@ function figures16(root,dest)
 if nargin<2, dest=fullfile(root,'figures'); end
 if ~isfolder(dest), mkdir(dest); end
 tab=@(f) readtable(fullfile(root,f),'TextType','string','VariableNamingRule','preserve');
-b=tab('benchmarks.csv'); s=tab('seeds_main.csv');
+b=tab('benchmarks.csv'); s=tab('seeds_main.csv'); times=tab('timing.csv');
 t=tab('turn.csv'); o=tab('extension.csv'); profiles=tab('profiles120.csv');
 d=tab('response_half.csv'); q=tab('response_ood.csv');
 assert(height(b)==67*144 && height(t)==642 && height(d)==18*144 && height(o)==336);
@@ -40,21 +40,28 @@ finish(g,dest,'endpoints');
 g=panel();
 for k=1:2
     nexttile; hold on
-    rules=["half","aa_aitken"]; desc=["(a) Half steps","(b) Anderson with Aitken relaxation"];
+    cases=["half","aa"]; rules=["half","aa_aitken"];
+    desc=["(a) Half steps","(b) Anderson with Aitken relaxation"];
+    timing=times(times.block==cases(k) & times.method=="pure",:);
+    assert(height(timing)==6 && all(timing.attempts_per_seed==144));
     p=s(s.rule==rules(k) & s.group=="FNO_C",:);
     for j=2:3
         z=sortrows(p(p.arch==arch(j),:),'seed','descend');
-        assert(height(z)==3);
-        plot(z.updates,100*z.U_mean,'LineStyle','none','Color',c(j,:),'Marker',mr{j},'MarkerFaceColor',c(j,:),'MarkerSize',7,'DisplayName',labels(j));
+        % Match both axes by seed and model on the same successful cases.
+        [found,loc]=ismember(z.arch+"_"+string(z.seed),timing.job);
+        assert(height(z)==3 && all(found) && numel(unique(loc))==3);
+        assert(all(timing.shared(loc)==z.shared & timing.passed_total(loc)==z.passed));
+        z.seconds=timing.shared_s(loc);
+        plot(z.seconds,100*z.U_mean,'LineStyle','none','Color',c(j,:),'Marker',mr{j},'MarkerFaceColor',c(j,:),'MarkerSize',7,'DisplayName',labels(j));
         if j==2, w=z; else
             assert(isequal(z.seed,w.seed));
             for i=1:3
-                plot([w.updates(i) z.updates(i)],[w.U_mean(i) z.U_mean(i)]*100,'-','Color',[.5 .57 .62],'LineWidth',.75,'HandleVisibility','off');
+                plot([w.seconds(i) z.seconds(i)],[w.U_mean(i) z.U_mean(i)]*100,'-','Color',[.5 .57 .62],'LineWidth',.75,'HandleVisibility','off');
             end
         end
     end
-    if k==1, axis([10 58 .025 .115]); else, axis([4 10.5 .04 .215]); end
-    xlabel('Mean updates'); ylabel('Mean potential error (%)'); title(desc(k)); legend('Location','northwest');
+    if k==1, axis([20 110 .025 .115]); else, axis([10 25 .04 .215]); end
+    xlabel('Solver time (s)'); ylabel('Mean potential error (%)'); title(desc(k)); legend('Location','northwest');
 end
 finish(g,dest,'training');
 g=panel();
