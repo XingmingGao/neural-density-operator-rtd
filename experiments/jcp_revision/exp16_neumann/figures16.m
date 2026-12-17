@@ -39,7 +39,7 @@ legend('Location','southwest','NumColumns',2);
 finish(g,dest,'endpoints');
 g=panel();
 for k=1:2
-    nexttile; hold on
+    main(k)=nexttile; hold on
     cases=["half","aa"]; rules=["half","aa_aitken"];
     desc=["(a) Half steps","(b) Anderson with Aitken relaxation"];
     timing=times(times.block==cases(k) & times.method=="pure",:);
@@ -62,6 +62,15 @@ for k=1:2
     end
     if k==1, axis([20 110 .025 .115]); else, axis([10 25 .04 .215]); end
     xlabel('Solver time (s)'); ylabel('Mean potential error (%)'); title(desc(k)); legend('Location','northwest');
+    cluster{k}=z; %#ok<AGROW>
+end
+drawnow
+for k=1:2
+    z=cluster{k};
+    a=inset(g,main(k),[.65 .115 .306 .255]);
+    plot(a,z.seconds,100*z.U_mean,'^','Color',c(3,:),'MarkerFaceColor',c(3,:),'MarkerSize',5);
+    if k==1, axis(a,[27.3 31.5 .036 .060]); else, axis(a,[12.09 12.63 .050 .080]); end
+    text(a,z.seconds+.058*diff(xlim(a)),100*z.U_mean+.06*diff(ylim(a)),string(z.seed),'FontSize',10,'FontName','Times New Roman');
 end
 finish(g,dest,'training');
 g=panel();
@@ -71,7 +80,7 @@ for j=2:3
     scatter(100*z.U_rel,100*z.shape_adaptive_gap,17,c(j,:),mr{j},'DisplayName',labels(j),'LineWidth',.9);
 end
 set(gca,'XScale','log','YScale','log','XLim',[.009 1.2],'YLim',[.002 20]); title('(a) Benchmark, half steps'); xlabel('Potential error (%)'); ylabel('Prediction discrepancy (%)'); legend('Location','northwest');
-nexttile; hold on
+right=nexttile; hold on
 for j=2:3
     z=q(q.job==jobs(j) & isfinite(q.cosine),:);
     assert(height(z)==28);
@@ -79,50 +88,127 @@ for j=2:3
 end
 set(gca,'XScale','log'); xlim([.07 3.8]); ylim([-1.1 1.12]); yline(0,':','HandleVisibility','off'); xline(1,':','HandleVisibility','off');
 title('(b) Extended range, full vector'); xlabel('Predicted / observed norm'); ylabel('Cosine of angle'); legend('Location','southwest');
+drawnow
+a=inset(g,right,[.227 .49 .36 .30]); hold(a,'on');
+for j=2:3
+    z=q(q.job==jobs(j) & isfinite(q.cosine) & abs(q.norm_ratio-1)<.002,:);
+    assert(all(z.cosine<1));
+    scatter(a,z.norm_ratio,1-z.cosine,14,c(j,:),mr{j},'LineWidth',.85);
+end
+set(a,'XLim',[.998 1.002],'XTick',[.998 1 1.002],'YScale','log',...
+    'YLim',[1e-9 1e-4],'YTick',[1e-8 1e-6 1e-4]);
+ylabel(a,'1 - cosine');
 finish(g,dest,'response');
-g=panel();
+% The full sweep and the fine continuation have different starting states.
+g=panel(457);
+ax=axes(g,'Position',[.089 .145 .884 .74]); hold(ax,'on');
+leg=gobjects(1,5);
 for m=1:2
-    nexttile; hold on
-    for k=1:3
-        for part=["fine_forward","fine_reverse"]
-            z=sortrows(t(t.job==jobs(k) & t.part==part,:),'mV');
-            assert(all(z.ok & z.current_ok) && height(z)>=70);
-            if part=="fine_forward", style='-'; show='on'; else, style='--'; show='off'; end
-            plot(z.mV,z.J/1000,style,'Color',c(k,:),'Marker',mr{k},'MarkerIndices',k:9:height(z),'MarkerSize',4,'DisplayName',labels(k),'HandleVisibility',show);
-        end
-    end
-    if m==1, xlim([259 331]); title('(a) Bidirectional continuation'); legend('Location','southwest');
-    else, xlim([280 305]); title('(b) Switching region'); end
-    xlabel('Bias (mV)'); ylabel('Current density (kA/cm^2)');
-end
-finish(g,dest,'switch');
-g=panel();
-curves=[0 5];
-for m=1:2
-    nexttile; hold on
-    for k=1:3
-        z=sortrows(o(o.job==jobs(k) & o.curve==curves(m),:),'mV');
-        idx=z.mV>0; z=z(idx,:);
-        assert(height(z)>0);
-        z.J(~z.ok | ~z.current_ok)=NaN;
-        plot(z.mV,z.J,'-','Color',c(k,:),'Marker',mr{k},'MarkerIndices',1:1+(m-1)*2:height(z),'MarkerSize',5,'DisplayName',labels(k));
-        if k==1 && m==1
-            plot(z.mV,z.corrected_J,':d','Color',c(4,:),'MarkerFaceColor','w','DisplayName','Corrected TMM');
-        end
-    end
     if m==1
-        set(gca,'YScale','log','XLim',[356 454],'YLim',[800 300000]); xline(400,':','HandleVisibility','off'); title('(a) Bias extension'); legend('Location','northwest');
+        a=ax; prefix="coarse"; grid=(0:10:350)';
     else
-        title('(b) High contact density'); legend('Location','northwest');
+        a=axes(g,'Position',[.15 .505 .37 .336],'FontSize',12);
+        hold(a,'on'); prefix="fine"; grid=(260:330)';
     end
-    xlabel('Bias (mV)'); ylabel('Current density (A/cm^2)');
+    for k=1:3
+        for dir=["forward","reverse"]
+            z=sortrows(t(t.job==jobs(k) & t.part==prefix+"_"+dir,:),'mV');
+            assert(isequal(z.mV,grid));
+            z.J(~z.ok | ~z.current_ok)=NaN;
+            if m==2, assert(all(isfinite(z.J))); end
+            style='-'; if dir=="reverse", style='--'; end
+            p=plot(a,z.mV,z.J/1000,style,'Color',c(k,:),'LineWidth',1.65);
+            if dir=="forward"
+                p.Marker=mr{k}; p.MarkerIndices=k:4:height(z);
+                p.MarkerFaceColor='w'; p.MarkerSize=4.8;
+                if m==1, leg(k)=p; end
+            end
+        end
+    end
 end
+set(ax,'XLim',[-2 352],'XTick',0:50:350,'YLim',[-.25 14],'YTick',0:2:14);
+xlabel(ax,'Bias (mV)'); ylabel(ax,'Current density (kA/cm^2)');
+set(a,'XLim',[278 307],'XTick',280:5:305,'YLim',[0 13.5],'YTick',0:4:12);
+peak=max(t.J(t.job=="TMM" & t.part=="coarse_forward"))/1000;
+yline(a,peak/2,':','Color',[.36 .37 .4],'LineWidth',1);
+leg(4)=plot(ax,NaN,NaN,'-k'); leg(5)=plot(ax,NaN,NaN,'--k');
+topkey(ax,leg,[labels(1:3),"Forward","Reverse"],.942);
+finish(g,dest,'switch');
+
+% Retain the zero-bias points and the failed AA solves on their original grids.
+p=tab('pairs.csv'); p=p(p.group=="aa_seeds",:);
+alt=tab('alternative.csv');
+levels=["0.01495","0.04188","0.06138","0.07706","0.00562","0.17164"];
+g=panel(907); leg=gobjects(1,4);
+for m=1:6
+    pos=[.088+.496*mod(m-1,2) .707-.313*floor((m-1)/2) .393 .208];
+    ax=axes(g,'Position',pos); hold(ax,'on');
+    if m==1
+        first=ax;
+        zoomax=axes(g,'Position',[.141 .777 .233 .119],'FontSize',11);
+        hold(zoomax,'on');
+    end
+    if m<=4, grid=(0:10:450)'; else, grid=(0:10:350)'; end
+    for k=1:4
+        if k==4
+            z=alt(alt.curve==m-1,:);
+            if isempty(z), continue; end
+            x=z.mV; y=z.J; style=':'; step=10;
+        else
+            z=sortrows(o(o.job==jobs(k) & o.curve==m-1,:),'mV');
+            z.J(~z.ok | ~z.current_ok)=NaN;
+            x=z.mV; y=z.J; style='-'; step=4;
+            if m<=4
+                part=sortrows(p(p.curve==m-1 & p.job==jobs(max(k,2)),:),'mV');
+                if k==1
+                    prefix=part.Jref;
+                else
+                    prefix=part.J;
+                    prefix(~part.strict | ~part.current_ok)=NaN;
+                end
+                x=[part.mV;x]; y=[prefix;y];
+            end
+            assert(isequal(x,grid) && y(1)==0);
+        end
+        if m==1, axesList=[ax zoomax]; else, axesList=ax; end
+        for a=axesList
+            marks=unique([k:step:numel(x) find(isfinite(y) & [~isfinite(y(2:end));true])']);
+            h=plot(a,x,y/1000,style,'Color',c(k,:),'Marker',mr{k},...
+                'MarkerIndices',marks,'MarkerFaceColor','w','MarkerSize',4.7);
+            if m==1 && a==ax, leg(k)=h; end
+        end
+    end
+    if m<=4
+        xline(ax,400,':','Color',[.4 .4 .4]); ticks=[0 100 200 300 400 450];
+    else
+        ticks=[0 100 200 300 350];
+    end
+    set(ax,'XLim',[-4 grid(end)+5],'XTick',ticks);
+    yl=ylim(ax); ylim(ax,[-.02*yl(2) yl(2)]);
+    if m==1
+        set(zoomax,'XLim',[-3 455],'XTick',[0 150 300 450],'YLim',[-.4 14],'YTick',[0 6 12]);
+        xline(zoomax,400,':','Color',[.4 .4 .4]);
+    end
+    title(ax,sprintf('(%c)   E_f = %s eV',96+m,levels(m)));
+    xlabel(ax,'Bias (mV)'); ylabel(ax,'Current density (kA/cm^2)');
+end
+topkey(first,leg,[labels(1:3),"Alternative TMM continuation"],.977);
 finish(g,dest,'extension');
 end
-function g=panel()
-g=figure('Visible','off','Units','pixels','Position',[100 100 940 362],'Color','w');
+function topkey(ax,handles,labels,center)
+lg=legend(ax,handles,labels,'Orientation','horizontal','FontSize',12,'Units','normalized');
+drawnow
+s=lg.Position; lg.Position=[(1-s(3))/2 center-s(4)/2 s(3:4)];
+end
+function a=inset(g,parent,rel)
+s=parent.Position;
+a=axes(g,'Position',[s(1:2)+rel(1:2).*s(3:4) rel(3:4).*s(3:4)],'FontSize',10);
+end
+function g=panel(height)
+if nargin==0, height=362; end
+g=figure('Visible','off','Units','pixels','Position',[100 100 940 height],'Color','w');
 set(g,'DefaultAxesFontName','Times New Roman','DefaultAxesFontSize',14,'DefaultLineLineWidth',1.4,'DefaultLineMarkerSize',5,'DefaultAxesTitleFontWeight','normal');
-tiledlayout(g,1,2,'TileSpacing','compact','Padding','compact');
+if nargin==0, tiledlayout(g,1,2,'TileSpacing','compact','Padding','compact'); end
 end
 function finish(g,dest,name)
 for a=findall(g,'type','axes')'
